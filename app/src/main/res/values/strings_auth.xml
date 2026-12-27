@@ -3,7 +3,6 @@
     <!-- Sign-in -->
     <string name="auth_server_current">Server: %1$s</string>
     <string name="auth_server_default">Server von %1$s verwenden</string>
-    <string name="auth_or">oder</string>
     <string name="auth_passkey_sign_in">Mit Passkey anmelden</string>
     <string name="auth_forgot_link">Passwort vergessen?</string>
     <string name="auth_no_account">Noch kein Konto?</string>

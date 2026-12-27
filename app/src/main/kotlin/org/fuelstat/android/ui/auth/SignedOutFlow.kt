@@ -16,11 +16,11 @@ import org.fuelstat.android.ui.login.LoginScreen
 import org.fuelstat.android.ui.login.LoginViewModel
 import org.fuelstat.core.AppLink
 
-@Serializable private data object SignInRoute
-@Serializable private data class RegisterRoute(val baseUrl: String, val email: String)
-@Serializable private data class AlmostDoneRoute(val baseUrl: String, val email: String)
-@Serializable private data class ForgotPasswordRoute(val baseUrl: String, val email: String)
-@Serializable private data class MailCodeRoute(val baseUrl: String, val reset: Boolean)
+@Serializable internal data object SignInRoute
+@Serializable internal data class RegisterRoute(val baseUrl: String, val email: String)
+@Serializable internal data class AlmostDoneRoute(val baseUrl: String, val email: String)
+@Serializable internal data class ForgotPasswordRoute(val baseUrl: String, val email: String)
+@Serializable internal data class MailCodeRoute(val baseUrl: String, val reset: Boolean)
 
 /** Opens the signed-out flow at a certain place, e.g. after a mail link was handled. */
 data class SignInRequest(val email: String? = null, val notice: UiText? = null, val forgotPassword: Boolean = false)

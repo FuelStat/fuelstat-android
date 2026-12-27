@@ -40,6 +40,7 @@ import org.fuelstat.android.design.NavigationRow
 import org.fuelstat.android.design.NumberField
 import org.fuelstat.android.design.PrimaryButton
 import org.fuelstat.android.design.SecondaryText
+import org.fuelstat.android.design.SettingsGroup
 import org.fuelstat.android.design.Spacing
 import org.fuelstat.android.design.TintedIcon
 import org.fuelstat.android.ui.label
@@ -108,7 +109,7 @@ fun OnboardingContent(state: OnboardingUiState, pendingInvitations: Int, actions
 private fun WelcomePage(pendingInvitations: Int, actions: OnboardingActions) {
     AuthPage(stringResource(R.string.login_title), subtitle = stringResource(R.string.auth_onboarding_subtitle)) {
         if (pendingInvitations > 0) {
-            CardContainer {
+            SettingsGroup {
                 NavigationRow(
                     pluralStringResource(R.plurals.auth_onboarding_invitations, pendingInvitations, pendingInvitations),
                     actions.invitations,
