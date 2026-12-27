@@ -184,8 +184,16 @@ fun ShareBar(shares: List<ChartShare>, summary: String, modifier: Modifier = Mod
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(10.dp).background(share.color, CircleShape))
-                Text(share.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Text(share.formatted, style = MaterialTheme.typography.bodyMedium.tabular)
+                // Side by side a large font leaves so little width that names break inside words.
+                if (isLargeFont()) {
+                    Column(Modifier.weight(1f)) {
+                        Text(share.name, style = MaterialTheme.typography.bodyMedium)
+                        Text(share.formatted, style = MaterialTheme.typography.bodyMedium.tabular)
+                    }
+                } else {
+                    Text(share.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text(share.formatted, style = MaterialTheme.typography.bodyMedium.tabular)
+                }
             }
         }
     }
@@ -306,10 +314,14 @@ private fun DrawScope.drawXLabels(labels: List<String>, plot: Rect, measurer: Te
     val texts: List<TextLayoutResult> = labels.map { measurer.measure(it, style, maxLines = 1) }
     val slot = plot.width / labels.size
     val every = ceil((texts.maxOf { it.size.width } + 6.dp.toPx()) / slot).toInt().coerceAtLeast(1)
+    var previousEnd = 0f
     for (index in labels.indices step every) {
         val text = texts[index]
         val x = (plot.left + slot * (index + 0.5f) - text.size.width / 2f)
             .coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
+        // The first label is pushed to the right by the edge and could run into the second one.
+        if (x < previousEnd) continue
+        previousEnd = x + text.size.width + 6.dp.toPx()
         drawText(text, topLeft = Offset(x, size.height - text.size.height))
     }
 }

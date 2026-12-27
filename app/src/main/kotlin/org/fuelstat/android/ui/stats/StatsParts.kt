@@ -35,6 +35,7 @@ import org.fuelstat.android.design.RowDivider
 import org.fuelstat.android.design.SecondaryText
 import org.fuelstat.android.design.SkeletonBlock
 import org.fuelstat.android.design.Spacing
+import org.fuelstat.android.design.isLargeFont
 import org.fuelstat.android.design.parseColor
 import org.fuelstat.android.design.tabular
 import org.fuelstat.android.ui.LoadState
@@ -78,16 +79,20 @@ internal fun SectionCard(title: String, text: String? = null, content: @Composab
 internal fun ValueRow(row: StatRow, modifier: Modifier = Modifier) {
     val none = stringResource(R.string.design_empty_value_spoken)
     val spoken = listOfNotNull(row.label, if (row.value == NO_VALUE) none else row.value, row.detail).joinToString(", ")
+    val stack = isLargeFont()
+    val align = if (stack) TextAlign.Start else TextAlign.End
+    val value: @Composable (Modifier) -> Unit = {
+        Text(row.value, it, style = MaterialTheme.typography.bodyLarge.tabular, fontWeight = FontWeight.SemiBold, textAlign = align)
+    }
     Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }.padding(vertical = Spacing.xxs)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            SecondaryText(row.label, Modifier.weight(1f).alignByBaseline())
-            Text(
-                row.value,
-                Modifier.weight(1f, fill = false).alignByBaseline(),
-                style = MaterialTheme.typography.bodyLarge.tabular,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.End,
-            )
+        if (stack) {
+            SecondaryText(row.label)
+            value(Modifier)
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                SecondaryText(row.label, Modifier.weight(1f).alignByBaseline())
+                value(Modifier.alignByBaseline())
+            }
         }
         if (row.detail != null) {
             Text(
@@ -95,7 +100,7 @@ internal fun ValueRow(row: StatRow, modifier: Modifier = Modifier) {
                 Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.bodySmall.tabular,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.End,
+                textAlign = align,
             )
         }
     }

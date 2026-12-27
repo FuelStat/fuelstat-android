@@ -8,7 +8,6 @@
     <string name="stats_no_vehicle_text">Mit deinem ersten Fahrzeug siehst du hier Verbrauch und Kosten.</string>
     <string name="stats_no_vehicle_action">Fahrzeuge</string>
     <string name="stats_refresh_failed">Die Werte sind nicht aktuell. %1$s</string>
-    <string name="stats_whole_time">Über die gesamte Zeit</string>
     <string name="stats_latest_only">Das Diagramm zeigt die letzten %1$d Werte.</string>
     <string name="stats_entry_one">1 Eintrag</string>
     <string name="stats_entries">%1$d Einträge</string>

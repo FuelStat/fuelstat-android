@@ -1,6 +1,8 @@
 package org.fuelstat.android.ui.stats
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import org.fuelstat.android.R
 import org.fuelstat.android.design.BarChart
@@ -15,8 +17,6 @@ import org.fuelstat.core.api.VehicleStats
 import org.fuelstat.core.formatConsumption
 import org.fuelstat.core.formatEuroPer100Km
 import org.fuelstat.core.formatNumber
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.Modifier
 
 /** Part "Verbrauch" (web: tabs/statistiken.php). */
 @Composable

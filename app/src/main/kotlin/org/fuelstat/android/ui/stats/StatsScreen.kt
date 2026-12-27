@@ -16,7 +16,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +23,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -67,7 +65,7 @@ class StatsActions(
 
 @Composable
 fun StatsScreen(container: AppContainer, nav: NavController) {
-    val viewModel = viewModel { StatsViewModel(container, createSavedStateHandle()) }
+    val viewModel = viewModel { StatsViewModel(StatsSource(container), createSavedStateHandle()) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val actions = remember(viewModel, nav) {
         fun withVehicle(block: (String) -> Unit) {
@@ -135,8 +133,7 @@ internal fun rememberTexts(): Texts {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatsContent(state: StatsState, actions: StatsActions, topBar: @Composable () -> Unit = {}) {
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    Scaffold(Modifier.nestedScroll(scrollBehavior.nestedScrollConnection), topBar = topBar) { padding ->
+    Scaffold(topBar = topBar) { padding ->
         val vehicles = state.vehicles
         when {
             vehicles.data == null && vehicles.error != null ->
