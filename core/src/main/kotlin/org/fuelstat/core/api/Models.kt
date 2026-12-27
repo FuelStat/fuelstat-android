@@ -147,6 +147,10 @@ public data class ApiErrorBody(
     val feature: String? = null,
     @Serializable(with = LenientIntSerializer::class) val limit: Int? = null,
     val plan: String? = null,
+    /** Only for `invalid_rows` of the import: which rows the server rejects. */
+    val rows: List<ImportRowError> = emptyList(),
+    /** Only for `category_in_use`: number of expenses that need a new category. */
+    @Serializable(with = LenientIntSerializer::class) val entries: Int? = null,
 )
 
 /** Fuel type as delivered by the API. Unknown values decode to [OTHER]. */
@@ -192,7 +196,51 @@ public data class Vehicle(
     @Serializable(with = LenientDoubleSerializer::class)
     @SerialName("battery_capacity")
     val batteryCapacity: Double? = null,
+    /** Fuel grades of this vehicle, keys from `GET /fuels`. */
+    val fuels: List<String> = emptyList(),
+    @SerialName("default_fuel") val defaultFuel: String? = null,
+    @SerialName("mileage_km") val mileageKm: LenientDouble = null,
+    @SerialName("sort_order") val sortOrder: LenientInt = null,
+    val vin: String? = null,
+    @SerialName("purchase_date") val purchaseDate: String? = null,
+    @SerialName("purchase_price") val purchasePrice: LenientDouble = null,
+    @SerialName("sale_date") val saleDate: String? = null,
+    @SerialName("sale_price") val salePrice: LenientDouble = null,
+    @SerialName("sale_odometer_km") val saleOdometerKm: LenientInt = null,
+    @SerialName("residual_value") val residualValue: LenientDouble = null,
+    /** Own CO₂ value for electricity in kg/kWh; null = German grid mix. */
+    @SerialName("electricity_co2_factor") val electricityCo2Factor: LenientDouble = null,
+    @SerialName("service_interval_months") val serviceIntervalMonths: LenientInt = null,
+    @SerialName("service_interval_km") val serviceIntervalKm: LenientInt = null,
+    @SerialName("oil_interval_months") val oilIntervalMonths: LenientInt = null,
+    @SerialName("oil_interval_km") val oilIntervalKm: LenientInt = null,
+    @SerialName("insurance_company") val insuranceCompany: String? = null,
+    @SerialName("insurance_premium") val insurancePremium: LenientDouble = null,
+    @SerialName("insurance_due_month") val insuranceDueMonth: LenientInt = null,
+    @SerialName("tax_amount") val taxAmount: LenientDouble = null,
+    @SerialName("tax_due_month") val taxDueMonth: LenientInt = null,
+    @SerialName("tire_size_summer") val tireSizeSummer: String? = null,
+    @SerialName("tire_size_winter") val tireSizeWinter: String? = null,
+    val status: VehicleStatus = VehicleStatus.ACTIVE,
+    @SerialName("decommissioned_from") val decommissionedFrom: String? = null,
+    @SerialName("decommissioned_until") val decommissionedUntil: String? = null,
+    val role: VehicleRole = VehicleRole.OWNER,
+    @SerialName("owner_id") val ownerId: String? = null,
+    /** Only for shared vehicles: user name or address of the owner. */
+    @SerialName("owner_name") val ownerName: String? = null,
+    @SerialName("created_at") val createdAt: String? = null,
+    /** Send it back as `expectedUpdatedAt` to notice changes from another device. */
+    @SerialName("updated_at") val updatedAt: String? = null,
 ) {
+    /** Sold or decommissioned: everything stays readable, nothing can be changed. */
+    val isArchived: Boolean get() = status != VehicleStatus.ACTIVE
+
+    /** The account may change vehicle data (owner, and not archived). */
+    val canEditVehicle: Boolean get() = role == VehicleRole.OWNER && !isArchived
+
+    /** The account may record fill-ups, expenses and trips. */
+    val canAddEntries: Boolean get() = role != VehicleRole.VIEWER && !isArchived
+
     /** First registration as `YYYY-MM-DD`. */
     val firstRegistrationDate: String? get() = firstRegistration?.take(10)?.takeIf { it.isNotBlank() }
 
@@ -201,6 +249,12 @@ public data class Vehicle(
         get() = listOfNotNull(brand, model).map { it.trim() }.filter { it.isNotEmpty() }
             .joinToString(" ").takeIf { it.isNotEmpty() }
 }
+
+/** Number that may arrive as text, see [LenientDoubleSerializer]. */
+public typealias LenientDouble = @Serializable(with = LenientDoubleSerializer::class) Double?
+
+/** Whole number that may arrive as text, see [LenientIntSerializer]. */
+public typealias LenientInt = @Serializable(with = LenientIntSerializer::class) Int?
 
 internal object FuelTypeSerializer : KSerializer<FuelType> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("FuelType", PrimitiveKind.STRING)
@@ -235,4 +289,14 @@ internal object LenientIntSerializer : KSerializer<Int?> {
     override fun serialize(encoder: Encoder, value: Int?) {
         if (value == null) encoder.encodeNull() else encoder.encodeInt(value)
     }
+}
+
+/** Text that some fields deliver as a number (`"2026-12"`, but `2026`). */
+internal object LenientStringSerializer : KSerializer<String> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("LenientString", PrimitiveKind.STRING)
+
+    override fun deserialize(decoder: Decoder): String =
+        ((decoder as? JsonDecoder)?.decodeJsonElement() as? JsonPrimitive)?.content ?: decoder.decodeString()
+
+    override fun serialize(encoder: Encoder, value: String): Unit = encoder.encodeString(value)
 }
