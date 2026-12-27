@@ -146,7 +146,7 @@ private fun routeText(start: String?, end: String?, resources: Resources): Strin
 }
 
 /** Keeps number and unit on one line where rows wrap. */
-internal fun String.unbroken(): String = replace(' ', '\u00A0')
+internal fun String.unbroken(): String = replace(' ', '\u00A0').replace("/", "/\u2060")
 
 internal fun join(vararg parts: String?): String = parts.filterNot { it.isNullOrBlank() }.joinToString(" · ")
 
