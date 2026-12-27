@@ -16,14 +16,17 @@ import okhttp3.OkHttpClient
 import org.fuelstat.android.BuildConfig
 import org.fuelstat.core.ServerAddress
 import org.fuelstat.core.api.ApiException
+import org.fuelstat.core.api.CacheStatus
 import org.fuelstat.core.api.DeviceInfo
 import org.fuelstat.core.api.FuelstatApi
 import org.fuelstat.core.api.NoTokens
+import org.fuelstat.core.api.ResponseCache
 import org.fuelstat.core.api.SessionTokens
 import org.fuelstat.core.api.TokenPair
 import org.fuelstat.core.api.TokenSource
 import org.fuelstat.core.api.endCurrentSession
 import org.fuelstat.core.api.refreshSession
+import org.fuelstat.core.sync.accountKey
 import java.util.concurrent.TimeUnit
 
 /** The signed-in account on one server. */
@@ -45,17 +48,31 @@ private val Context.sessionStore by preferencesDataStore(name = "session")
  *
  * Both tokens are stored only encrypted with a Keystore key ([TokenCipher]) and are never logged.
  */
-class SessionRepository(context: Context, private val scope: CoroutineScope) {
+class SessionRepository(
+    context: Context,
+    private val scope: CoroutineScope,
+    /** Storage for offline reading of one account (see [accountKey]). */
+    private val responseCache: (account: String) -> ResponseCache? = { null },
+) {
     private val store = context.applicationContext.sessionStore
     private val cipher = TokenCipher()
     private val state = MutableStateFlow<SessionState>(SessionState.Loading)
     private var tokens: SessionTokens? = null
     private var client: FuelstatApi? = null
+    private val currentAccount = MutableStateFlow<String?>(null)
 
     /** Removes everything that belongs to the account (cache, reminders, widgets); runs before the state changes. */
     private val cleanups = mutableListOf<suspend () -> Unit>()
 
+    private val accountCleanups = mutableListOf<suspend (account: String, expired: Boolean) -> Unit>()
+
     val sessionState: StateFlow<SessionState> = state.asStateFlow()
+
+    /** Key of the signed-in account for data stored on the device; null while signed out. */
+    val account: StateFlow<String?> = currentAccount.asStateFlow()
+
+    /** Tells whether the shown data comes from the cache ("Stand von …"). */
+    val cacheStatus = CacheStatus()
 
     val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -115,14 +132,19 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
         cleanups += cleanup
     }
 
+    /** Like [onSignOut]; `expired` is true when the server ended the session and the user did not decide it. */
+    fun onAccountEnded(cleanup: suspend (account: String, expired: Boolean) -> Unit) {
+        accountCleanups += cleanup
+    }
+
     /** Client without a token, for sign-in, registration and mail links. */
     fun publicApi(apiBaseUrl: String): FuelstatApi = client(apiBaseUrl, NoTokens)
 
     /** Client of the current session. It renews the access token itself. */
     fun api(): FuelstatApi = client ?: throw ApiException.Http(401, "missing_token", null)
 
-    private fun client(baseUrl: String, source: TokenSource) =
-        FuelstatApi(baseUrl, httpClient, userAgent, "android/${BuildConfig.VERSION_NAME}", source)
+    private fun client(baseUrl: String, source: TokenSource, cache: ResponseCache? = null) =
+        FuelstatApi(baseUrl, httpClient, userAgent, "android/${BuildConfig.VERSION_NAME}", source, cache, cacheStatus)
 
     private fun start(apiBaseUrl: String, tokenPair: TokenPair) {
         val source = SessionTokens(
@@ -133,7 +155,9 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
             onEnded = { clear(expired = true) },
         )
         tokens = source
-        client = client(apiBaseUrl, source)
+        val key = accountKey(apiBaseUrl, tokenPair.accessToken)
+        client = client(apiBaseUrl, source, responseCache(key))
+        currentAccount.value = key
         state.value = SessionState.SignedIn(Session(apiBaseUrl))
     }
 
@@ -152,7 +176,11 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
         }
         tokens = null
         client = null
+        val endedAccount = currentAccount.value
+        currentAccount.value = null
+        cacheStatus.reset()
         cleanups.forEach { runCatching { it() } }
+        if (endedAccount != null) accountCleanups.forEach { runCatching { it(endedAccount, expired) } }
         state.value = SessionState.SignedOut(expired)
     }
 
