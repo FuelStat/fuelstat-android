@@ -20,8 +20,8 @@
         <item quantity="other">%1$d Fahrzeuge</item>
     </plurals>
     <plurals name="admin_entries">
-        <item quantity="one">%1$d Eintrag</item>
-        <item quantity="other">%1$d Einträge</item>
+        <item quantity="one">%1$s Eintrag</item>
+        <item quantity="other">%1$s Einträge</item>
     </plurals>
     <string name="admin_of">%1$s von %2$s</string>
 

@@ -45,6 +45,7 @@ import org.fuelstat.android.R
 import org.fuelstat.android.design.PrimaryButton
 import org.fuelstat.android.design.SecondaryText
 import org.fuelstat.android.design.Spacing
+import org.fuelstat.android.ui.account.SignOutDialog
 
 /**
  * Shows [content] and covers it while the app is locked. The content stays in the composition, so a half-filled form is
@@ -74,7 +75,9 @@ fun AppLockHost(lock: AppLock, content: @Composable () -> Unit) {
                 deviceSecure = lock.isDeviceSecure
                 onPauseOrDispose {}
             }
-            LockScreen(deviceSecure, onUnlock = { lock.authenticate(LockPurpose.UNLOCK) }, onSignOut = lock::signOut)
+            var askSignOut by remember { mutableStateOf(false) }
+            LockScreen(deviceSecure, onUnlock = { lock.authenticate(LockPurpose.UNLOCK) }, onSignOut = { askSignOut = true })
+            SignOutDialog(askSignOut, lock::pendingCount, onConfirm = lock::signOut, onDismiss = { askSignOut = false })
         }
     }
 }

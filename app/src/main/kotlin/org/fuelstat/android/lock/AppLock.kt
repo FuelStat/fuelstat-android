@@ -1,5 +1,6 @@
 package org.fuelstat.android.lock
 
+import androidx.glance.appwidget.updateAll
 import android.app.KeyguardManager
 import android.os.Build
 import android.os.SystemClock
@@ -30,6 +31,8 @@ import kotlinx.coroutines.launch
 import org.fuelstat.android.AppContainer
 import org.fuelstat.android.R
 import org.fuelstat.android.data.SessionState
+import org.fuelstat.android.ui.account.signOutAndClear
+import org.fuelstat.android.widget.VehicleWidget
 
 /** What a successful check of the user is for. */
 enum class LockPurpose { UNLOCK, TURN_ON, TURN_OFF }
@@ -65,15 +68,25 @@ internal class AppLockViewModel(private val container: AppContainer) : ViewModel
     fun onSucceeded() {
         when (purpose) {
             LockPurpose.UNLOCK -> change { it.unlocked() }
-            LockPurpose.TURN_ON -> container.scope.launch { container.settings.setLockEnabled(true) }
-            LockPurpose.TURN_OFF -> container.scope.launch { container.settings.setLockEnabled(false) }
+            LockPurpose.TURN_ON -> setEnabled(true)
+            LockPurpose.TURN_OFF -> setEnabled(false)
             null -> Unit
         }
         purpose = null
     }
 
+    private fun setEnabled(enabled: Boolean) {
+        container.scope.launch {
+            container.settings.setLockEnabled(enabled)
+            // Widgets hide amounts while the lock is on and must not wait for their next refresh.
+            VehicleWidget().updateAll(container.application)
+        }
+    }
+
+    suspend fun pendingCount(): Int = container.outbox.pendingCount()
+
     fun signOut() {
-        container.scope.launch { container.sessions.signOut() }
+        container.scope.launch { container.signOutAndClear() }
     }
 
     private fun change(transform: (LockState) -> LockState) {
@@ -150,6 +163,8 @@ class AppLock(private val activity: FragmentActivity, container: AppContainer) {
         model.promptedForLock = true
         authenticate(LockPurpose.UNLOCK)
     }
+
+    internal suspend fun pendingCount(): Int = model.pendingCount()
 
     internal fun signOut() = model.signOut()
 

@@ -113,6 +113,11 @@ internal suspend fun AppContainer.clearImageCache() = withContext(Dispatchers.IO
     loader.diskCache?.clear()
 }
 
+internal suspend fun AppContainer.signOutAndClear() {
+    sessions.signOut()
+    clearImageCache()
+}
+
 @Composable
 internal fun AccountScreen(container: AppContainer, nav: NavController) {
     val viewModel = viewModel { AccountViewModel(container) }

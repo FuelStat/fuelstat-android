@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -142,10 +143,7 @@ internal class ProfileViewModel(private val container: AppContainer) : LoadViewM
 
     fun signOut() {
         // Not in the scope of this screen, which ends with the session.
-        container.scope.launch {
-            container.sessions.signOut()
-            container.clearImageCache()
-        }
+        container.scope.launch { container.signOutAndClear() }
     }
 
     fun dismissWhatsNew() {
@@ -230,20 +228,29 @@ internal fun ProfileContent(
         }
         DestructiveButton(stringResource(R.string.profile_logout), { askSignOut = true }, icon = R.drawable.ic_logout)
     }
-    pendingWhen(askSignOut, pendingCount)?.let { pending ->
-        val warning = signOutWarning(pending)
-        ConfirmDialog(
-            title = stringResource(R.string.profile_logout_confirm_title),
-            text = listOfNotNull(warning, stringResource(R.string.profile_logout_confirm_text)).joinToString("\n\n"),
-            confirmLabel = stringResource(R.string.profile_logout),
-            onConfirm = {
-                askSignOut = false
-                onSignOut()
-            },
-            onDismiss = { askSignOut = false },
-            destructive = warning != null,
-        )
-    }
+    SignOutDialog(
+        askSignOut, pendingCount,
+        onConfirm = {
+            askSignOut = false
+            onSignOut()
+        },
+        onDismiss = { askSignOut = false },
+    )
+}
+
+/** Asks before signing out and names the entries that would be lost; also used by the lock screen. */
+@Composable
+internal fun SignOutDialog(visible: Boolean, pendingCount: suspend () -> Int, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val pending = pendingWhen(visible, pendingCount) ?: return
+    val warning = signOutWarning(pending)
+    ConfirmDialog(
+        title = stringResource(R.string.profile_logout_confirm_title),
+        text = listOfNotNull(warning, stringResource(R.string.profile_logout_confirm_text)).joinToString("\n\n"),
+        confirmLabel = stringResource(R.string.profile_logout),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        destructive = warning != null,
+    )
 }
 
 @Composable
@@ -322,8 +329,10 @@ private fun VehicleGroups(ui: ProfileUi, onOpen: (Any) -> Unit) {
                     null
                 },
             )
-            // Only for the eye: the text above says the same.
-            if (invitations > 0) Badge(Modifier.padding(end = 52.dp).size(12.dp), containerColor = MaterialTheme.colorScheme.primary)
+            // Only for the eye, the text says the same; with a very large font there is no room for it.
+            if (invitations > 0 && LocalDensity.current.fontScale < 1.5f) {
+                Badge(Modifier.padding(end = 52.dp).size(12.dp), containerColor = MaterialTheme.colorScheme.primary)
+            }
         }
         NavigationRow(
             stringResource(R.string.account_row_export),

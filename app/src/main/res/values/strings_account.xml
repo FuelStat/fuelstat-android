@@ -72,7 +72,7 @@
     <string name="account_password_done_text">Alle anderen Geräte sind abgemeldet. Melde dich dort mit dem neuen Passwort an.</string>
 
     <!-- Two-factor -->
-    <string name="account_mfa_title">Zwei-Faktor-Anmeldung</string>
+    <string name="account_mfa_title">Zwei-Faktor</string>
     <string name="account_mfa_intro">Schütze dein Konto mit einem zweiten Schritt. Beim Anmelden gibst du dann zusätzlich einen Code aus einer Authenticator-App ein.</string>
     <string name="account_mfa_start">Einrichten</string>
     <string name="account_mfa_step_app">1. Authenticator-App verbinden</string>
