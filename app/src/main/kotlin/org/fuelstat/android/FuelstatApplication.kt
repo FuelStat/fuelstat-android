@@ -1,21 +1,47 @@
 package org.fuelstat.android
 
 import android.app.Application
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.crossfade
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.fuelstat.android.data.AccountRepository
+import org.fuelstat.android.data.AppSettings
+import org.fuelstat.android.data.DataChanges
 import org.fuelstat.android.data.SessionRepository
+import org.fuelstat.android.data.VehicleRepository
 
-class FuelstatApplication : Application() {
+class FuelstatApplication : Application(), SingletonImageLoader.Factory {
     /** App-wide objects (manual dependency injection; small enough not to need a framework yet). */
     lateinit var container: AppContainer
         private set
 
     override fun onCreate() {
         super.onCreate()
-        container = AppContainer(this, MainScope())
+        container = AppContainer(this, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
     }
+
+    /** Photos use the same HTTP client as the API; see [org.fuelstat.android.ui.ApiPhoto] for the cache key. */
+    override fun newImageLoader(context: PlatformContext): ImageLoader = ImageLoader.Builder(context)
+        .components {
+            add(OkHttpNetworkFetcherFactory(callFactory = { container.sessions.httpClient }))
+        }
+        .crossfade(true)
+        .build()
 }
 
-class AppContainer(application: Application, scope: CoroutineScope) {
+class AppContainer(val application: Application, val scope: CoroutineScope) {
+    val settings = AppSettings(application, scope)
     val sessions = SessionRepository(application, scope)
+    val account = AccountRepository(sessions)
+    val vehicles = VehicleRepository(sessions, scope)
+    val changes = DataChanges()
+
+    /** Link or shortcut the app was opened with (`https`, `biazu://`, `fuelstat://`), until a screen handled it. */
+    val pendingLink = MutableStateFlow<String?>(null)
 }

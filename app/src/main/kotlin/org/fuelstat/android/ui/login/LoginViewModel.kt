@@ -14,6 +14,8 @@ import org.fuelstat.android.ui.UiText
 import org.fuelstat.android.ui.toUiText
 import org.fuelstat.core.ServerAddress
 import org.fuelstat.core.api.LoginResult
+import org.fuelstat.core.api.login
+import org.fuelstat.core.api.loginMfa
 
 data class LoginUiState(
     val server: String = ServerAddress.DEFAULT_API_BASE_URL,
@@ -63,8 +65,8 @@ class LoginViewModel(private val sessions: SessionRepository) : ViewModel() {
         if (!current.canSubmit) return
         val baseUrl = baseUrl() ?: return state.update { it.copy(error = UiText(R.string.error_invalid_server)) }
         run {
-            when (val result = sessions.publicApi(baseUrl).login(current.email.trim(), current.password)) {
-                is LoginResult.Success -> sessions.signIn(baseUrl, result.token)
+            when (val result = sessions.publicApi(baseUrl).login(current.email.trim(), current.password, sessions.device)) {
+                is LoginResult.Success -> sessions.signIn(baseUrl, result.tokens)
                 is LoginResult.MfaRequired -> state.update { it.copy(mfaToken = result.mfaToken, code = "") }
             }
         }
@@ -76,8 +78,8 @@ class LoginViewModel(private val sessions: SessionRepository) : ViewModel() {
         if (!current.canSubmitCode) return
         val baseUrl = baseUrl() ?: return
         run {
-            val result = sessions.publicApi(baseUrl).loginMfa(mfaToken, current.code)
-            sessions.signIn(baseUrl, result.token)
+            val result = sessions.publicApi(baseUrl).loginMfa(mfaToken, current.code, sessions.device)
+            sessions.signIn(baseUrl, result.tokens)
         }
     }
 

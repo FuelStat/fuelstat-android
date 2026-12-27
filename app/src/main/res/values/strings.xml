@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name" translatable="false">Fuelstat</string>
+  <string name="app_name" translatable="false">Biazu</string>
 
   <!-- Sign-in -->
-  <string name="login_title">Willkommen bei Fuelstat</string>
+  <string name="login_title">Willkommen bei Biazu</string>
   <string name="login_subtitle">Tankfüllungen, Ladevorgänge und Kosten deiner Fahrzeuge an einem Ort.</string>
   <string name="login_email">E-Mail-Adresse</string>
   <string name="login_password">Passwort</string>
@@ -26,11 +26,27 @@
   <string name="error_invalid_mfa_code">Der Code ist falsch oder wurde schon verwendet.</string>
   <string name="error_invalid_mfa_token">Die Anmeldung ist abgelaufen. Bitte noch einmal anmelden.</string>
   <string name="error_too_many_attempts">Zu viele Versuche. Bitte in 15 Minuten erneut probieren.</string>
-  <string name="error_network">Keine Verbindung zum Server. Bitte Internetverbindung und Serveradresse prüfen.</string>
-  <string name="error_invalid_response">Der Server hat unerwartet geantwortet. Ist das ein Fuelstat-Server?</string>
-  <string name="error_server">Auf dem Server ist ein Fehler aufgetreten. Bitte später erneut versuchen.</string>
-  <string name="error_session_ended">Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.</string>
-  <string name="error_generic">Etwas ist schiefgelaufen (%1$s).</string>
+  <string name="error_invalid_response">Der Server hat unerwartet geantwortet. Prüfe die Serveradresse.</string>
+  <string name="error_network">Keine Verbindung. Prüfe dein Netz und versuche es erneut.</string>
+  <string name="error_server">Das hat gerade nicht geklappt. Versuche es gleich noch einmal.</string>
+  <string name="error_unexpected">Das hat nicht geklappt. Versuche es noch einmal.</string>
+  <string name="error_session_ended">Du bist abgemeldet. Melde dich bitte neu an.</string>
+  <string name="error_invalid_password">Das Passwort ist falsch.</string>
+  <string name="error_plan_required">Das ist in deinem Tarif nicht enthalten.</string>
+  <string name="error_email_not_verified">Bestätige zuerst deine E-Mail-Adresse. Den Link findest du in der Mail von uns.</string>
+  <string name="error_vehicle_archived">Dieses Fahrzeug ist archiviert und nur lesbar.</string>
+  <string name="error_read_only">Du kannst dieses Fahrzeug nur ansehen.</string>
+  <string name="error_entry_not_editable">Diesen Eintrag kann nur ändern, wer ihn erfasst hat.</string>
+  <string name="error_owner_only">Das kann nur der Besitzer des Fahrzeugs.</string>
+  <string name="error_edit_window">Der Eintrag ist älter als 14 Tage. Du kannst nur noch den Kilometerstand nachtragen.</string>
+  <string name="error_conflict">Das wurde inzwischen an anderer Stelle geändert. Lade neu und ändere es dann noch einmal.</string>
+  <string name="error_external_quota">Die Suche ist für heute ausgelastet. Trage den Ort von Hand ein.</string>
+  <string name="error_too_many_requests">Gerade sind zu viele Anfragen unterwegs. Versuche es in einer Minute erneut.</string>
+  <string name="error_forbidden">Dafür fehlt dir die Berechtigung.</string>
+  <string name="error_not_found">Das gibt es nicht oder du hast keinen Zugriff darauf.</string>
+  <string name="error_too_large">Die Datei ist zu groß.</string>
+  <string name="error_app_update">Bitte aktualisiere die App, um weiterzumachen.</string>
+  <string name="error_invalid_input">Prüfe deine Eingaben. Ein Wert passt noch nicht.</string>
   <string name="retry">Erneut versuchen</string>
 
   <!-- Navigation -->
@@ -38,7 +54,7 @@
   <string name="nav_entries">Einträge</string>
   <string name="nav_stats">Statistik</string>
   <string name="nav_profile">Profil</string>
-  <string name="action_add_entry">Eintrag hinzufügen</string>
+  <string name="action_add_entry">Eintrag erfassen</string>
   <string name="coming_soon">Kommt in einer der nächsten Versionen.</string>
 
   <!-- Start -->
@@ -60,6 +76,7 @@
   <string name="profile_logout">Abmelden</string>
   <string name="profile_logout_confirm_title">Abmelden?</string>
   <string name="profile_logout_confirm_text">Deine Daten bleiben auf dem Server. Du kannst dich jederzeit wieder anmelden.</string>
+  <string name="back">Zurück</string>
   <string name="cancel">Abbrechen</string>
   <string name="loading">Wird geladen …</string>
 

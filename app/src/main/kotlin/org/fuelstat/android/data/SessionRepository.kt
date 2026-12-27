@@ -11,19 +11,28 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import org.fuelstat.android.BuildConfig
 import org.fuelstat.core.ServerAddress
+import org.fuelstat.core.api.ApiException
+import org.fuelstat.core.api.DeviceInfo
 import org.fuelstat.core.api.FuelstatApi
+import org.fuelstat.core.api.NoTokens
+import org.fuelstat.core.api.SessionTokens
+import org.fuelstat.core.api.TokenPair
+import org.fuelstat.core.api.TokenSource
+import org.fuelstat.core.api.endCurrentSession
+import org.fuelstat.core.api.refreshSession
 import java.util.concurrent.TimeUnit
 
 /** The signed-in account on one server. */
-data class Session(val apiBaseUrl: String, val token: String)
+data class Session(val apiBaseUrl: String)
 
 sealed interface SessionState {
     data object Loading : SessionState
 
-    /** [expired] is true when the server ended the session (token revoked or too old). */
+    /** [expired] is true when the server ended the session (signed out elsewhere, password changed). */
     data class SignedOut(val expired: Boolean = false) : SessionState
 
     data class SignedIn(val session: Session) : SessionState
@@ -32,71 +41,124 @@ sealed interface SessionState {
 private val Context.sessionStore by preferencesDataStore(name = "session")
 
 /**
- * Holds the session: server address and access token.
+ * Holds the device session: server address, access token and refresh token.
  *
- * The token is stored only encrypted with a Keystore key ([TokenCipher]) and is never logged.
+ * Both tokens are stored only encrypted with a Keystore key ([TokenCipher]) and are never logged.
  */
 class SessionRepository(context: Context, private val scope: CoroutineScope) {
     private val store = context.applicationContext.sessionStore
     private val cipher = TokenCipher()
     private val state = MutableStateFlow<SessionState>(SessionState.Loading)
+    private var tokens: SessionTokens? = null
+    private var client: FuelstatApi? = null
+
+    /** Removes everything that belongs to the account (cache, reminders, widgets); runs before the state changes. */
+    private val cleanups = mutableListOf<suspend () -> Unit>()
 
     val sessionState: StateFlow<SessionState> = state.asStateFlow()
 
-    private val httpClient = OkHttpClient.Builder()
+    val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .build()
 
-    private val userAgent = "Fuelstat-Android/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})"
+    /** Shown in the list of signed-in devices; the model name only, nothing that identifies this device. */
+    val device: DeviceInfo = DeviceInfo(
+        name = listOf(Build.MANUFACTURER.replaceFirstChar(Char::uppercase), Build.MODEL).distinct().joinToString(" ").take(60),
+        appVersion = BuildConfig.VERSION_NAME,
+    )
+
+    private val userAgent = "Biazu-Android/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})"
 
     init {
         scope.launch {
             val prefs = store.data.first()
-            val baseUrl = prefs[KEY_SERVER]
-            val token = prefs[KEY_TOKEN]?.let(cipher::decrypt)
-            state.value = if (baseUrl != null && token != null) {
-                SessionState.SignedIn(Session(baseUrl, token))
+            val baseUrl = prefs[KEY_SERVER]?.let(ServerAddress::current)
+            val access = prefs[KEY_TOKEN]?.let(cipher::decrypt)
+            if (baseUrl != null && access != null) {
+                start(baseUrl, TokenPair(access, prefs[KEY_REFRESH_TOKEN]?.let(cipher::decrypt)))
             } else {
-                SessionState.SignedOut()
+                state.value = SessionState.SignedOut()
             }
         }
     }
 
     /** Server used last, to prefill the sign-in screen. */
-    suspend fun lastServer(): String = store.data.first()[KEY_SERVER] ?: ServerAddress.DEFAULT_API_BASE_URL
+    suspend fun lastServer(): String =
+        store.data.first()[KEY_SERVER]?.let(ServerAddress::current) ?: ServerAddress.DEFAULT_API_BASE_URL
 
-    suspend fun signIn(apiBaseUrl: String, token: String) {
-        store.edit {
-            it[KEY_SERVER] = apiBaseUrl
-            it[KEY_TOKEN] = cipher.encrypt(token)
-        }
-        state.value = SessionState.SignedIn(Session(apiBaseUrl, token))
+    /** Waits until the stored session is loaded; for workers, widgets and tiles that run without the UI. */
+    suspend fun awaitSession(): Session? =
+        (sessionState.first { it != SessionState.Loading } as? SessionState.SignedIn)?.session
+
+    suspend fun signIn(apiBaseUrl: String, tokenPair: TokenPair) {
+        store.edit { it[KEY_SERVER] = apiBaseUrl }
+        save(tokenPair)
+        start(apiBaseUrl, tokenPair)
     }
 
-    suspend fun signOut(expired: Boolean = false) {
-        store.edit { it.remove(KEY_TOKEN) }
-        state.value = SessionState.SignedOut(expired)
+    /** Keeps this device signed in after a password change, which ends all previous sessions. */
+    suspend fun replaceTokens(tokenPair: TokenPair) {
+        tokens?.replace(tokenPair)
     }
 
-    /** Client without a token, for the sign-in. */
-    fun publicApi(apiBaseUrl: String): FuelstatApi = FuelstatApi(apiBaseUrl, httpClient, userAgent)
+    /** Signs out here and, if the server can be reached, ends the device session there. */
+    suspend fun signOut() {
+        client?.let { api -> withTimeoutOrNull(5_000) { runCatching { api.endCurrentSession() } } }
+        clear(expired = false)
+    }
 
-    /** Client for the current session. Signs out when the server rejects the token. */
-    fun api(): FuelstatApi {
-        val session = (state.value as? SessionState.SignedIn)?.session
-            ?: error("No session")
-        return FuelstatApi(
-            baseUrl = session.apiBaseUrl,
-            client = httpClient,
-            userAgent = userAgent,
-            token = { (state.value as? SessionState.SignedIn)?.session?.token },
-            onUnauthorized = { scope.launch { signOut(expired = true) } },
+    /** Forgets the session without telling the server, e.g. after the account was deleted. */
+    suspend fun clearSession() = clear(expired = false)
+
+    fun onSignOut(cleanup: suspend () -> Unit) {
+        cleanups += cleanup
+    }
+
+    /** Client without a token, for sign-in, registration and mail links. */
+    fun publicApi(apiBaseUrl: String): FuelstatApi = client(apiBaseUrl, NoTokens)
+
+    /** Client of the current session. It renews the access token itself. */
+    fun api(): FuelstatApi = client ?: throw ApiException.Http(401, "missing_token", null)
+
+    private fun client(baseUrl: String, source: TokenSource) =
+        FuelstatApi(baseUrl, httpClient, userAgent, "android/${BuildConfig.VERSION_NAME}", source)
+
+    private fun start(apiBaseUrl: String, tokenPair: TokenPair) {
+        val source = SessionTokens(
+            initial = tokenPair,
+            scope = scope,
+            exchange = { publicApi(apiBaseUrl).refreshSession(it, BuildConfig.VERSION_NAME) },
+            save = ::save,
+            onEnded = { clear(expired = true) },
         )
+        tokens = source
+        client = client(apiBaseUrl, source)
+        state.value = SessionState.SignedIn(Session(apiBaseUrl))
+    }
+
+    private suspend fun save(tokenPair: TokenPair) {
+        store.edit { prefs ->
+            prefs[KEY_TOKEN] = cipher.encrypt(tokenPair.accessToken)
+            val refresh = tokenPair.refreshToken
+            if (refresh != null) prefs[KEY_REFRESH_TOKEN] = cipher.encrypt(refresh) else prefs.remove(KEY_REFRESH_TOKEN)
+        }
+    }
+
+    private suspend fun clear(expired: Boolean) {
+        store.edit {
+            it.remove(KEY_TOKEN)
+            it.remove(KEY_REFRESH_TOKEN)
+        }
+        tokens = null
+        client = null
+        cleanups.forEach { runCatching { it() } }
+        state.value = SessionState.SignedOut(expired)
     }
 
     private companion object {
         val KEY_SERVER = stringPreferencesKey("api_base_url")
         val KEY_TOKEN = stringPreferencesKey("token_encrypted")
+        val KEY_REFRESH_TOKEN = stringPreferencesKey("refresh_token_encrypted")
     }
 }

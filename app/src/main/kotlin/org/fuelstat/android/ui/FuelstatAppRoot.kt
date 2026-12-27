@@ -19,7 +19,7 @@ fun FuelstatAppRoot(container: AppContainer) {
         when (val current = state) {
             SessionState.Loading -> LoadingState()
             is SessionState.SignedOut -> LoginScreen(container, sessionExpired = current.expired)
-            is SessionState.SignedIn -> MainScreen(container, current.session)
+            is SessionState.SignedIn -> MainScreen(container)
         }
     }
 }
