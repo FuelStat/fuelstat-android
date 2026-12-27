@@ -7,6 +7,12 @@
     <!-- Reminders on this device; asked for only when the user switches them on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Only for "In der Nähe suchen", asked after a tap; never in the background. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
     <!--
         Backup is off: the access token is encrypted with a key from the Android Keystore that never
         leaves the device, so a restored copy would be useless. Data lives on the server anyway.
