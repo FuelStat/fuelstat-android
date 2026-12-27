@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- List -->
+    <string name="vehicles_title">Fahrzeuge</string>
+    <string name="vehicles_add">Fahrzeug hinzufügen</string>
+    <string name="vehicles_default">Standardfahrzeug</string>
+    <string name="vehicles_sort">Reihenfolge ändern</string>
+    <string name="vehicles_sort_done">Fertig</string>
+    <string name="vehicles_sort_hint">Das erste Fahrzeug ist dein Standardfahrzeug. Es ist nach dem Öffnen der App gewählt.</string>
+    <string name="vehicles_move_up">%1$s nach oben schieben</string>
+    <string name="vehicles_move_down">%1$s nach unten schieben</string>
+    <string name="vehicles_shared_by">Geteilt von %1$s</string>
+    <string name="vehicles_no_active">Du hast gerade kein aktives Fahrzeug.</string>
+    <string name="vehicles_empty_title">Noch kein Fahrzeug angelegt</string>
+    <string name="vehicles_empty_text">Lege dein erstes Fahrzeug an, danach kannst du Tankfüllungen, Ladevorgänge und Ausgaben erfassen.</string>
+    <string name="vehicles_archive">Archiv (%1$d)</string>
+    <string name="vehicles_archive_hint">Verkaufte und stillgelegte Fahrzeuge. Alle Daten bleiben lesbar. Zum Ändern aktivierst du ein Fahrzeug wieder.</string>
+
+    <!-- Page of a vehicle -->
+    <string name="vehicles_service">Service</string>
+    <string name="vehicles_trips">Fahrten</string>
+    <string name="vehicles_data_title">Fahrzeugdaten</string>
+    <string name="vehicles_export">Berichte und Export</string>
+    <string name="vehicles_archived_note">%1$s. Das Fahrzeug ist archiviert und nur lesbar.</string>
+
+    <!-- Form -->
+    <string name="vehicles_edit">Fahrzeugdaten bearbeiten</string>
+    <string name="vehicles_edit_short">Bearbeiten</string>
+    <string name="vehicles_create">Fahrzeug anlegen</string>
+    <string name="vehicles_save">Speichern</string>
+    <string name="vehicles_reload">Neu laden</string>
+    <string name="vehicles_reloaded">Neu geladen. Was du geändert hast, steht noch im Formular.</string>
+    <string name="vehicles_discard_title">Eingaben verwerfen?</string>
+    <string name="vehicles_discard_text">Deine Änderungen sind noch nicht gespeichert.</string>
+    <string name="vehicles_discard">Verwerfen</string>
+    <string name="vehicles_keep_editing">Weiter bearbeiten</string>
+    <string name="vehicles_section_basics">Grunddaten</string>
+    <string name="vehicles_section_engine">Antrieb</string>
+    <string name="vehicles_section_technical">Technik</string>
+    <string name="vehicles_section_model">Marke und Modell</string>
+    <string name="vehicles_section_purchase">Kauf und Restwert</string>
+    <string name="vehicles_section_intervals">Intervalle laut Hersteller</string>
+    <string name="vehicles_section_insurance">Versicherung und Steuer</string>
+    <string name="vehicles_section_tyres">Reifen</string>
+    <string name="vehicles_section_dates">Kauf und Termine</string>
+    <string name="vehicles_name">Name</string>
+    <string name="vehicles_name_hint">z. B. Familienkutsche</string>
+    <string name="vehicles_plate">Kennzeichen</string>
+    <string name="vehicles_brand">Marke</string>
+    <string name="vehicles_brand_hint">z. B. Kia</string>
+    <string name="vehicles_model">Modell</string>
+    <string name="vehicles_model_hint">z. B. Ceed SW</string>
+    <string name="vehicles_brand_model">Marke und Modell</string>
+    <string name="vehicles_year">Baujahr</string>
+    <string name="vehicles_first_registration">Erstzulassung</string>
+    <string name="vehicles_first_registration_hint">Ohne TÜV-Eintrag gilt: erster TÜV 36 Monate nach der Erstzulassung.</string>
+    <string name="vehicles_vin">FIN (Fahrgestellnummer)</string>
+    <string name="vehicles_vin_hint">11 bis 17 Zeichen, ohne I, O und Q</string>
+    <string name="vehicles_fuel_type">Antriebsart</string>
+    <string name="vehicles_tank">Tankgröße</string>
+    <string name="vehicles_battery">Akkugröße</string>
+    <string name="vehicles_fuels">Kraftstoffe</string>
+    <string name="vehicles_fuels_hint">Für mehrere Kraftstoffe (z. B. Benzin und Autogas) oder wechselnde Sorten (z. B. E5 und E10). Mindestens einer bleibt gewählt.</string>
+    <string name="vehicles_fuels_more">Weitere Kraftstoffe zeigen</string>
+    <string name="vehicles_fuels_less">Nur gewählte Kraftstoffe zeigen</string>
+    <string name="vehicles_default_fuel">Standard-Kraftstoff</string>
+    <string name="vehicles_default_fuel_hint">Ist bei neuen Einträgen vorausgewählt.</string>
+    <string name="vehicles_co2">CO₂ für Strom</string>
+    <string name="vehicles_co2_default">Deutscher Strommix</string>
+    <string name="vehicles_co2_hint">Leer: deutscher Strommix. Für Ökostrom oder eigenen Solarstrom trägst du einen kleineren Wert ein.</string>
+    <string name="vehicles_co2_hint_value">Leer: deutscher Strommix (%1$s). Für Ökostrom oder eigenen Solarstrom trägst du einen kleineren Wert ein.</string>
+    <string name="vehicles_purchase">Kauf</string>
+    <string name="vehicles_purchase_date">Kaufdatum</string>
+    <string name="vehicles_purchase_price">Kaufpreis</string>
+    <string name="vehicles_odometer">Kilometerstand beim Kauf</string>
+    <string name="vehicles_odometer_hint">Wird für die Fahrleistung verwendet.</string>
+    <string name="vehicles_residual">Geschätzter Restwert</string>
+    <string name="vehicles_residual_hint">Heutiger Wert des Fahrzeugs, für den Wertverlust. Beim Verkauf zählt der Erlös.</string>
+    <string name="vehicles_intervals_hint">Leer: Wartung alle 12 Monate oder 15.000 km.</string>
+    <string name="vehicles_months">Monate</string>
+    <string name="vehicles_service_months">Wartung alle</string>
+    <string name="vehicles_service_km">Wartung alle (Strecke)</string>
+    <string name="vehicles_oil_months">Ölwechsel alle</string>
+    <string name="vehicles_oil_km">Ölwechsel alle (Strecke)</string>
+    <string name="vehicles_service_interval">Wartung</string>
+    <string name="vehicles_oil_interval">Ölwechsel</string>
+    <string name="vehicles_interval_months">%1$d Monate</string>
+    <string name="vehicles_interval_both">%1$s oder %2$s</string>
+    <string name="vehicles_interval_default">Standard: 12 Monate oder 15.000 km</string>
+    <string name="vehicles_due_hint">Mit dem Monat der Fälligkeit wirst du auch ohne früheren Eintrag erinnert.</string>
+    <string name="vehicles_insurance">Versicherung</string>
+    <string name="vehicles_premium">Beitrag pro Jahr</string>
+    <string name="vehicles_insurance_due">Versicherung fällig im</string>
+    <string name="vehicles_tax">Kfz-Steuer pro Jahr</string>
+    <string name="vehicles_tax_short">Kfz-Steuer</string>
+    <string name="vehicles_tax_due">Steuer fällig im</string>
+    <string name="vehicles_due_in">fällig im %1$s</string>
+    <string name="vehicles_no_value">keine Angabe</string>
+    <string name="vehicles_tyres_summer">Reifengröße Sommer</string>
+    <string name="vehicles_tyres_winter">Reifengröße Winter</string>
+    <string name="vehicles_tyres_hint">z. B. 205/55 R16 91V</string>
+
+    <!-- Errors at a field -->
+    <string name="vehicles_check_fields">Prüfe die markierten Felder.</string>
+    <string name="vehicles_invalid_name">Gib dem Fahrzeug einen Namen.</string>
+    <string name="vehicles_invalid_too_long">Höchstens %1$d Zeichen.</string>
+    <string name="vehicles_invalid_year">Das Baujahr passt nicht. Gib es mit vier Ziffern ein.</string>
+    <string name="vehicles_invalid_vin">Die FIN hat höchstens 17 Zeichen.</string>
+    <string name="vehicles_invalid_co2">Der Wert liegt zwischen 0 und 2.</string>
+    <string name="vehicles_invalid_interval_months">Zwischen 1 und 60 Monaten.</string>
+    <string name="vehicles_invalid_interval_km">Zwischen 1.000 und 100.000 km.</string>
+    <string name="vehicles_invalid_value">Dieser Wert passt nicht.</string>
+    <string name="vehicles_invalid_until">Das Ende liegt vor dem Beginn.</string>
+    <string name="vehicles_invalid_status_value">Prüfe Datum, Kilometerstand und Betrag.</string>
+
+    <!-- Photo -->
+    <string name="vehicles_photo">Foto</string>
+    <string name="vehicles_photo_none">Noch kein Foto.</string>
+    <string name="vehicles_photo_description">Foto von %1$s</string>
+    <string name="vehicles_photo_pick">Foto wählen</string>
+    <string name="vehicles_photo_take">Foto aufnehmen</string>
+    <string name="vehicles_photo_remove">Foto entfernen</string>
+    <string name="vehicles_photo_remove_title">Foto entfernen?</string>
+    <string name="vehicles_photo_remove_text">Das Fahrzeug zeigt danach wieder ein Symbol.</string>
+    <string name="vehicles_photo_uploading">Foto wird hochgeladen</string>
+    <string name="vehicles_photo_saved">Foto gespeichert.</string>
+    <string name="vehicles_photo_removed">Foto entfernt.</string>
+    <string name="vehicles_photo_unreadable">Dieses Bild lässt sich nicht lesen. Wähle ein anderes.</string>
+    <string name="vehicles_no_camera">Auf diesem Gerät ist keine Kamera-App installiert.</string>
+
+    <!-- Status -->
+    <string name="vehicles_status">Status</string>
+    <string name="vehicles_status_active">Aktiv</string>
+    <string name="vehicles_status_sold">Verkauft</string>
+    <string name="vehicles_status_sold_on">Verkauft am %1$s</string>
+    <string name="vehicles_status_parked">Stillgelegt</string>
+    <string name="vehicles_status_parked_from">Stillgelegt ab %1$s</string>
+    <string name="vehicles_status_parked_range">Stillgelegt von %1$s bis %2$s</string>
+    <string name="vehicles_archive_explanation">Das Fahrzeug kommt ins Archiv. Alle Daten bleiben lesbar, Erinnerungen entfallen.</string>
+    <string name="vehicles_mark_sold">Als verkauft markieren</string>
+    <string name="vehicles_mark_parked">Als stillgelegt markieren</string>
+    <string name="vehicles_sold_edit">Verkauf bearbeiten</string>
+    <string name="vehicles_parked_edit">Zeitraum bearbeiten</string>
+    <string name="vehicles_status_save">Speichern</string>
+    <string name="vehicles_sale">Verkauf</string>
+    <string name="vehicles_sold_on">Verkauft am</string>
+    <string name="vehicles_odometer_now">Kilometerstand</string>
+    <string name="vehicles_sale_price">Erlös</string>
+    <string name="vehicles_parked_from">Stillgelegt ab</string>
+    <string name="vehicles_parked_until">Abgemeldet bis (optional)</string>
+    <string name="vehicles_parked_hint">Das Fahrzeug wird nicht von selbst wieder aktiv, auch nicht nach diesem Datum.</string>
+    <string name="vehicles_sold_done">Das Fahrzeug ist als verkauft archiviert.</string>
+    <string name="vehicles_parked_done">Das Fahrzeug ist als stillgelegt archiviert.</string>
+    <string name="vehicles_reactivate">Wieder aktivieren</string>
+    <string name="vehicles_reactivate_hint">Nach dem Aktivieren kannst du wieder Einträge erfassen und die Daten ändern.</string>
+    <string name="vehicles_reactivate_title">Fahrzeug wieder aktivieren?</string>
+    <string name="vehicles_reactivate_text">Es steht danach wieder bei deinen aktiven Fahrzeugen, und Erinnerungen laufen weiter.</string>
+    <string name="vehicles_reactivated">Das Fahrzeug ist wieder aktiv.</string>
+
+    <!-- Delete -->
+    <string name="vehicles_delete_title">Fahrzeug löschen</string>
+    <string name="vehicles_delete_hint">Löscht das Fahrzeug mit allen Einträgen, Fahrten und Bildern endgültig. Zum Aufheben der Daten nutzt du besser das Archiv.</string>
+    <string name="vehicles_delete_confirm_title">„%1$s“ löschen?</string>
+    <string name="vehicles_delete_confirm_text">Alle Tank- und Ladevorgänge, Ausgaben, Fahrten und Bilder dieses Fahrzeugs werden mitgelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="vehicles_delete_confirm">Endgültig löschen</string>
+
+    <!-- Sharing -->
+    <string name="vehicles_sharing_section">Teilen</string>
+    <string name="vehicles_shared_with">Geteilt mit</string>
+    <string name="vehicles_not_shared">Außer dir hat niemand Zugriff.</string>
+    <string name="vehicles_role_owner">Besitzer</string>
+    <string name="vehicles_role_editor">Mitfahrer</string>
+    <string name="vehicles_role_editor_long">Mitfahrer: ansehen und erfassen</string>
+    <string name="vehicles_role_viewer">Nur ansehen</string>
+    <string name="vehicles_member_you">%1$s (du)</string>
+    <string name="vehicles_remove_member">Zugriff entziehen</string>
+    <string name="vehicles_remove_member_named">%1$s den Zugriff entziehen</string>
+    <string name="vehicles_remove_member_title">Zugriff entziehen?</string>
+    <string name="vehicles_remove_member_text">%1$s sieht das Fahrzeug dann nicht mehr. Bereits erfasste Einträge bleiben beim Fahrzeug.</string>
+    <string name="vehicles_member_removed">Zugriff entzogen.</string>
+    <string name="vehicles_role_changed">Rolle geändert.</string>
+    <string name="vehicles_open_invitations">Offene Einladungen</string>
+    <string name="vehicles_invitation_details">%1$s · gültig bis %2$s</string>
+    <string name="vehicles_withdraw_named">Einladung an %1$s zurückziehen</string>
+    <string name="vehicles_withdrawn">Einladung zurückgezogen.</string>
+    <string name="vehicles_invite_title">Person einladen</string>
+    <string name="vehicles_invite_email">E-Mail-Adresse</string>
+    <string name="vehicles_invite">Einladen</string>
+    <string name="vehicles_invite_hint">Mitfahrer sehen alles, erfassen Einträge und ändern nur ihre eigenen. Die Einladung gilt 14 Tage und nur für genau diese E-Mail-Adresse.</string>
+    <string name="vehicles_invited">Einladung an %1$s verschickt.</string>
+    <string name="vehicles_invited_no_mail">Einladung für %1$s angelegt. Sie erscheint nach der Anmeldung mit dieser Adresse unter „Einladungen“.</string>
+    <string name="vehicles_leave">Fahrzeug verlassen</string>
+    <string name="vehicles_leave_title">Fahrzeug verlassen?</string>
+    <string name="vehicles_leave_text">Du hast dann keinen Zugriff mehr. Deine Einträge bleiben beim Fahrzeug.</string>
+    <string name="vehicles_error_invalid_email">Gib eine gültige E-Mail-Adresse ein.</string>
+    <string name="vehicles_error_invite_self">Dich selbst kannst du nicht einladen.</string>
+    <string name="vehicles_error_already_member">Diese Person hat schon Zugriff auf das Fahrzeug.</string>
+    <string name="vehicles_error_member_limit">Ein Fahrzeug lässt sich mit höchstens 10 Personen teilen.</string>
+    <string name="vehicles_error_too_many_invitations">Für heute sind genug Einladungen verschickt. Morgen geht es weiter.</string>
+    <string name="vehicles_error_invitation_not_found">Diese Einladung gibt es nicht mehr.</string>
+    <string name="vehicles_error_invitation_expired">Diese Einladung ist abgelaufen oder schon beantwortet.</string>
+    <string name="vehicles_error_member_not_found">Diese Person hat keinen Zugriff mehr.</string>
+    <string name="vehicles_error_owner_cannot_leave">Als Besitzer kannst du das Fahrzeug nicht verlassen, nur löschen.</string>
+
+    <!-- Invitations -->
+    <string name="vehicles_invitations">Einladungen</string>
+    <string name="vehicles_invitations_empty">Keine offenen Einladungen</string>
+    <string name="vehicles_invitations_empty_text">Teilt jemand ein Fahrzeug mit dir, nimmst du die Einladung hier an.</string>
+    <string name="vehicles_invitations_unverified">Einladungen erscheinen hier, sobald du deine E-Mail-Adresse bestätigt hast.</string>
+    <string name="vehicles_invited_by">Von %1$s</string>
+    <string name="vehicles_invitation_until">Gültig bis %1$s</string>
+    <string name="vehicles_accept">Annehmen</string>
+    <string name="vehicles_decline">Ablehnen</string>
+    <string name="vehicles_invitation_accepted">Einladung angenommen. Das Fahrzeug steht jetzt bei deinen Fahrzeugen.</string>
+    <string name="vehicles_invitation_declined">Einladung abgelehnt.</string>
+</resources>
