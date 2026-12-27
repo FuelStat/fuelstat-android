@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import org.fuelstat.android.AppContainer
+import org.fuelstat.android.data.DataChanges
 import org.fuelstat.android.ui.ApiResult
 import org.fuelstat.android.ui.LoadState
 import org.fuelstat.android.ui.UiText
@@ -65,7 +66,26 @@ data class StatsState(
 /** State of the budget form; the typed amounts live in the screen. */
 data class BudgetFormState(val saving: Boolean = false, val error: UiText? = null, val invalidField: String? = null)
 
-class StatsViewModel(private val container: AppContainer, private val saved: SavedStateHandle) : ViewModel() {
+/** What the statistics need from the app; small enough to replace in tests. */
+class StatsSource(
+    val active: StateFlow<List<Vehicle>?>,
+    val selected: StateFlow<Vehicle?>,
+    val changes: DataChanges,
+    val loadVehicles: suspend () -> Unit,
+    val refreshVehicles: suspend () -> Unit,
+    val api: () -> FuelstatApi,
+) {
+    constructor(container: AppContainer) : this(
+        active = container.vehicles.active,
+        selected = container.vehicles.selected,
+        changes = container.changes,
+        loadVehicles = { container.vehicles.loadIfNeeded() },
+        refreshVehicles = { container.vehicles.refresh() },
+        api = { container.sessions.api() },
+    )
+}
+
+class StatsViewModel(private val source: StatsSource, private val saved: SavedStateHandle) : ViewModel() {
     private val mutable = MutableStateFlow(
         StatsState(
             part = if (saved.get<Boolean>(COSTS) == true) StatsPart.COSTS else StatsPart.CONSUMPTION,
@@ -80,15 +100,15 @@ class StatsViewModel(private val container: AppContainer, private val saved: Sav
     init {
         viewModelScope.launch { loadVehicles() }
         viewModelScope.launch {
-            combine(container.vehicles.active, container.vehicles.selected) { list, selected -> list to selected }
+            combine(source.active, source.selected) { list, selected -> list to selected }
                 .distinctUntilChanged()
                 .collect { (list, selected) -> onVehicles(list, selected) }
         }
-        viewModelScope.launch { container.changes.version.drop(1).collect { reload() } }
+        viewModelScope.launch { source.changes.version.drop(1).collect { reload() } }
     }
 
     private suspend fun loadVehicles() {
-        val result = apiResult { container.vehicles.loadIfNeeded() }
+        val result = apiResult { source.loadVehicles() }
         if (result is ApiResult.Failed) {
             mutable.update { it.copy(vehicles = it.vehicles.copy(loading = false, error = result.text)) }
         }
@@ -143,7 +163,7 @@ class StatsViewModel(private val container: AppContainer, private val saved: Sav
         if (state.value.refreshing) return
         mutable.update { it.copy(refreshing = true) }
         viewModelScope.launch {
-            apiResult { container.vehicles.refresh() }
+            apiResult { source.refreshVehicles() }
             reload().joinAll()
             mutable.update { it.copy(refreshing = false) }
         }
@@ -204,7 +224,7 @@ class StatsViewModel(private val container: AppContainer, private val saved: Sav
         fun change(block: (LoadState<T>) -> LoadState<T>) = mutable.update { it.copy(data = it.data.set(block(get(it.data)))) }
         change { it.copy(loading = true, error = null) }
         jobs[key] = viewModelScope.launch {
-            when (val result = apiResult { container.sessions.api().call() }) {
+            when (val result = apiResult { source.api().call() }) {
                 is ApiResult.Ok -> change { LoadState(result.value, loading = false) }
                 is ApiResult.Failed -> change { it.copy(loading = false, error = result.text) }
             }
@@ -230,7 +250,7 @@ class StatsViewModel(private val container: AppContainer, private val saved: Sav
         if (state.value.budgetForm?.saving == true) return
         setForm(BudgetFormState(saving = true))
         viewModelScope.launch {
-            val result = apiResult { container.sessions.api().setBudget(vehicleId, input.monthlyTotal, input.groups) }
+            val result = apiResult { source.api().setBudget(vehicleId, input.monthlyTotal, input.groups) }
             val stillShown = state.value.vehicle?.id == vehicleId
             when (result) {
                 is ApiResult.Ok -> {
@@ -238,7 +258,7 @@ class StatsViewModel(private val container: AppContainer, private val saved: Sav
                         mutable.update { it.copy(data = it.data.copy(budget = LoadState(result.value, loading = false))) }
                         setForm(null)
                     }
-                    container.changes.notifyChanged()
+                    source.changes.notifyChanged()
                 }
                 is ApiResult.Failed ->
                     if (stillShown) setForm(BudgetFormState(error = result.text, invalidField = result.cause.invalidField))

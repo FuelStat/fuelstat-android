@@ -15,7 +15,7 @@ import org.fuelstat.core.api.VehicleStats
 internal object Fixtures {
     private val json = Json { ignoreUnknownKeys = true }
 
-    private fun text(name: String) = checkNotNull(javaClass.getResource("/stats/$name.json")) { name }.readText()
+    fun text(name: String) = checkNotNull(javaClass.getResource("/stats/$name.json")) { name }.readText()
 
     fun consumption(name: String) = json.decodeFromString(VehicleConsumption.serializer(), text("$name-consumption"))
     fun stats(name: String) = json.decodeFromString(VehicleStats.serializer(), text("$name-stats"))
