@@ -205,6 +205,8 @@ internal data class AxisScale(val min: Double, val max: Double, val step: Double
 
     companion object {
         fun of(low: Double, high: Double): AxisScale {
+            // All values zero (or none at all): an axis from 0 to 1 keeps the grid visible.
+            if (low == 0.0 && high == 0.0) return AxisScale(0.0, 1.0, 1.0)
             val span = (high - low).takeIf { it > 0 } ?: high.coerceAtLeast(1.0)
             val magnitude = 10.0.pow(floor(log10(span / 4)))
             val step = listOf(1.0, 2.0, 2.5, 5.0, 10.0).map { it * magnitude }.first { it >= span / 4 * 0.999 }

@@ -432,7 +432,7 @@ fun EntryRow(
             .heightIn(min = 56.dp)
             .padding(vertical = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = if (stack || badge != null) Alignment.Top else Alignment.CenterVertically,
     ) {
         TintedIcon(icon, color)
         Column(Modifier.weight(1f)) {
