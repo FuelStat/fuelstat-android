@@ -1,0 +1,175 @@
+{
+ "year": null,
+ "currency": "EUR",
+ "total": {
+  "energy": 1627.66,
+  "expenses": 2458.85,
+  "total": 4086.51
+ },
+ "distanceKm": 15012,
+ "costPerKm": {
+  "energy": 0.1032,
+  "total": 0.2722
+ },
+ "perMonth": 291.89,
+ "monthCount": 14,
+ "currentMonth": {
+  "month": "2026-12",
+  "energy": 64.86,
+  "expenses": 17.9,
+  "total": 82.76
+ },
+ "previousMonth": {
+  "month": "2026-11",
+  "energy": 110.27,
+  "expenses": 498.4,
+  "total": 608.67
+ },
+ "categories": [
+  {
+   "key": "Tankfuellung:l",
+   "total": 1627.66,
+   "count": 25
+  },
+  {
+   "key": "Versicherung",
+   "total": 984.6,
+   "count": 2
+  }
+ ],
+ "groups": [
+  {
+   "key": "kraftstoff",
+   "total": 1627.66,
+   "count": 25,
+   "share": 39.8
+  },
+  {
+   "key": "fix",
+   "total": 1102.6,
+   "count": 3,
+   "share": 27
+  }
+ ],
+ "maintenancePer10000Km": 809.55,
+ "largestExpenses": [
+  {
+   "id": "d8145c5d-70d8-4079-b767-6296e3c8b9f4",
+   "at": "2026-11-12T10:00:00.000Z",
+   "category": "Versicherung",
+   "cost": 498.4,
+   "vendor": "HUK-COBURG",
+   "description": "Haftpflicht und Teilkasko"
+  },
+  {
+   "id": "245a4ab3-caea-49b5-b91b-0a979d59c5e9",
+   "at": "2025-11-12T10:00:00.000Z",
+   "category": "Versicherung",
+   "cost": 486.2,
+   "vendor": "HUK-COBURG",
+   "description": "Haftpflicht und Teilkasko"
+  }
+ ],
+ "byYear": [
+  {
+   "year": 2026,
+   "total": 2785.46,
+   "count": 35,
+   "byGroup": {
+    "kraftstoff": 1356.31,
+    "fix": 498.4,
+    "wartung": 802.7,
+    "unterwegs": 40.5,
+    "sonstiges": 87.55
+   }
+  },
+  {
+   "year": 2025,
+   "total": 1301.05,
+   "count": 8,
+   "byGroup": {
+    "kraftstoff": 271.35,
+    "fix": 604.2,
+    "wartung": 412.6,
+    "unterwegs": 0,
+    "sonstiges": 12.9
+   }
+  }
+ ],
+ "energies": [
+  {
+   "energy": "petrol",
+   "name": "Benzin",
+   "total": 1627.66,
+   "count": 25,
+   "share": 100
+  }
+ ],
+ "years": [
+  2026,
+  2025
+ ],
+ "months": [
+  {
+   "month": "2026-12",
+   "energy": 64.86,
+   "expenses": 17.9,
+   "total": 82.76,
+   "count": 4,
+   "counts": {
+    "fuel": 1,
+    "charge": 0,
+    "expense": 2,
+    "trip": 0,
+    "odometer": 1
+   },
+   "byType": {
+    "fuel": 64.86,
+    "charge": 0,
+    "expense": 17.9
+   },
+   "byCategory": {
+    "Tankfuellung:l": 64.86,
+    "Pflege": 9.9,
+    "Parken": 8
+   },
+   "byGroup": {
+    "kraftstoff": 64.86,
+    "fix": 0,
+    "wartung": 0,
+    "unterwegs": 8,
+    "sonstiges": 9.9
+   }
+  },
+  {
+   "month": "2026-11",
+   "energy": 110.27,
+   "expenses": 498.4,
+   "total": 608.67,
+   "count": 3,
+   "counts": {
+    "fuel": 2,
+    "charge": 0,
+    "expense": 1,
+    "trip": 0,
+    "odometer": 0
+   },
+   "byType": {
+    "fuel": 110.27,
+    "charge": 0,
+    "expense": 498.4
+   },
+   "byCategory": {
+    "Tankfuellung:l": 110.27,
+    "Versicherung": 498.4
+   },
+   "byGroup": {
+    "kraftstoff": 110.27,
+    "fix": 498.4,
+    "wartung": 0,
+    "unterwegs": 0,
+    "sonstiges": 0
+   }
+  }
+ ]
+}
