@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Profile -->
+    <string name="account_group_account">Konto</string>
+    <string name="account_group_vehicles">Fahrzeuge</string>
+    <string name="account_group_data">Daten</string>
+    <string name="account_group_notifications">Benachrichtigungen</string>
+    <string name="account_group_about">Über</string>
+    <string name="account_group_appearance">Darstellung</string>
+    <string name="account_group_admin">Betrieb</string>
+    <string name="account_row_vehicles">Fahrzeuge verwalten</string>
+    <string name="account_row_vehicle_add">Fahrzeug hinzufügen</string>
+    <string name="account_row_categories">Kategorien</string>
+    <string name="account_row_invitations">Einladungen</string>
+    <string name="account_row_export">Export</string>
+    <string name="account_row_import">Import</string>
+    <string name="account_row_reminders">Erinnerungen</string>
+    <string name="account_row_mail">E-Mail-Benachrichtigungen</string>
+    <string name="account_no_vehicle">Lege zuerst ein Fahrzeug an</string>
+    <plurals name="account_vehicle_count">
+        <item quantity="one">%1$d aktives Fahrzeug</item>
+        <item quantity="other">%1$d aktive Fahrzeuge</item>
+    </plurals>
+    <plurals name="account_invitations_open">
+        <item quantity="one">%1$d offene Einladung</item>
+        <item quantity="other">%1$d offene Einladungen</item>
+    </plurals>
+    <string name="account_on">Ein</string>
+    <string name="account_off">Aus</string>
+    <string name="account_version">Version %1$s</string>
+    <string name="account_version_footer">Version %1$s · Server %2$s</string>
+    <string name="account_whats_new">Die App wurde auf Version %1$s aktualisiert.</string>
+    <string name="account_whats_new_action">Was ist neu</string>
+    <string name="account_done">Fertig</string>
+    <string name="account_next">Weiter</string>
+    <string name="account_save">Speichern</string>
+    <string name="account_remove">Entfernen</string>
+
+    <!-- Account -->
+    <string name="account_title">Konto</string>
+    <string name="account_username">Benutzername</string>
+    <string name="account_username_hint">Optional. Andere sehen ihn, wenn du ein Fahrzeug teilst.</string>
+    <string name="account_email">E-Mail-Adresse</string>
+    <string name="account_email_hint">Eine neue Adresse bestätigst du über einen Link in der Mail.</string>
+    <string name="account_saved">Gespeichert.</string>
+    <string name="account_since">Konto seit %1$s</string>
+    <string name="account_email_unverified">E-Mail-Adresse noch nicht bestätigt</string>
+    <string name="account_email_pending">Bestätige deine neue Adresse %1$s über den Link in der Mail. Bis dahin gilt %2$s.</string>
+    <string name="account_email_confirm">Bestätige deine Adresse %1$s über den Link in der Mail.</string>
+    <string name="account_mail_resend">Mail erneut senden</string>
+    <string name="account_mail_sent">Die Mail ist unterwegs.</string>
+    <string name="account_photo_add">Foto hinzufügen</string>
+    <string name="account_photo_change">Foto ändern</string>
+    <string name="account_photo_remove">Foto entfernen</string>
+    <string name="account_photo_remove_title">Foto entfernen?</string>
+    <string name="account_photo_remove_text">Dein Profilbild wird gelöscht.</string>
+    <string name="account_photo_saved">Dein Foto ist gespeichert.</string>
+    <string name="account_photo_removed">Dein Foto ist entfernt.</string>
+
+    <!-- Password -->
+    <string name="account_password_title">Passwort ändern</string>
+    <string name="account_password_text">Danach sind alle anderen Geräte abgemeldet. Dieses Gerät bleibt angemeldet.</string>
+    <string name="account_password_current">Aktuelles Passwort</string>
+    <string name="account_password_new">Neues Passwort</string>
+    <string name="account_password_repeat">Neues Passwort wiederholen</string>
+    <string name="account_password_submit">Passwort ändern</string>
+    <string name="account_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="account_password_hint_short">Mindestens 8 Zeichen</string>
+    <string name="account_password_hint_long">Das Passwort ist zu lang. Kürze es etwas.</string>
+    <string name="account_password_hint_common">Dieses Passwort ist leicht zu erraten.</string>
+    <string name="account_password_done_title">Passwort geändert</string>
+    <string name="account_password_done_text">Alle anderen Geräte sind abgemeldet. Melde dich dort mit dem neuen Passwort an.</string>
+
+    <!-- Two-factor -->
+    <string name="account_mfa_title">Zwei-Faktor-Anmeldung</string>
+    <string name="account_mfa_intro">Schütze dein Konto mit einem zweiten Schritt. Beim Anmelden gibst du dann zusätzlich einen Code aus einer Authenticator-App ein.</string>
+    <string name="account_mfa_start">Einrichten</string>
+    <string name="account_mfa_step_app">1. Authenticator-App verbinden</string>
+    <string name="account_mfa_step_app_text">Öffne deine Authenticator-App direkt oder trage den Schlüssel dort von Hand ein.</string>
+    <string name="account_mfa_open_app">Authenticator-App öffnen</string>
+    <string name="account_mfa_no_app">Auf diesem Gerät ist keine Authenticator-App. Kopiere den Schlüssel oder nutze den QR-Code.</string>
+    <string name="account_mfa_secret">Schlüssel</string>
+    <string name="account_mfa_copy">Schlüssel kopieren</string>
+    <string name="account_mfa_qr">QR-Code anzeigen</string>
+    <string name="account_mfa_qr_text">Für eine Authenticator-App auf einem anderen Gerät</string>
+    <string name="account_mfa_qr_description">QR-Code mit dem Schlüssel für die Authenticator-App</string>
+    <string name="account_mfa_step_code">2. Code bestätigen</string>
+    <string name="account_mfa_code">6-stelliger Code aus der App</string>
+    <string name="account_mfa_enable">Einschalten</string>
+    <string name="account_mfa_enabled">Zwei-Faktor-Anmeldung ist eingeschaltet.</string>
+    <string name="account_mfa_disabled">Zwei-Faktor-Anmeldung ist ausgeschaltet.</string>
+    <string name="account_mfa_is_on">Dein Konto ist mit einem zweiten Schritt geschützt.</string>
+    <string name="account_mfa_disable">Ausschalten</string>
+    <string name="account_mfa_disable_text">Dafür brauchst du dein Passwort und einen neuen Code. Jeder Code gilt nur einmal.</string>
+    <string name="account_mfa_disable_title">Zwei-Faktor-Anmeldung ausschalten?</string>
+    <string name="account_mfa_disable_confirm">Zum Anmelden reicht dann wieder dein Passwort.</string>
+
+    <!-- Devices -->
+    <string name="account_devices_title">Angemeldete Geräte</string>
+    <string name="account_devices_footer">Hier stehen die Geräte mit der App. Anmeldungen im Browser erscheinen nicht in der Liste.</string>
+    <string name="account_devices_empty">Keine Geräte angemeldet.</string>
+    <string name="account_device_unknown">Unbekanntes Gerät</string>
+    <string name="account_device_android">Android-App</string>
+    <string name="account_device_ios">iOS-App</string>
+    <string name="account_device_current">Dieses Gerät</string>
+    <string name="account_last_used">Zuletzt benutzt: %1$s</string>
+    <string name="account_device_sign_out_action">%1$s abmelden</string>
+    <string name="account_device_sign_out_title">Gerät abmelden?</string>
+    <string name="account_device_sign_out_text">%1$s braucht danach wieder dein Passwort.</string>
+    <string name="account_device_signed_out">Das Gerät ist abgemeldet.</string>
+    <string name="account_sign_out_everywhere">Auf allen Geräten abmelden</string>
+    <string name="account_sign_out_everywhere_title">Auf allen Geräten abmelden?</string>
+    <string name="account_sign_out_everywhere_text">Auch dieses Gerät und alle Browser werden abgemeldet.</string>
+
+    <!-- Passkeys -->
+    <string name="account_passkeys_title">Passkeys</string>
+    <string name="account_passkeys_intro">Mit einem Passkey meldest du dich per Fingerabdruck, Gesicht oder Geräte-PIN an, ohne Passwort und ohne Code.</string>
+    <string name="account_passkeys_off">Dieser Server unterstützt noch keine Passkeys.</string>
+    <string name="account_passkey_create">Passkey anlegen</string>
+    <string name="account_passkey_password_text">Bestätige zuerst dein Passwort. Danach legt dein Gerät den Passkey an.</string>
+    <string name="account_passkey_created">Dein Passkey ist angelegt.</string>
+    <string name="account_passkey_removed">Der Passkey ist entfernt.</string>
+    <string name="account_passkey_cancelled">Es wurde kein Passkey angelegt.</string>
+    <string name="account_passkey_unsupported">Auf diesem Gerät ist kein Passwortmanager eingerichtet, der Passkeys speichert. Prüfe das in den Android-Einstellungen.</string>
+    <string name="account_passkey_unnamed">Passkey</string>
+    <string name="account_passkey_since">Angelegt am %1$s</string>
+    <string name="account_passkey_name">Name</string>
+    <string name="account_passkey_rename">Passkey umbenennen</string>
+    <string name="account_passkey_rename_text">Wähle einen Namen, an dem du das Gerät erkennst.</string>
+    <string name="account_passkey_rename_action">%1$s umbenennen</string>
+    <string name="account_passkey_remove_action">%1$s entfernen</string>
+    <string name="account_passkey_remove_title">Passkey entfernen?</string>
+    <string name="account_passkey_remove_text">Du kannst dich mit „%1$s“ nicht mehr anmelden. Lösche ihn danach auch im Passwortmanager deines Geräts.</string>
+
+    <!-- Delete account -->
+    <string name="account_delete_title">Konto löschen</string>
+    <string name="account_delete_what">Was gelöscht wird</string>
+    <string name="account_delete_own">Dein Konto mit allen eigenen Fahrzeugen, Einträgen, Fahrten und Bildern. Wer eines deiner Fahrzeuge mitbenutzt, verliert den Zugriff.</string>
+    <string name="account_delete_shared">Einträge, die du bei Fahrzeugen anderer erfasst hast, bleiben dort erhalten und gehören dann dem Besitzer.</string>
+    <string name="account_delete_final">Das lässt sich nicht rückgängig machen.</string>
+    <string name="account_delete_export">Vorher exportieren</string>
+    <string name="account_delete_export_text">Sichere deine Einträge als CSV-Datei, je Fahrzeug eine.</string>
+    <string name="account_delete_confirm">Bestätigen</string>
+    <string name="account_delete_password_text">Gib das Passwort für %1$s ein.</string>
+    <string name="account_delete_action">Konto endgültig löschen</string>
+    <string name="account_delete_last_title">Wirklich endgültig löschen?</string>
+    <string name="account_delete_last_text">Dein Passwort stimmt. Mit dem nächsten Tipp sind dein Konto und alle Daten gelöscht.</string>
+
+    <plurals name="account_delete_pending">
+        <item quantity="one">%1$d Eintrag ist noch nicht übertragen und fehlt auch im Export.</item>
+        <item quantity="other">%1$d Einträge sind noch nicht übertragen und fehlen auch im Export.</item>
+    </plurals>
+
+    <!-- Plan -->
+    <string name="account_plan_title">Tarif</string>
+    <string name="account_plan_free">Free</string>
+    <string name="account_plan_plus">Plus</string>
+    <string name="account_plan_fleet">Flotte</string>
+    <string name="account_plan_none">Dieser Server kennt keine Tarife.</string>
+    <string name="account_plan_booked">Gebucht: %1$s</string>
+    <string name="account_plan_until">Gebucht bis %1$s</string>
+    <string name="account_plan_no_limits">Auf diesem Server gelten zurzeit keine Tarifgrenzen. Alle Konten haben mindestens den Umfang von Plus.</string>
+    <string name="account_plan_included">Das ist enthalten</string>
+    <string name="account_plan_change">Deinen Tarif kannst du in der App nur ansehen, nicht ändern.</string>
+    <string name="account_plan_unlimited">unbegrenzt</string>
+    <string name="account_plan_up_to">bis zu %1$d</string>
+    <string name="account_plan_is_included">enthalten</string>
+    <string name="account_plan_not_included">nicht enthalten</string>
+    <string name="account_plan_vehicles">Aktive Fahrzeuge</string>
+    <string name="account_plan_archived">Archivierte Fahrzeuge</string>
+    <string name="account_plan_custom_categories">Eigene Kategorien</string>
+    <string name="account_plan_premium_categories">Weitere Ausgabenkategorien</string>
+    <string name="account_plan_trip_purposes">Zwecke im Fahrtenbuch</string>
+    <string name="account_plan_trip_export">Fahrtenbuch exportieren</string>
+    <string name="account_plan_sharing">Fahrzeuge teilen</string>
+    <string name="account_plan_pdf">Bericht als PDF</string>
+    <string name="account_plan_push">Push-Erinnerungen</string>
+    <string name="account_plan_budget">Budget je Fahrzeug</string>
+    <string name="account_plan_fleet_start">Alle Fahrzeuge auf Start</string>
+
+    <!-- Appearance -->
+    <string name="account_appearance_row">Hell oder dunkel</string>
+    <string name="account_theme_system">System</string>
+    <string name="account_theme_light">Hell</string>
+    <string name="account_theme_dark">Dunkel</string>
+    <string name="account_theme_footer">Mit „System“ folgt die App der Einstellung deines Geräts.</string>
+
+    <!-- App lock -->
+    <string name="account_lock_row">App-Sperre</string>
+    <string name="account_lock_switch">App sperren</string>
+    <string name="account_lock_switch_text">Entsperren mit Fingerabdruck, Gesicht oder Geräte-PIN</string>
+    <string name="account_lock_footer">Solange die Sperre an ist, zeigt die Übersicht der letzten Apps keinen Inhalt und Bildschirmfotos sind nicht möglich.</string>
+    <string name="account_lock_unavailable">Richte zuerst in den Android-Einstellungen eine Displaysperre ein.</string>
+    <string name="account_lock_delay_title">Sperren nach</string>
+    <string name="account_lock_delay_now">Sofort beim Verlassen</string>
+    <string name="account_lock_delay_1">1 Minute</string>
+    <string name="account_lock_delay_5">5 Minuten</string>
+    <string name="account_lock_delay_15">15 Minuten</string>
+    <string name="account_lock_title">%1$s ist gesperrt</string>
+    <string name="account_lock_text">Bestätige, dass du es bist. Angefangene Eingaben bleiben erhalten.</string>
+    <string name="account_lock_no_device_lock">Dein Gerät hat keine Displaysperre mehr. Richte wieder eine ein, um die App zu öffnen, oder melde dich ab.</string>
+    <string name="account_lock_unlock">Entsperren</string>
+    <string name="account_lock_open_settings">Einstellungen öffnen</string>
+    <string name="account_lock_prompt_unlock">App entsperren</string>
+    <string name="account_lock_prompt_on">App-Sperre einschalten</string>
+    <string name="account_lock_prompt_off">App-Sperre ausschalten</string>
+
+    <!-- News, feedback, legal -->
+    <string name="account_news_title">Neuigkeiten</string>
+    <string name="account_server_news">Neuigkeiten der Web-App</string>
+    <string name="account_server_news_text">Öffnet die Seite deines Servers</string>
+    <string name="account_no_browser">Auf diesem Gerät ist kein Browser, der die Seite öffnen kann.</string>
+    <string name="account_feedback_title">Feedback senden</string>
+    <string name="account_feedback_text">Jeder Hinweis hilft. Deine Nachricht geht an den Betreiber, Antworten kommen an deine E-Mail-Adresse.</string>
+    <string name="account_feedback_bug">Fehler</string>
+    <string name="account_feedback_idea">Idee</string>
+    <string name="account_feedback_praise">Lob</string>
+    <string name="account_feedback_other">Sonstiges</string>
+    <string name="account_feedback_message">Deine Nachricht</string>
+    <string name="account_feedback_hint">Bei Fehlern hilft: Was ist passiert, was hast du erwartet?</string>
+    <string name="account_feedback_origin">Wird mitgeschickt: %1$s</string>
+    <string name="account_feedback_send">Senden</string>
+    <string name="account_feedback_done">Danke für dein Feedback</string>
+    <string name="account_feedback_done_text">Es ist angekommen.</string>
+    <string name="account_about_title">Rechtliches</string>
+    <string name="account_imprint">Impressum</string>
+    <string name="account_privacy">Datenschutz</string>
+    <string name="account_terms">Nutzungsbedingungen</string>
+    <string name="account_legal_footer">Die Seiten kommen von deinem Server %1$s.</string>
+    <string name="account_licenses_title">Lizenzen</string>
+    <string name="account_license_app">Freie Software unter der GNU Affero General Public License, Version 3. Du darfst sie nutzen, ansehen, ändern und weitergeben.</string>
+    <string name="account_license_agpl">Lizenztext AGPL 3.0</string>
+    <string name="account_license_source">Quellcode auf GitHub</string>
+    <string name="account_license_libraries">Verwendete Bibliotheken</string>
+    <string name="account_license_libraries_text">Alle stehen unter der Apache License 2.0. Ein Tipp öffnet den Lizenztext.</string>
+    <string name="account_license_apache">%1$s · Apache License 2.0</string>
+
+    <!-- Release notes -->
+    <string-array name="account_notes_0_2_0">
+        <item>Tanken, Laden, Ausgaben, Kilometerstände und Fahrten erfassen, ansehen und ändern</item>
+        <item>Statistik mit Verbrauch, Kosten und Diagrammen</item>
+        <item>Fahrzeuge anlegen, teilen und archivieren</item>
+        <item>Service mit fälligen Terminen und Erinnerungen</item>
+        <item>Konto verwalten: Profilbild, Passwort, Zwei-Faktor-Anmeldung, Passkeys und angemeldete Geräte</item>
+        <item>App-Sperre mit Fingerabdruck, Gesicht oder Geräte-PIN</item>
+        <item>Darstellung hell, dunkel oder wie das System</item>
+    </string-array>
+    <string-array name="account_notes_0_1_0">
+        <item>Erste Version für Android</item>
+        <item>Anmelden, auch mit Zwei-Faktor-Code und eigenem Server</item>
+        <item>Liste deiner Fahrzeuge</item>
+    </string-array>
+
+    <!-- Errors -->
+    <string name="account_error_email_taken">Diese E-Mail-Adresse wird schon verwendet.</string>
+    <string name="account_error_email">Bitte eine gültige E-Mail-Adresse eingeben.</string>
+    <string name="account_error_already_verified">Deine E-Mail-Adresse ist schon bestätigt.</string>
+    <string name="account_error_resend_too_soon">Die letzte Mail ist gerade erst raus. Warte kurz und versuche es dann erneut.</string>
+    <string name="account_error_mail">Die Mail konnte nicht gesendet werden. Versuche es später noch einmal.</string>
+    <string name="account_error_photo">Dieses Bild lässt sich nicht verwenden. Wähle ein anderes.</string>
+    <string name="account_error_mfa_on">Die Zwei-Faktor-Anmeldung ist schon eingeschaltet. Lade die Seite neu.</string>
+    <string name="account_error_mfa_state">Der Stand hat sich geändert. Lade die Seite neu und versuche es noch einmal.</string>
+    <string name="account_error_too_many_passkeys">Du hast schon die höchste Zahl an Passkeys. Entferne zuerst einen.</string>
+    <string name="account_error_passkey_exists">Für dieses Gerät gibt es schon einen Passkey.</string>
+    <string name="account_error_passkey">Der Passkey konnte nicht angelegt werden. Versuche es noch einmal.</string>
+</resources>

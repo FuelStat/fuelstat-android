@@ -13,6 +13,8 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.fuelstat.android.data.ThemeMode
 import org.fuelstat.android.design.FuelstatTheme
+import org.fuelstat.android.lock.AppLock
+import org.fuelstat.android.lock.AppLockHost
 import org.fuelstat.android.ui.FuelstatAppRoot
 
 /** The only activity. [FragmentActivity] because BiometricPrompt (app lock) needs one. */
@@ -22,6 +24,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val appLock = AppLock(this, container)
         // After a rotation the same intent comes again; its link was already handled.
         if (savedInstanceState == null) handleLink(intent)
         setContent {
@@ -37,7 +40,7 @@ class MainActivity : FragmentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             FuelstatTheme(darkTheme = dark) {
-                FuelstatAppRoot(container)
+                AppLockHost(appLock) { FuelstatAppRoot(container) }
             }
         }
     }
