@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_title">Fahrten</string>
+    <string name="trips_add">Fahrt erfassen</string>
+    <string name="trips_all_years">Alle Jahre</string>
+    <string name="trips_all_purposes">Alle</string>
+    <string name="trips_purpose_private">Privat</string>
+    <string name="trips_purpose_business">Dienstlich</string>
+    <string name="trips_purpose_commute">Arbeitsweg</string>
+    <string name="trips_distance">Strecke</string>
+    <string name="trips_count">Fahrten</string>
+    <string name="trips_business_share">Dienstlich</string>
+    <string name="trips_by_purpose">Nach Zweck</string>
+    <plurals name="trips_number">
+        <item quantity="one">%1$d Fahrt</item>
+        <item quantity="other">%1$d Fahrten</item>
+    </plurals>
+    <string name="trips_estimated_cost">ca. %1$s</string>
+    <string name="trips_cost_hint">Kosten geschätzt: %1$s je Kilometer mal Strecke.</string>
+    <string name="trips_km_per_month">Kilometer je Monat</string>
+    <string name="trips_route">%1$s nach %2$s</string>
+    <string name="trips_hint">Die Liste dient deiner eigenen Übersicht. Sie ist kein vom Finanzamt anerkanntes Fahrtenbuch.</string>
+    <string name="trips_empty_title">Noch keine Fahrten</string>
+    <string name="trips_empty_text">Erfasse deine erste Fahrt, dann siehst du hier Kilometer je Zweck und Monat.</string>
+    <string name="trips_empty_filter">Keine Fahrten in dieser Auswahl.</string>
+    <string name="trips_more_error">Weitere Fahrten laden</string>
+    <string name="trips_export">CSV exportieren</string>
+    <string name="trips_export_share">CSV teilen</string>
+    <string name="trips_export_save">CSV speichern</string>
+</resources>
