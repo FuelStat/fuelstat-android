@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_title">Benutzerverwaltung</string>
+    <string name="admin_users">Benutzer</string>
+    <string name="admin_active_week">Aktiv in 7 Tagen</string>
+    <string name="admin_requests_today">Anfragen heute</string>
+    <string name="admin_errors_today">Serverfehler heute</string>
+    <string name="admin_search">E-Mail-Adresse oder Name suchen</string>
+    <string name="admin_all">Alle</string>
+    <plurals name="admin_active_days">
+        <item quantity="one">Aktiv in 24 Stunden</item>
+        <item quantity="other">Aktiv in %1$d Tagen</item>
+    </plurals>
+    <string name="admin_shown">%1$d von %2$d Benutzern</string>
+    <string name="admin_none">Kein Konto passt zu Suche und Filter.</string>
+    <string name="admin_beta">Beta-Tester</string>
+    <string name="admin_unverified">E-Mail nicht bestätigt</string>
+    <plurals name="admin_vehicles">
+        <item quantity="one">%1$d Fahrzeug</item>
+        <item quantity="other">%1$d Fahrzeuge</item>
+    </plurals>
+    <plurals name="admin_entries">
+        <item quantity="one">%1$d Eintrag</item>
+        <item quantity="other">%1$d Einträge</item>
+    </plurals>
+    <string name="admin_of">%1$s von %2$s</string>
+
+    <!-- Registrations -->
+    <string name="admin_registrations">Registrierungen</string>
+    <string name="admin_registrations_open">Offen, Link nicht geöffnet</string>
+    <string name="admin_registrations_unverified">Unbestätigte Konten</string>
+    <string name="admin_registrations_mails">Mails in der letzten Stunde</string>
+    <string name="admin_mails_blocked">In den letzten 24 Stunden wurden %1$d Registrierungsmails zurückgehalten, zuletzt %2$s. Das kann ein Angriff auf den Mailserver sein.</string>
+
+    <!-- Metrics -->
+    <string name="admin_metrics">Anfragen an die API</string>
+    <string name="admin_metrics_missing">Die Statistik ist gerade nicht erreichbar.</string>
+    <string name="admin_period_today">Heute</string>
+    <string name="admin_period_week">Diese Woche</string>
+    <string name="admin_period_month">Dieser Monat</string>
+    <string name="admin_period_total">Insgesamt</string>
+    <string name="admin_requests_errors">%1$s Anfragen, %2$s Serverfehler</string>
+    <string name="admin_requests">Anfragen</string>
+    <string name="admin_success">Erfolgreich</string>
+    <string name="admin_client_errors">Abgelehnt (4xx)</string>
+    <string name="admin_rate_limited">Gebremst (429)</string>
+    <string name="admin_server_errors">Serverfehler (5xx)</string>
+    <string name="admin_average">Antwortzeit im Mittel</string>
+    <string name="admin_p95">95 % schneller als</string>
+    <string name="admin_last_success">Zuletzt erfolgreich</string>
+    <string name="admin_last_error">Letzter Fehler</string>
+    <string name="admin_routes">Häufigste Routen</string>
+    <string name="admin_route_detail">Heute %1$s, Monat %2$s, Serverfehler %3$s, 95 %% unter %4$s</string>
+    <string name="admin_clients">Clients in diesem Monat</string>
+    <string name="admin_client_web">Web-App</string>
+    <string name="admin_client_other">Sonstige</string>
+    <string name="admin_top_accounts">Meiste Anfragen heute</string>
+    <string name="admin_calls_today">%1$s Aufrufe heute</string>
+    <string name="admin_calls_month">Aufrufe in diesem Monat</string>
+    <string name="admin_quota">Kontingent</string>
+    <string name="admin_quota_value">%1$d %% von %2$s</string>
+    <string name="admin_quota_exhausted">Kontingent erschöpft</string>
+    <string name="admin_cache_hits">Aus dem Zwischenspeicher</string>
+    <string name="admin_timeouts">Zeitüberschreitungen</string>
+    <string name="admin_http_errors">Fehler des Dienstes</string>
+    <string name="admin_invalid">Ungültige Antworten</string>
+
+    <!-- One account -->
+    <string name="admin_user">Benutzer</string>
+    <string name="admin_pending_email">Neue Adresse, unbestätigt</string>
+    <string name="admin_verified">E-Mail bestätigt</string>
+    <string name="admin_yes">Ja</string>
+    <string name="admin_no">Nein</string>
+    <string name="admin_created">Registriert</string>
+    <string name="admin_last_seen">Zuletzt aktiv</string>
+    <string name="admin_last_login">Letzte Anmeldung</string>
+    <string name="admin_last_entry">Letzter Eintrag</string>
+    <string name="admin_fillups">Tanken und Laden</string>
+    <string name="admin_trips">Fahrten</string>
+    <string name="admin_expenses">Ausgaben</string>
+    <string name="admin_recent">Einträge in %1$d Tagen</string>
+    <string name="admin_plan_until">Gültig bis</string>
+    <string name="admin_plan_until_hint">Ohne Datum gilt der Tarif unbefristet.</string>
+    <string name="admin_plan_note">Notiz</string>
+    <string name="admin_plan_note_hint">Steht im Tarifverlauf</string>
+    <string name="admin_plan_save">Tarif setzen</string>
+    <string name="admin_plan_saved">Der Tarif ist gesetzt.</string>
+    <string name="admin_plan_ask_title">Tarif setzen?</string>
+    <string name="admin_plan_ask_text">%1$s bekommt den Tarif %2$s.</string>
+    <string name="admin_history">Tarifverlauf</string>
+    <string name="admin_history_empty">Noch keine Änderungen.</string>
+    <string name="admin_history_change">%1$s → %2$s</string>
+    <string name="admin_history_until">bis %1$s</string>
+    <string name="admin_self">Dein eigenes Konto verwaltest du unter Profil.</string>
+    <string name="admin_signed_out">Das Konto ist auf allen Geräten abgemeldet.</string>
+    <string name="admin_sign_out_text">%1$s muss sich danach überall neu anmelden.</string>
+    <string name="admin_delete">Benutzer löschen</string>
+    <string name="admin_delete_title">Benutzer löschen?</string>
+    <string name="admin_delete_text">%1$s wird mit allen Fahrzeugen, Einträgen und Bildern endgültig gelöscht.</string>
+
+    <!-- Feedback -->
+    <string name="admin_feedback_title">Feedback</string>
+    <string name="admin_feedback_empty">Noch kein Feedback eingegangen.</string>
+    <string name="admin_done">Erledigt</string>
+    <string name="admin_mark_done">Als erledigt markieren</string>
+    <string name="admin_reopen">Wieder öffnen</string>
+    <string name="admin_reply">Antworten</string>
+    <string name="admin_reply_subject">Dein %1$s-Feedback</string>
+    <string name="admin_deleted_account">Gelöschtes Konto</string>
+    <string name="admin_no_mail_app">Auf diesem Gerät ist keine Mail-App eingerichtet.</string>
+    <string name="admin_more">Weitere anzeigen</string>
+</resources>
