@@ -1,8 +1,8 @@
 package org.fuelstat.android.widget
 
-import android.content.Context
-import android.view.View
+import android.os.Looper
 import android.widget.FrameLayout
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.ExperimentalGlanceRemoteViewsApi
@@ -13,13 +13,14 @@ import org.fuelstat.core.api.DueStatus
 import org.fuelstat.core.api.Reminder
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "de-xhdpi")
+@Config(qualifiers = "de-w400dp-h800dp-xhdpi")
 class WidgetTest {
     private val golf = WidgetSnapshot(
         "golf", "VW Golf Variant", odometerKm = 84_312, metricValue = 6.42, metricUnit = "l", monthCost = 1182.4,
@@ -65,6 +66,7 @@ class WidgetTest {
     private fun pictures(theme: String) {
         val data = WidgetState.Data(golf, outdated = false, hideAmounts = false)
         capture("small-$theme", DpSize(110.dp, 72.dp), data)
+        capture("compact-$theme", DpSize(230.dp, 110.dp), data)
         capture("medium-$theme", DpSize(280.dp, 150.dp), data)
         capture("large-$theme", DpSize(280.dp, 230.dp), data.copy(snapshot = hybrid, outdated = true))
         capture("locked-$theme", DpSize(280.dp, 230.dp), data.copy(snapshot = hybrid, hideAmounts = true))
@@ -73,14 +75,15 @@ class WidgetTest {
 
     @OptIn(ExperimentalGlanceRemoteViewsApi::class)
     private fun capture(name: String, size: DpSize, state: WidgetState) {
-        val context: Context = RuntimeEnvironment.getApplication()
-        val views = runBlocking { GlanceRemoteViews().compose(context, size) { WidgetContent(state) }.remoteViews }
-        val density = context.resources.displayMetrics.density
-        val (width, height) = (size.width.value * density).toInt() to (size.height.value * density).toInt()
-        val parent = FrameLayout(context)
-        parent.addView(views.apply(context, parent), FrameLayout.LayoutParams(width, height))
-        parent.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
-        parent.layout(0, 0, width, height)
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val views = runBlocking { GlanceRemoteViews().compose(activity, size) { WidgetContent(state) }.remoteViews }
+        val density = activity.resources.displayMetrics.density
+        val root = FrameLayout(activity)
+        val parent = FrameLayout(activity)
+        root.addView(parent, FrameLayout.LayoutParams((size.width.value * density).toInt(), (size.height.value * density).toInt()))
+        parent.addView(views.apply(activity, parent))
+        activity.setContentView(root)
+        shadowOf(Looper.getMainLooper()).idle()
         parent.captureRoboImage("build/outputs/roborazzi/widget-$name.png")
     }
 }
