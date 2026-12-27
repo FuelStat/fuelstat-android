@@ -46,7 +46,7 @@
     <string name="admin_rate_limited">Gebremst (429)</string>
     <string name="admin_server_errors">Serverfehler (5xx)</string>
     <string name="admin_average">Antwortzeit im Mittel</string>
-    <string name="admin_p95">95 % schneller als</string>
+    <string name="admin_p95" formatted="false">95 % schneller als</string>
     <string name="admin_last_success">Zuletzt erfolgreich</string>
     <string name="admin_last_error">Letzter Fehler</string>
     <string name="admin_routes">Häufigste Routen</string>

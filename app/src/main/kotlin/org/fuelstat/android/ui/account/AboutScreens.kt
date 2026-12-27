@@ -1,5 +1,6 @@
 package org.fuelstat.android.ui.account
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,7 +27,7 @@ import org.fuelstat.core.ServerAddress
 internal fun AboutScreen(container: AppContainer, nav: NavController) {
     val context = LocalContext.current
     var noBrowser by remember { mutableStateOf(false) }
-    val server = (container.sessions.sessionState.value as? SessionState.SignedIn)?.session?.apiBaseUrl.orEmpty()
+    val server = (container.sessions.sessionState.collectAsStateWithLifecycle().value as? SessionState.SignedIn)?.session?.apiBaseUrl.orEmpty()
     AboutContent(
         ServerAddress.displayName(server), noBrowser,
         onBack = { nav.popBackStack() },
