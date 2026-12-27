@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -228,7 +229,7 @@ private fun Status(item: OutboxItem) {
     val failed = item.status == OutboxStatus.FAILED
     val color = if (failed) FuelstatTheme.colors.statusOverdue else MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.padding(top = Spacing.xs).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(Spacing.xs)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(icon), null, tint = color)
             Text(stringResource(text), style = MaterialTheme.typography.titleMedium, color = color)
         }
