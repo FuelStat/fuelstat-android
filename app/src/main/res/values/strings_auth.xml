@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in -->
+    <string name="auth_server_current">Server: %1$s</string>
+    <string name="auth_server_default">Server von %1$s verwenden</string>
+    <string name="auth_or">oder</string>
+    <string name="auth_passkey_sign_in">Mit Passkey anmelden</string>
+    <string name="auth_forgot_link">Passwort vergessen?</string>
+    <string name="auth_no_account">Noch kein Konto?</string>
+    <string name="auth_register">Registrieren</string>
+    <string name="auth_session_expired">Du bist abgemeldet. Melde dich bitte neu an.</string>
+    <string name="auth_just_registered">Gerade registriert? Öffne zuerst den Link aus der Mail und gib dort dein Passwort ein. Erst dann ist dein Konto angelegt.</string>
+    <string name="auth_enter_email">Gib deine E-Mail-Adresse ein.</string>
+    <string name="auth_enter_password">Gib dein Passwort ein.</string>
+
+    <!-- Registration -->
+    <string name="auth_register_title">Konto erstellen</string>
+    <string name="auth_password_repeat">Passwort wiederholen</string>
+    <string name="auth_password_hint">Mindestens 8 Zeichen</string>
+    <string name="auth_password_too_short">Mindestens 8 Zeichen. Leerzeichen am Anfang und Ende zählen nicht mit.</string>
+    <string name="auth_password_too_long">Das Passwort ist zu lang. Erlaubt sind 72 Byte, das sind 72 Zeichen ohne Umlaute und Sonderzeichen.</string>
+    <string name="auth_password_common">Dieses Passwort ist leicht zu erraten. Ein anderes ist sicherer.</string>
+    <string name="auth_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="auth_terms_accept">Ich akzeptiere die Nutzungsbedingungen</string>
+    <string name="auth_terms_missing">Stimme den Nutzungsbedingungen zu, um ein Konto zu erstellen.</string>
+    <string name="auth_terms_read">Nutzungsbedingungen lesen</string>
+    <string name="auth_privacy_read">Datenschutzerklärung lesen</string>
+    <string name="auth_registration_disabled">Auf diesem Server kann man sich nicht registrieren.</string>
+    <string name="auth_almost_title">Fast geschafft</string>
+    <string name="auth_almost_text">Wir haben eine Mail an %1$s geschickt. Öffne den Link darin und gib dein Passwort ein, dann legen wir dein Konto an. Der Link gilt 7 Tage.</string>
+    <string name="auth_almost_spam">Keine Mail bekommen? Sieh auch im Spam-Ordner nach.</string>
+    <string name="auth_to_sign_in">Zur Anmeldung</string>
+
+    <!-- Forgot and reset password -->
+    <string name="auth_forgot_title">Passwort vergessen</string>
+    <string name="auth_forgot_text">Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</string>
+    <string name="auth_forgot_submit">Link schicken</string>
+    <string name="auth_forgot_sent_title">Sieh in deine Mails</string>
+    <string name="auth_forgot_sent">Wenn es ein Konto mit der Adresse %1$s gibt, haben wir dir einen Link geschickt. Er gilt eine Stunde.</string>
+    <string name="auth_code_open">Code aus der Mail eingeben</string>
+    <string name="auth_code_label">Code oder Link aus der Mail</string>
+    <string name="auth_code_invalid">Das ist kein gültiger Code. Kopiere ihn vollständig aus der Mail.</string>
+    <string name="auth_code_submit">Code prüfen</string>
+    <string name="auth_reset_title">Neues Passwort</string>
+    <string name="auth_reset_text">Lege ein neues Passwort fest. Danach ist das Konto auf allen Geräten abgemeldet.</string>
+    <string name="auth_reset_label">Neues Passwort</string>
+    <string name="auth_reset_submit">Passwort speichern</string>
+    <string name="auth_reset_done_title">Passwort geändert</string>
+    <string name="auth_reset_done">Das Passwort ist geändert. Das Konto wurde auf allen Geräten abgemeldet. Melde dich mit dem neuen Passwort an.</string>
+    <string name="auth_reset_done_account">Das Passwort für %1$s ist geändert. Das Konto wurde auf allen Geräten abgemeldet. Melde dich mit dem neuen Passwort an.</string>
+    <string name="auth_reset_done_other">Das Passwort für %1$s ist geändert. Dieses Konto wurde auf allen Geräten abgemeldet. Du bleibst hier als %2$s angemeldet.</string>
+    <string name="auth_reset_done_unknown">Das Passwort ist geändert. Du bleibst hier angemeldet.</string>
+
+    <!-- Confirm the e-mail address -->
+    <string name="auth_confirm_title">E-Mail bestätigen</string>
+    <string name="auth_confirm_password_text">Fast geschafft. Gib das Passwort ein, das du bei der Registrierung gewählt hast. Dann legen wir dein Konto an.</string>
+    <string name="auth_confirm_password_text_for">Fast geschafft. Gib das Passwort ein, das du bei der Registrierung für %1$s gewählt hast. Dann legen wir dein Konto an.</string>
+    <string name="auth_confirm_submit">Konto anlegen</string>
+    <string name="auth_confirm_wrong_password">Das Passwort passt nicht. Gib das Passwort ein, das du bei der Registrierung gewählt hast.</string>
+    <string name="auth_confirm_done_title">Bestätigt</string>
+    <string name="auth_confirm_account_title">Konto angelegt</string>
+    <string name="auth_confirm_account">Dein Konto für %1$s ist angelegt. Du kannst dich jetzt anmelden.</string>
+    <string name="auth_confirm_account_other">Das Konto für %1$s ist angelegt. Du bleibst hier als %2$s angemeldet.</string>
+    <string name="auth_confirm_account_browser">Dein Konto ist angelegt und deine E-Mail-Adresse bestätigt. Du kannst dich jetzt anmelden.</string>
+    <string name="auth_confirm_done">Die E-Mail-Adresse %1$s ist bestätigt.</string>
+    <string name="auth_confirm_done_plain">Die E-Mail-Adresse ist bestätigt.</string>
+    <string name="auth_confirm_done_other">Die E-Mail-Adresse %1$s ist bestätigt. Du bist hier als %2$s angemeldet.</string>
+    <string name="auth_confirm_still_open">Die Adresse deines Kontos %1$s ist noch nicht bestätigt. Öffne den Link aus der Mail an diese Adresse.</string>
+    <string name="auth_link_failed_title">Der Link funktioniert nicht</string>
+    <string name="auth_link_wrong_server">Dieser Link gehört zum Server %1$s. Die App verwendet %2$s. Öffne den Link im Browser.</string>
+    <string name="auth_link_new">Neuen Link anfordern</string>
+    <string name="auth_done">Fertig</string>
+
+    <!-- Errors -->
+    <string name="auth_error_invalid_email">Gib eine gültige E-Mail-Adresse ein.</string>
+    <string name="auth_error_invalid_token">Dieser Link ist ungültig oder wurde schon benutzt. Fordere einen neuen an.</string>
+    <string name="auth_error_token_expired">Dieser Link ist abgelaufen. Fordere einen neuen an.</string>
+    <string name="auth_error_email_exists">Diese E-Mail-Adresse gehört schon zu einem Konto.</string>
+    <string name="auth_error_no_mail_server">Auf diesem Server ist kein Mailversand eingerichtet. Wende dich an den Betreiber.</string>
+    <string name="auth_error_mail_failed">Die Mail konnte gerade nicht verschickt werden. Versuche es später noch einmal.</string>
+    <string name="auth_error_resend_too_soon">Die letzte Mail ist gerade erst rausgegangen. Warte eine Minute.</string>
+    <string name="auth_error_resend_daily">Heute wurden schon mehrere Mails verschickt. Versuche es morgen noch einmal.</string>
+    <string name="auth_error_terms_changed">Die Nutzungsbedingungen wurden gerade geändert. Lies bitte die neue Fassung.</string>
+    <string name="auth_error_passkey_none">Auf diesem Gerät ist kein Passkey für diesen Server gespeichert. Melde dich mit deinem Passwort an.</string>
+    <string name="auth_error_passkey_unknown">Dieser Passkey gehört zu keinem Konto mehr. Melde dich mit deinem Passwort an.</string>
+    <string name="auth_error_passkey_failed">Die Anmeldung mit Passkey hat nicht geklappt. Versuche es noch einmal oder nimm dein Passwort.</string>
+    <string name="auth_error_passkey_server">Dieser Server unterstützt keine Anmeldung mit Passkey.</string>
+    <string name="auth_error_wait_minutes">Zu viele Anfragen. Versuche es in %1$d Minuten noch einmal.</string>
+    <string name="auth_error_wait_long">Zu viele Anfragen. Versuche es später noch einmal.</string>
+
+    <!-- Terms prompt -->
+    <string name="auth_terms_title">Nutzungsbedingungen</string>
+    <string name="auth_terms_first">Lies bitte die Nutzungsbedingungen und stimme ihnen zu, um %1$s weiter zu nutzen.</string>
+    <string name="auth_terms_changed">Die Nutzungsbedingungen haben sich geändert. Lies bitte die neue Fassung und stimme ihr zu, um %1$s weiter zu nutzen.</string>
+    <string name="auth_terms_version">Fassung vom %1$s</string>
+    <string name="auth_terms_submit">Zustimmen</string>
+    <string name="auth_sign_out">Abmelden</string>
+
+    <!-- Unconfirmed e-mail address -->
+    <string name="auth_banner_text">Bestätige deine E-Mail-Adresse %1$s. Den Link findest du in der Mail von uns.</string>
+    <string name="auth_banner_pending">Bestätige deine neue E-Mail-Adresse %1$s. Bis dahin gilt weiter %2$s.</string>
+    <string name="auth_banner_resend">Mail erneut senden</string>
+    <string name="auth_banner_sent">Wir haben einen neuen Link an %1$s geschickt. Er gilt 24 Stunden.</string>
+
+    <!-- App update -->
+    <string name="auth_update_title">Bitte aktualisiere die App</string>
+    <string name="auth_update_text">Diese Version von %1$s arbeitet nicht mehr mit dem Server zusammen. Deine Daten auf dem Server bleiben erhalten.</string>
+    <string name="auth_update_open">Neue Version ansehen</string>
+    <string name="auth_update_check">Erneut prüfen</string>
+    <string name="auth_update_hint">Version %1$s ist da und nutzt alle Funktionen des Servers.</string>
+
+    <!-- Onboarding -->
+    <string name="auth_onboarding_subtitle">In zwei Schritten bist du startklar.</string>
+    <string name="auth_onboarding_step_vehicle">Fahrzeug anlegen</string>
+    <string name="auth_onboarding_step_vehicle_text">Name und Antrieb genügen. Alles Weitere ergänzt du später.</string>
+    <string name="auth_onboarding_step_entry">Ersten Eintrag erfassen</string>
+    <string name="auth_onboarding_step_entry_text">Tanken, Laden oder eine Ausgabe. Nach den ersten vollen Tankfüllungen siehst du deinen Verbrauch.</string>
+    <plurals name="auth_onboarding_invitations">
+        <item quantity="one">Du hast eine Einladung</item>
+        <item quantity="other">Du hast %1$d Einladungen</item>
+    </plurals>
+    <string name="auth_onboarding_invitations_text">Jemand möchte ein Fahrzeug mit dir teilen.</string>
+    <string name="auth_onboarding_later">Später</string>
+    <string name="auth_onboarding_powertrain">Antrieb</string>
+    <string name="auth_onboarding_powertrain_missing">Wähle den Antrieb.</string>
+    <string name="auth_onboarding_name">Name</string>
+    <string name="auth_onboarding_name_hint">Zum Beispiel Golf oder Familienauto</string>
+    <string name="auth_onboarding_name_missing">Gib deinem Fahrzeug einen Namen.</string>
+    <string name="auth_onboarding_odometer">Kilometerstand</string>
+    <string name="auth_onboarding_optional">Freiwillig</string>
+    <string name="auth_onboarding_ready">%1$s ist angelegt</string>
+    <string name="auth_onboarding_ready_text">Erfasse jetzt deinen ersten Eintrag oder später mit dem Plus auf Start.</string>
+    <string name="auth_onboarding_fuel">Tanken erfassen</string>
+    <string name="auth_onboarding_charge">Laden erfassen</string>
+    <string name="auth_onboarding_location">Standort</string>
+    <string name="auth_onboarding_location_text">Nur wenn du Tankstellen oder Ladesäulen in der Nähe suchst. Die App fragt dich erst dann.</string>
+    <string name="auth_onboarding_notifications">Benachrichtigungen</string>
+    <string name="auth_onboarding_notifications_text">Für Erinnerungen an Termine wie TÜV oder Versicherung. Du schaltest sie bei Bedarf im Profil ein.</string>
+</resources>

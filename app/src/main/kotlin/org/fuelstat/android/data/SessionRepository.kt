@@ -57,9 +57,17 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
 
     val sessionState: StateFlow<SessionState> = state.asStateFlow()
 
+    private val outdated = MutableStateFlow(false)
+
+    /** True after the server refused a request because this app version is too old (426). */
+    val appOutdated: StateFlow<Boolean> = outdated.asStateFlow()
+
     val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor { chain ->
+            chain.proceed(chain.request()).also { if (it.code == 426) outdated.value = true }
+        }
         .build()
 
     /** Shown in the list of signed-in devices; the model name only, nothing that identifies this device. */
@@ -86,6 +94,15 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
     /** Server used last, to prefill the sign-in screen. */
     suspend fun lastServer(): String =
         store.data.first()[KEY_SERVER]?.let(ServerAddress::current) ?: ServerAddress.DEFAULT_API_BASE_URL
+
+    /** Remembers the chosen server before the first sign-in, so links from its registration and reset mails are accepted. */
+    suspend fun rememberServer(apiBaseUrl: String) {
+        if (state.value is SessionState.SignedOut) store.edit { it[KEY_SERVER] = apiBaseUrl }
+    }
+
+    fun resetAppOutdated() {
+        outdated.value = false
+    }
 
     /** Waits until the stored session is loaded; for workers, widgets and tiles that run without the UI. */
     suspend fun awaitSession(): Session? =
