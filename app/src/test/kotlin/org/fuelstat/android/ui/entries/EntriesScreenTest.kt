@@ -153,6 +153,7 @@ class EntriesScreenTest {
     @Test
     fun textsOfRows() {
         fun subtitle(index: Int) = SampleEntries.items[index].subtitleText(SampleEntries.golf, SampleEntries.lookups, "me", resources)
+            .replace('\u00A0', ' ')
         assertEquals("08.11.2026 · 84.312 km · 6,4 l/100 km", subtitle(0))
         assertEquals("20.10.2026 · Schnelllader, DC · 20 % auf 80 % · Teilladung · von Kim", subtitle(3))
         assertEquals("Fahrt · dienstlich", SampleEntries.items[2].titleText(SampleEntries.lookups, resources))

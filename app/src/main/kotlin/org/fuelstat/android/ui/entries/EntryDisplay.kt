@@ -112,8 +112,8 @@ fun TimelineItem.subtitleText(
     }
     return join(
         formatDate(at),
-        odometer,
-        consumption?.let { formatConsumption(it, unit) },
+        odometer?.unbroken(),
+        consumption?.let { formatConsumption(it, unit).unbroken() },
         grade,
         chargeType?.label?.let(resources::getString),
         socText(socBeforePct, socAfterPct, resources),
@@ -134,7 +134,7 @@ fun TimelineItem.amountText(): String? = when {
 
 internal fun socText(before: Int?, after: Int?, resources: Resources): String? = when {
     before != null && after != null -> resources.getString(
-        R.string.entries_soc, formatPercent(before.toDouble()), formatPercent(after.toDouble()),
+        R.string.entries_soc, formatPercent(before.toDouble()).unbroken(), formatPercent(after.toDouble()).unbroken(),
     )
     else -> (after ?: before)?.let { formatPercent(it.toDouble()) }
 }
@@ -144,6 +144,9 @@ private fun routeText(start: String?, end: String?, resources: Resources): Strin
     val to = end?.takeIf { it.isNotBlank() }
     return if (from != null && to != null) resources.getString(R.string.entries_route, from, to) else from ?: to
 }
+
+/** Keeps number and unit on one line where rows wrap. */
+internal fun String.unbroken(): String = replace(' ', '\u00A0')
 
 internal fun join(vararg parts: String?): String = parts.filterNot { it.isNullOrBlank() }.joinToString(" · ")
 

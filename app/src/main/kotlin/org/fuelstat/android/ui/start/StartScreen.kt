@@ -78,6 +78,7 @@ import org.fuelstat.android.ui.energyColor
 import org.fuelstat.android.ui.entries.EntryLookups
 import org.fuelstat.android.ui.entries.TimelineRow
 import org.fuelstat.android.ui.entries.join
+import org.fuelstat.android.ui.entries.unbroken
 import org.fuelstat.android.ui.label
 import org.fuelstat.android.ui.main.openArea
 import org.fuelstat.android.ui.nav.EntriesRoute
@@ -452,7 +453,7 @@ private fun DueRow(reminder: Reminder, lookups: EntryLookups, resources: Resourc
     val date = reminder.dueDate?.let {
         if (reminder.isEstimate) resources.getString(R.string.start_due_estimated, formatDate(it)) else formatDate(it)
     }
-    val km = reminder.dueKm?.let { resources.getString(R.string.start_due_at_km, formatKm(it)) }
+    val km = reminder.dueKm?.let { resources.getString(R.string.start_due_at_km, formatKm(it).unbroken()) }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -539,9 +540,10 @@ private fun FleetCard(vehicle: Vehicle, summary: VehicleSummary, photo: String?,
                 if (figures.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         figures.forEach { figure ->
+                            val text = "${figure.value} ${figure.unit.orEmpty()}"
                             Text(
-                                "${figure.value} ${figure.unit.orEmpty()}",
-                                Modifier.clearAndSetSemantics { figure.description?.let { contentDescription = it } },
+                                text,
+                                Modifier.clearAndSetSemantics { contentDescription = figure.description ?: text },
                                 style = MaterialTheme.typography.titleMedium.tabular,
                             )
                         }

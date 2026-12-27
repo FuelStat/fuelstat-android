@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +51,7 @@ import org.fuelstat.android.design.Spacing
 import org.fuelstat.android.design.TintedIcon
 import org.fuelstat.android.design.tabular
 import org.fuelstat.android.ui.nav.CaptureRoute
+import org.fuelstat.core.NO_VALUE
 import org.fuelstat.core.api.EntryKind
 import org.fuelstat.core.api.VehicleRole
 import org.fuelstat.core.formatAmount
@@ -231,7 +233,12 @@ private fun DetailLine(row: DetailRow) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         SecondaryText(row.label, Modifier.padding(end = Spacing.m))
-        Text(row.value, style = MaterialTheme.typography.bodyLarge.tabular)
+        val missing = stringResource(R.string.design_empty_value_spoken)
+        Text(
+            row.value,
+            if (row.value == NO_VALUE) Modifier.semantics { contentDescription = missing } else Modifier,
+            style = MaterialTheme.typography.bodyLarge.tabular,
+        )
     }
 }
 
@@ -266,7 +273,7 @@ internal fun detailRows(record: EntryRecord, state: EntryDetailUiState, resource
             row(
                 R.string.entries_detail_odometer,
                 when {
-                    odometerKm == null -> resources.getString(R.string.design_empty_value_spoken)
+                    odometerKm == null -> NO_VALUE
                     odometerEstimated -> resources.getString(R.string.entries_estimated, formatKm(odometerKm))
                     else -> formatKm(odometerKm)
                 },
