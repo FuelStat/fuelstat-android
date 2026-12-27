@@ -1,146 +1,206 @@
 package org.fuelstat.core.api
 
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.serialization.KSerializer
+import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.IOException
+import java.io.InputStream
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-/** Result of a sign-in attempt. */
-public sealed interface LoginResult {
-    public data class Success(val token: String, val user: User) : LoginResult
-
-    /** 2FA is active: send the code with [FuelstatApi.loginMfa] and this token (valid 5 minutes). */
-    public data class MfaRequired(val mfaToken: String) : LoginResult
-}
+/** A file delivered by the API (CSV export); [fileName] comes from `Content-Disposition`. */
+public class ApiFile(public val fileName: String?, public val contentType: String?, public val bytes: ByteArray)
 
 /**
- * Client for the Fuelstat REST API (`/api/v1`, see `docs/api.md` in FuelStat/fuelstat).
+ * Client for the REST API (`/api/v1`, see `docs/api.md` in FuelStat/fuelstat).
  *
  * The API is the source of truth: this class only transports data, it does not calculate anything.
+ * The endpoints are extension functions grouped by area (`VehiclesApi.kt`, `AccountApi.kt` …) built on the
+ * `internal` transport functions below.
  *
- * @param baseUrl API base URL, e.g. `https://tanken.1emc.de/api/v1` (see [org.fuelstat.core.ServerAddress]).
- * @param token returns the current access token, or null when signed out.
- * @param onUnauthorized called when an authenticated request is rejected because the session ended.
+ * @param baseUrl API base URL, e.g. `https://biazu.de/api/v1` (see [org.fuelstat.core.ServerAddress]).
+ * @param clientName value of the `X-Biazu-Client` header, `android/<version>`.
+ * @param tokens access token and its renewal; [NoTokens] when signed out.
  */
 public class FuelstatApi(
     baseUrl: String,
     private val client: OkHttpClient,
-    private val userAgent: String = "Fuelstat-Android",
-    private val token: () -> String? = { null },
-    private val onUnauthorized: () -> Unit = {},
+    private val userAgent: String = "Biazu-Android",
+    private val clientName: String = "android/0",
+    private val tokens: TokenSource = NoTokens,
 ) {
     private val base: HttpUrl = (baseUrl.trimEnd('/') + "/").toHttpUrl()
 
-    public suspend fun health(): Health = get("health", Health.serializer(), authenticated = false)
+    /** Absolute address for a path the API delivers, e.g. a signed image (`/api/v1/files/…`). */
+    public fun resolveUrl(path: String): String = base.resolve(path)?.toString() ?: path
 
-    /** `POST /auth/login`. Returns [LoginResult.MfaRequired] when the account has 2FA. */
-    public suspend fun login(email: String, password: String): LoginResult {
-        val body = buildJsonObject {
-            put("email", email)
-            put("password", password)
+    internal suspend fun <T> get(
+        path: String,
+        response: DeserializationStrategy<T>,
+        query: Map<String, Any?> = emptyMap(),
+        authenticated: Boolean = true,
+    ): T = decode(response, execute(path, "GET", null, query, authenticated).text())
+
+    /** Sends [body] as JSON. Null values in the object are sent as `null` (they clear a field). */
+    internal suspend fun <T> send(
+        method: String,
+        path: String,
+        body: JsonObject,
+        response: DeserializationStrategy<T>,
+        authenticated: Boolean = true,
+        headers: Map<String, String> = emptyMap(),
+        query: Map<String, Any?> = emptyMap(),
+    ): T = decode(response, execute(path, method, body.toString().toRequestBody(JSON), query, authenticated, headers).text())
+
+    /** Like [send], for answers without a body or whose body does not matter. */
+    internal suspend fun sendUnit(
+        method: String,
+        path: String,
+        body: JsonObject? = null,
+        authenticated: Boolean = true,
+        query: Map<String, Any?> = emptyMap(),
+    ) {
+        val requestBody = when {
+            body != null -> body.toString().toRequestBody(JSON)
+            method == "DELETE" || method == "GET" -> null
+            else -> "{}".toRequestBody(JSON)
         }
-        return try {
-            val response = send("auth/login", "POST", body.toBody(), AuthResponse.serializer(), authenticated = false)
-            LoginResult.Success(response.token, response.user)
-        } catch (e: ApiException.Http) {
-            val mfaToken = e.body?.mfaToken
-            if (e.code == "mfa_required" && mfaToken != null) LoginResult.MfaRequired(mfaToken) else throw e
-        }
+        execute(path, method, requestBody, query, authenticated)
     }
 
-    /** `POST /auth/login/mfa`: second step of the sign-in with a TOTP code. */
-    public suspend fun loginMfa(mfaToken: String, code: String): LoginResult.Success {
-        val body = buildJsonObject {
-            put("mfaToken", mfaToken)
-            put("code", code)
-        }
-        val response = send("auth/login/mfa", "POST", body.toBody(), AuthResponse.serializer(), authenticated = false)
-        return LoginResult.Success(response.token, response.user)
+    internal suspend fun <T> delete(
+        path: String,
+        response: DeserializationStrategy<T>,
+        query: Map<String, Any?> = emptyMap(),
+    ): T = decode(response, execute(path, "DELETE", null, query, authenticated = true).text())
+
+    /** Uploads an image as multipart field `file`. */
+    internal suspend fun <T> upload(
+        path: String,
+        fileName: String,
+        contentType: String,
+        bytes: ByteArray,
+        response: DeserializationStrategy<T>,
+    ): T {
+        val body = MultipartBody.Builder().setType(MultipartBody.FORM)
+            .addFormDataPart("file", fileName, bytes.toRequestBody(contentType.toMediaType()))
+            .build()
+        return decode(response, execute(path, "POST", body, emptyMap(), authenticated = true).text())
     }
 
-    /** `POST /auth/refresh`: new token with a fresh lifetime. */
-    public suspend fun refresh(): String =
-        send("auth/refresh", "POST", JsonObject(emptyMap()).toBody(), TokenResponse.serializer()).token
+    internal suspend fun download(path: String, query: Map<String, Any?> = emptyMap()): ApiFile {
+        val answer = execute(path, "GET", null, query, authenticated = true, headers = mapOf("Accept" to "*/*"))
+        val name = answer.disposition?.let { Regex("filename=\"?([^\";]+)").find(it)?.groupValues?.get(1)?.trim() }
+        return ApiFile(name, answer.contentType, answer.bytes)
+    }
 
-    /** `GET /whoami`: the signed-in account. */
-    public suspend fun whoami(): User = get("whoami", User.serializer())
+    private class Answer(
+        val status: Int,
+        val bytes: ByteArray,
+        val contentType: String?,
+        val disposition: String?,
+        val retryAfter: Int?,
+    ) {
+        fun text(): String = bytes.toString(Charsets.UTF_8)
+    }
 
-    /** `GET /vehicles`: all vehicles of the account, in the user's order. */
-    public suspend fun vehicles(): List<Vehicle> = get("vehicles", ListSerializer(Vehicle.serializer()))
-
-    // region Transport
-
-    private suspend fun <T> get(path: String, serializer: KSerializer<T>, authenticated: Boolean = true): T =
-        send(path, "GET", null, serializer, authenticated)
-
-    private suspend fun <T> send(
+    private suspend fun execute(
         path: String,
         method: String,
         body: RequestBody?,
-        serializer: KSerializer<T>,
-        authenticated: Boolean = true,
-    ): T {
-        val url = base.resolve(path) ?: throw IllegalArgumentException("Invalid path: $path")
-        val request = Request.Builder()
-            .url(url)
-            .method(method, body)
+        query: Map<String, Any?>,
+        authenticated: Boolean,
+        headers: Map<String, String> = emptyMap(),
+    ): Answer {
+        val url = (base.resolve(path) ?: throw IllegalArgumentException("Invalid path: $path")).newBuilder().apply {
+            query.forEach { (name, value) -> if (value != null) addQueryParameter(name, value.toString()) }
+        }.build()
+        val token = if (authenticated) tokens.accessToken() else null
+        val first = call(url, method, body, headers, token)
+        if (first.status in 200..299) return first
+        val error = first.toException()
+        if (token == null || !error.isUnauthorized) throw error
+        // The access token of a device session lives 30 minutes: renew it and repeat the request exactly once.
+        val renewed = tokens.renew(token) ?: throw error
+        val second = call(url, method, body, headers, renewed)
+        if (second.status !in 200..299) throw second.toException()
+        return second
+    }
+
+    private suspend fun call(
+        url: HttpUrl,
+        method: String,
+        body: RequestBody?,
+        headers: Map<String, String>,
+        token: String?,
+    ): Answer {
+        val request = Request.Builder().url(url).method(method, body)
             .header("Accept", "application/json")
             .header("User-Agent", userAgent)
-            .apply { if (authenticated) token()?.let { header("Authorization", "Bearer $it") } }
+            .header("X-Biazu-Client", clientName)
+            .apply {
+                headers.forEach { (name, value) -> header(name, value) }
+                if (token != null) header("Authorization", "Bearer $token")
+            }
             .build()
-
-        val (status, text) = try {
-            client.newCall(request).await().use { it.code to it.body.string() }
+        return try {
+            client.newCall(request).await()
         } catch (e: IOException) {
             throw ApiException.Network(e)
         }
-
-        if (status !in 200..299) {
-            val error = runCatching { FuelstatJson.decodeFromString(ApiErrorBody.serializer(), text) }.getOrNull()
-            val exception = ApiException.Http(status, error?.error ?: "http_$status", error)
-            if (authenticated && exception.isUnauthorized) onUnauthorized()
-            throw exception
-        }
-        return try {
-            FuelstatJson.decodeFromString(serializer, text)
-        } catch (e: SerializationException) {
-            throw ApiException.InvalidResponse(e)
-        } catch (e: IllegalArgumentException) {
-            throw ApiException.InvalidResponse(e)
-        }
     }
 
-    private fun JsonObject.toBody(): RequestBody = toString().toRequestBody(JSON)
+    private fun Answer.toException(): ApiException.Http {
+        val error = runCatching { FuelstatJson.decodeFromString(ApiErrorBody.serializer(), text()) }.getOrNull()
+        return ApiException.Http(status, error?.error ?: "http_$status", error, retryAfter)
+    }
 
-    // endregion
+    private fun <T> decode(serializer: DeserializationStrategy<T>, text: String): T = try {
+        FuelstatJson.decodeFromString(serializer, text)
+    } catch (e: SerializationException) {
+        throw ApiException.InvalidResponse(e)
+    } catch (e: IllegalArgumentException) {
+        throw ApiException.InvalidResponse(e)
+    }
+
+    /** Runs the call and reads the body on OkHttp's thread, never on the caller's (which may be the main thread). */
+    private suspend fun Call.await(): Answer = suspendCancellableCoroutine { continuation ->
+        continuation.invokeOnCancellation { cancel() }
+        enqueue(
+            object : Callback {
+                override fun onResponse(call: Call, response: Response) {
+                    val result = runCatching {
+                        response.use {
+                            Answer(
+                                status = it.code,
+                                bytes = it.body.byteStream().use(InputStream::readBytes),
+                                contentType = it.header("Content-Type"),
+                                disposition = it.header("Content-Disposition"),
+                                retryAfter = it.header("Retry-After")?.toIntOrNull(),
+                            )
+                        }
+                    }
+                    result.fold(continuation::resume, continuation::resumeWithException)
+                }
+
+                override fun onFailure(call: Call, e: IOException) = continuation.resumeWithException(e)
+            },
+        )
+    }
 
     private companion object {
         val JSON = "application/json; charset=utf-8".toMediaType()
     }
-}
-
-private suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
-    continuation.invokeOnCancellation { cancel() }
-    enqueue(
-        object : Callback {
-            override fun onResponse(call: Call, response: Response) = continuation.resume(response)
-            override fun onFailure(call: Call, e: IOException) = continuation.resumeWithException(e)
-        },
-    )
 }

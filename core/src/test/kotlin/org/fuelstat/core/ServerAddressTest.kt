@@ -36,15 +36,21 @@ class ServerAddressTest {
 
     @Test
     fun `display name drops scheme and API path`() {
-        assertEquals("tanken.1emc.de", ServerAddress.displayName(ServerAddress.DEFAULT_API_BASE_URL))
+        assertEquals("biazu.de", ServerAddress.displayName(ServerAddress.DEFAULT_API_BASE_URL))
         assertEquals("example.de:8443/fuelstat", ServerAddress.displayName("https://example.de:8443/fuelstat/api/v1"))
     }
 
     @Test
     fun `web page URL is on the same server`() {
         assertEquals(
-            "https://tanken.1emc.de/pages/impressum.php",
+            "https://biazu.de/pages/impressum.php",
             ServerAddress.webPageUrl("/pages/impressum.php", ServerAddress.DEFAULT_API_BASE_URL),
         )
+    }
+
+    @Test
+    fun `former hosted address becomes the current one, others stay`() {
+        assertEquals(ServerAddress.DEFAULT_API_BASE_URL, ServerAddress.current("https://tanken.1emc.de/api/v1"))
+        assertEquals("https://auto.example.de/api/v1", ServerAddress.current("https://auto.example.de/api/v1"))
     }
 }

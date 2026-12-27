@@ -34,20 +34,40 @@ public data class User(
     val displayName: String get() = username?.takeIf { it.isNotBlank() } ?: email
 }
 
-/** Response of `POST /auth/login`, `POST /auth/login/mfa` and `POST /auth/register`. */
-@Serializable
-public data class AuthResponse(val token: String, val user: User)
-
-/** Response of `POST /auth/refresh`. */
-@Serializable
-public data class TokenResponse(val token: String)
-
 /** Response of `GET /health` (no sign-in needed). */
 @Serializable
 public data class Health(
     val status: String,
     val version: String? = null,
     @SerialName("terms_version") val termsVersion: String? = null,
+    /** Product name of this installation. */
+    val name: String? = null,
+    @SerialName("registration_enabled") val registrationEnabled: Boolean = true,
+    @SerialName("beta_phase") val betaPhase: Boolean = false,
+    @SerialName("passkeys_enabled") val passkeysEnabled: Boolean = false,
+    val apps: Map<String, AppVersions> = emptyMap(),
+) {
+    val android: AppVersions? get() = apps["android"]
+}
+
+/** Oldest supported and recommended app version of one platform. */
+@Serializable
+public data class AppVersions(
+    @SerialName("minimum_version") val minimum: String? = null,
+    @SerialName("recommended_version") val recommended: String? = null,
+)
+
+/** One page of a list (docs/api.md, "Listen seitenweise laden"). */
+@Serializable
+public data class Page<T>(val data: List<T>, val pagination: Pagination = Pagination())
+
+@Serializable
+public data class Pagination(
+    @SerialName("current_page") val currentPage: Int = 1,
+    @SerialName("per_page") val perPage: Int = 25,
+    val total: Int = 0,
+    @SerialName("total_pages") val totalPages: Int = 1,
+    @SerialName("has_more") val hasMore: Boolean = false,
 )
 
 /** Error body of the API: `{ "error": "some_code" }`, plus details for some codes. */
@@ -55,6 +75,14 @@ public data class Health(
 public data class ApiErrorBody(
     val error: String,
     val detail: String? = null,
+    /** German text for the user, sent for many errors; show it when present. */
+    val message: String? = null,
+    @Serializable(with = LenientIntSerializer::class) val min: Int? = null,
+    @Serializable(with = LenientIntSerializer::class) val max: Int? = null,
+    /** `409 conflict`: current state on the server. */
+    @SerialName("updated_at") val updatedAt: String? = null,
+    /** 404 of a record that was deleted in the meantime. */
+    val deleted: Boolean = false,
     /** Only for `mfa_required`: short-lived token for `POST /auth/login/mfa`. */
     val mfaToken: String? = null,
     /** Only for `plan_required`: which plan limit was hit, its value and the current plan. */

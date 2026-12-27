@@ -10,7 +10,14 @@ public object ServerAddress {
     public const val API_PATH: String = "/api/v1"
 
     /** API base URL of the hosted service. */
-    public const val DEFAULT_API_BASE_URL: String = "https://tanken.1emc.de/api/v1"
+    public const val DEFAULT_API_BASE_URL: String = "https://biazu.de/api/v1"
+
+    /** Former address of the hosted service. It redirects, but a redirect to another host drops the access token. */
+    private const val FORMER_API_BASE_URL: String = "https://tanken.1emc.de/api/v1"
+
+    /** Address to use for a stored or entered base URL: maps the former hosted address to the current one. */
+    public fun current(apiBaseUrl: String): String =
+        if (apiBaseUrl.trimEnd('/') == FORMER_API_BASE_URL) DEFAULT_API_BASE_URL else apiBaseUrl
 
     /**
      * Turns user input such as `tanken.example.de`, `https://tanken.example.de/` or
