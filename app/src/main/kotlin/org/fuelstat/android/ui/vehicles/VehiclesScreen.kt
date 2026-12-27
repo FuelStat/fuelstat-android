@@ -161,8 +161,13 @@ fun VehiclesScreen(
         snackbarHostState = snackbar,
         actions = {
             if (canSort) {
-                TextButton(onClick = { sortMode = !sortMode }) {
-                    Text(stringResource(if (sorting) R.string.vehicles_sort_done else R.string.vehicles_sort))
+                if (sorting) {
+                    TextButton(onClick = { sortMode = false }) { Text(stringResource(R.string.vehicles_sort_done)) }
+                } else {
+                    // An icon, because the label leaves no room for the title with a large font.
+                    IconButton(onClick = { sortMode = true }) {
+                        Icon(painterResource(R.drawable.ic_swap_vert), stringResource(R.string.vehicles_sort))
+                    }
                 }
             }
         },

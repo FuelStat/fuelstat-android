@@ -2,7 +2,12 @@ package org.fuelstat.android.ui.vehicles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
@@ -127,6 +132,20 @@ class VehiclesScreenshotTest(private val variant: String, private val dark: Bool
             ),
             {}, {}, { _, _ -> }, {},
         )
+    }
+
+    /** The ViewModel clears the message when it was shown; that must not close the snackbar early. */
+    @Test
+    fun message() {
+        var state by mutableStateOf(VehiclesState(listOf(golf), loading = false, message = UiText("Gespeichert")))
+        rule.setContent {
+            FuelstatTheme(dark) {
+                VehiclesScreen(state, { null }, {}, {}, {}, {}, { _, _ -> }, { state = state.copy(message = null) })
+            }
+        }
+        rule.onNodeWithText("Gespeichert").assertIsDisplayed()
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.onNodeWithText("Gespeichert").assertIsDisplayed()
     }
 
     @Composable

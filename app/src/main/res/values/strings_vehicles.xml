@@ -25,7 +25,6 @@
 
     <!-- Form -->
     <string name="vehicles_edit">Fahrzeugdaten bearbeiten</string>
-    <string name="vehicles_edit_short">Bearbeiten</string>
     <string name="vehicles_create">Fahrzeug anlegen</string>
     <string name="vehicles_save">Speichern</string>
     <string name="vehicles_reload">Neu laden</string>
