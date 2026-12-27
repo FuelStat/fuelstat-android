@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Notifications of this device -->
+  <string name="notify_channel_due">Termine</string>
+  <string name="notify_channel_due_text">TÜV, Wartung, Versicherung, Steuer und Bauteile</string>
+  <string name="notify_channel_odometer">Kilometerstand</string>
+  <string name="notify_channel_odometer_text">Wenn bei einer Tankfüllung oder einem Ladevorgang der Kilometerstand fehlt</string>
+  <!-- Due date, vehicle -->
+  <string name="notify_due_title">%1$s: %2$s</string>
+  <string name="notify_due_public">Ein Termin steht an.</string>
+  <string name="notify_due_soon">Bald fällig</string>
+  <string name="notify_due_today">Heute fällig</string>
+  <string name="notify_overdue">Überfällig</string>
+  <plurals name="notify_due_days">
+    <item quantity="one">Fällig in %1$d Tag</item>
+    <item quantity="other">Fällig in %1$d Tagen</item>
+  </plurals>
+  <plurals name="notify_overdue_days">
+    <item quantity="one">Seit %1$d Tag überfällig</item>
+    <item quantity="other">Seit %1$d Tagen überfällig</item>
+  </plurals>
+  <string name="notify_due_date">%1$s (%2$s)</string>
+  <string name="notify_due_date_km">%1$s (%2$s oder bei %3$s)</string>
+  <string name="notify_odometer_title">Kilometerstand nachtragen</string>
+  <string name="notify_odometer_fuel">%1$s: Tankfüllung vom %2$s</string>
+  <string name="notify_odometer_charge">%1$s: Ladevorgang vom %2$s</string>
+  <string name="notify_odometer_many">%1$s: bei %2$d Einträgen fehlt der Kilometerstand.</string>
+</resources>

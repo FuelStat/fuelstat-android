@@ -23,6 +23,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.fuelstat.android.AppContainer
 import org.fuelstat.android.R
+import org.fuelstat.android.shortcuts.EntryLinkEffect
 import org.fuelstat.android.ui.apiResult
 import org.fuelstat.android.ui.account.accountGraph
 import org.fuelstat.android.ui.admin.adminGraph
@@ -84,6 +85,8 @@ fun MainScreen(container: AppContainer) {
         apiResult { container.account.refresh() }
         apiResult { container.vehicles.loadIfNeeded() }
     }
+
+    EntryLinkEffect(container, navController)
 
     NavigationSuiteScaffold(
         layoutType = if (current == null) NavigationSuiteType.None else defaultType,

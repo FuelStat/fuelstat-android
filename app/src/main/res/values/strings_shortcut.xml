@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="shortcut_fuel">Tanken erfassen</string>
+  <string name="shortcut_charge">Laden erfassen</string>
+  <string name="shortcut_expense">Ausgabe erfassen</string>
+  <string name="shortcut_odometer">Kilometerstand notieren</string>
+  <!-- Action, vehicle -->
+  <string name="shortcut_long">%1$s: %2$s</string>
+  <string name="shortcut_disabled">Dieses Fahrzeug ist nicht mehr verfügbar.</string>
+</resources>

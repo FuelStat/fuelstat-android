@@ -17,6 +17,9 @@ import org.fuelstat.android.data.EntryWriter
 import org.fuelstat.android.data.OnlineEntryWriter
 import org.fuelstat.android.data.SessionRepository
 import org.fuelstat.android.data.VehicleRepository
+import org.fuelstat.android.reminders.LocalReminders
+import org.fuelstat.android.shortcuts.AppShortcuts
+import org.fuelstat.android.widget.WidgetUpdates
 
 class FuelstatApplication : Application(), SingletonImageLoader.Factory {
     /** App-wide objects (manual dependency injection; small enough not to need a framework yet). */
@@ -26,6 +29,9 @@ class FuelstatApplication : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
+        container.localReminders.start()
+        container.shortcuts.start()
+        container.widgets.start()
     }
 
     /** Photos use the same HTTP client as the API; see [org.fuelstat.android.ui.ApiPhoto] for the cache key. */
@@ -44,6 +50,10 @@ class AppContainer(val application: Application, val scope: CoroutineScope) {
     val vehicles = VehicleRepository(sessions, scope)
     val changes = DataChanges()
     val writer: EntryWriter = OnlineEntryWriter(sessions, changes)
+
+    val localReminders = LocalReminders(this)
+    val shortcuts = AppShortcuts(this)
+    val widgets = WidgetUpdates(this)
 
     /** Link or shortcut the app was opened with (`https`, `biazu://`, `fuelstat://`), until a screen handled it. */
     val pendingLink = MutableStateFlow<String?>(null)
