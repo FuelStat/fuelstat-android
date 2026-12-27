@@ -410,7 +410,7 @@ private fun EngineSection(state: VehicleFormState, actions: VehicleFormActions) 
         key(FormSection.ENGINE in state.forcedOpen) {
             ExpandableSection(
                 stringResource(R.string.vehicles_fuels),
-                supporting = chosen.joinToString(", ") { catalog.fuel(it)?.name ?: it },
+                supporting = chosen.joinToString(", ") { catalog.fuel(it)?.name ?: it }.takeIf { it.isNotEmpty() },
                 initiallyExpanded = special || state.fieldErrors.keys.any { it == "fuels" || it == "defaultFuel" },
             ) {
                 FuelChoice(catalog, chosen, state, actions)

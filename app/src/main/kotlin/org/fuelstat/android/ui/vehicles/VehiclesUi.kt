@@ -98,10 +98,9 @@ internal fun MessageEffect(message: UiText?, host: SnackbarHostState, onShown: (
     val context = LocalContext.current
     LaunchedEffect(message) {
         if (message != null) {
-            // Reported first: a rotation while the snackbar is visible must not show it again.
-            val text = message.resolve(context)
+            // Reported afterwards: clearing the message restarts this effect, which would close the snackbar at once.
+            host.showSnackbar(message.resolve(context))
             onShown()
-            host.showSnackbar(text)
         }
     }
 }
