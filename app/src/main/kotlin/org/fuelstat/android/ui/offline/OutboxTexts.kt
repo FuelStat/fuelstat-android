@@ -66,7 +66,7 @@ fun OutboxEntry.toItem(vehicleName: String?): OutboxItem {
         electric = electric.takeIf { request.kind == NewEntryKind.FILLUP },
         vehicle = vehicleName,
         detail = when (request.kind) {
-            NewEntryKind.FILLUP -> number("amount")?.let { UiText(formatAmount(it, text("unit"))) }
+            NewEntryKind.FILLUP -> number("amount")?.let { UiText(formatAmount(it, if (electric) "kwh" else text("unit") ?: "l")) }
             NewEntryKind.ENTRY -> (if (odometer) km else text("vendor") ?: text("description") ?: text("category"))?.let(::UiText)
             NewEntryKind.TRIP -> places(text("startPlace"), text("endPlace"))
         },
