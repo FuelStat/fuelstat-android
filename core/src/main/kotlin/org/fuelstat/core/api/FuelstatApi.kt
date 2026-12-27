@@ -1,5 +1,6 @@
 package org.fuelstat.core.api
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationException
@@ -33,6 +34,8 @@ public class ApiFile(public val fileName: String?, public val contentType: Strin
  * @param baseUrl API base URL, e.g. `https://biazu.de/api/v1` (see [org.fuelstat.core.ServerAddress]).
  * @param clientName value of the `X-Biazu-Client` header, `android/<version>`.
  * @param tokens access token and its renewal; [NoTokens] when signed out.
+ * @param cache answers for reading without a connection; null turns this off.
+ * @param cacheStatus is told when an answer comes from [cache] and when the server answers again.
  */
 public class FuelstatApi(
     baseUrl: String,
@@ -40,6 +43,8 @@ public class FuelstatApi(
     private val userAgent: String = "Biazu-Android",
     private val clientName: String = "android/0",
     private val tokens: TokenSource = NoTokens,
+    private val cache: ResponseCache? = null,
+    private val cacheStatus: CacheStatus = CacheStatus(),
 ) {
     private val base: HttpUrl = (baseUrl.trimEnd('/') + "/").toHttpUrl()
 
@@ -51,7 +56,33 @@ public class FuelstatApi(
         response: DeserializationStrategy<T>,
         query: Map<String, Any?> = emptyMap(),
         authenticated: Boolean = true,
-    ): T = decode(response, execute(path, "GET", null, query, authenticated).text())
+    ): T {
+        val key = if (authenticated && cache != null) cacheKey(path, query) else null
+        val text = try {
+            execute(path, "GET", null, query, authenticated).text()
+        } catch (e: ApiException.Network) {
+            return key?.let { readCached(it, response) } ?: throw e
+        }
+        val value = decode(response, text)
+        if (key != null) ignoringErrors { cache?.write(key, text) }
+        return value
+    }
+
+    /** The stored answer, or null if there is none or this app version cannot read it any more. */
+    private suspend fun <T> readCached(key: String, response: DeserializationStrategy<T>): T? = ignoringErrors {
+        cache?.read(key)?.let { stored ->
+            decode(response, stored.body).also { cacheStatus.servedFromCache(stored.storedAtMillis) }
+        }
+    }
+
+    /** The cache is only a convenience: a full disk or a broken database must not fail a request. */
+    private suspend fun <T> ignoringErrors(block: suspend () -> T): T? = try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }
 
     /** Sends [body] as JSON. Null values in the object are sent as `null` (they clear a field). */
     internal suspend fun <T> send(
@@ -129,13 +160,14 @@ public class FuelstatApi(
         }.build()
         val token = if (authenticated) tokens.accessToken() else null
         val first = call(url, method, body, headers, token)
-        if (first.status in 200..299) return first
+        if (first.status in 200..299) return first.also { if (authenticated) cacheStatus.reset() }
         val error = first.toException()
         if (token == null || !error.isUnauthorized) throw error
         // The access token of a device session lives 30 minutes: renew it and repeat the request exactly once.
         val renewed = tokens.renew(token) ?: throw error
         val second = call(url, method, body, headers, renewed)
         if (second.status !in 200..299) throw second.toException()
+        cacheStatus.reset()
         return second
     }
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- CardTint (light); the symbols on it are dark in both modes. -->
+  <color name="shortcut_background">#E2F1F2</color>
+  <!-- Card, Text, TextSecondary for the static widget preview. -->
+  <color name="widget_card">#FFFFFF</color>
+  <color name="widget_text">#14202E</color>
+  <color name="widget_text_secondary">#4A5868</color>
+</resources>

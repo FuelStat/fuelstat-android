@@ -1,0 +1,79 @@
+{
+ "currency": "EUR",
+ "status": "active",
+ "from": "2025-10-28",
+ "to": "2026-12-27",
+ "ownershipDays": 426,
+ "ownershipMonths": 14,
+ "distanceKm": 15012,
+ "purchase": {
+  "date": "2025-10-28",
+  "price": 15900
+ },
+ "sale": null,
+ "residualValue": 12800,
+ "valueBasis": "residual",
+ "valueLoss": 3100,
+ "valueLossPerYear": 2657.92,
+ "running": {
+  "total": 4086.51,
+  "energy": 1627.66,
+  "expenses": 2458.85,
+  "groups": [
+   {
+    "key": "kraftstoff",
+    "total": 1627.66,
+    "count": 25,
+    "share": 39.8
+   },
+   {
+    "key": "fix",
+    "total": 1102.6,
+    "count": 3,
+    "share": 27
+   }
+  ],
+  "categories": [
+   {
+    "key": "Tankfuellung:l",
+    "total": 1627.66,
+    "count": 25
+   },
+   {
+    "key": "Versicherung",
+    "total": 984.6,
+    "count": 2
+   }
+  ]
+ },
+ "total": 7186.51,
+ "complete": true,
+ "perMonth": 513.32,
+ "perKm": 0.4787,
+ "shares": [
+  {
+   "key": "wertverlust",
+   "total": 3100,
+   "share": 43.1
+  },
+  {
+   "key": "kraftstoff",
+   "total": 1627.66,
+   "share": 22.6
+  }
+ ],
+ "categories": [
+  {
+   "key": "Tankfuellung:l",
+   "total": 1627.66,
+   "count": 25,
+   "share": 22.6
+  },
+  {
+   "key": "Versicherung",
+   "total": 984.6,
+   "count": 2,
+   "share": 13.7
+  }
+ ]
+}

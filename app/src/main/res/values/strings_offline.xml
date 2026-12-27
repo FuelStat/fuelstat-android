@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">Noch nicht übertragen</string>
+    <string name="offline_intro">Diese Einträge sind nur auf diesem Gerät. Die App überträgt sie, sobald eine Verbindung da ist.</string>
+    <string name="offline_empty_title">Alles übertragen</string>
+    <string name="offline_empty_text">Hier stehen Einträge, die du ohne Verbindung erfasst.</string>
+    <string name="offline_retry_all">Alle jetzt senden</string>
+    <string name="offline_retry">Jetzt senden</string>
+    <string name="offline_discard">Verwerfen</string>
+    <string name="offline_discard_title">Eintrag verwerfen?</string>
+    <string name="offline_discard_text">Der Eintrag ist noch nicht übertragen. Wenn du ihn verwirfst, ist er weg.</string>
+    <string name="offline_still_offline">Keine Verbindung. Die Einträge bleiben hier und werden später übertragen.</string>
+    <string name="offline_paused">Der Server braucht eine Pause. Die Einträge werden später übertragen.</string>
+    <plurals name="offline_sent">
+        <item quantity="one">%1$d Eintrag übertragen</item>
+        <item quantity="other">%1$d Einträge übertragen</item>
+    </plurals>
+
+    <string name="offline_status_waiting">Wartet auf Übertragung</string>
+    <string name="offline_status_sending">Wird übertragen</string>
+    <string name="offline_status_failed">Nicht übertragen</string>
+
+    <string name="offline_kind_fuel">Tankfüllung</string>
+    <string name="offline_kind_charge">Ladevorgang</string>
+    <string name="offline_kind_expense">Ausgabe</string>
+    <string name="offline_kind_odometer">Kilometerstand</string>
+    <string name="offline_kind_trip">Fahrt</string>
+    <string name="offline_trip_places">%1$s nach %2$s</string>
+
+    <string name="offline_error_vehicle_gone">Das Fahrzeug gibt es nicht mehr oder du hast keinen Zugriff mehr darauf. Du kannst den Eintrag nur noch verwerfen.</string>
+    <string name="offline_error_vehicle_archived">Das Fahrzeug ist archiviert. Aktiviere es wieder und sende den Eintrag dann noch einmal, oder verwirf ihn.</string>
+    <string name="offline_error_already_sent">Dieser Eintrag ist schon auf dem Server, aber mit anderen Werten. Prüfe ihn unter Einträge und verwirf ihn hier.</string>
+
+    <string name="offline_banner_as_of">Keine Verbindung. Stand von %1$s</string>
+    <string name="offline_banner_show">Anzeigen</string>
+    <plurals name="offline_banner_waiting">
+        <item quantity="one">%1$d Eintrag wartet auf Übertragung</item>
+        <item quantity="other">%1$d Einträge warten auf Übertragung</item>
+    </plurals>
+    <plurals name="offline_banner_failed">
+        <item quantity="one">%1$d Eintrag wurde nicht übertragen</item>
+        <item quantity="other">%1$d Einträge wurden nicht übertragen</item>
+    </plurals>
+    <plurals name="offline_sign_out_warning">
+        <item quantity="one">%1$d Eintrag ist noch nicht übertragen. Wenn du dich abmeldest, geht er verloren.</item>
+        <item quantity="other">%1$d Einträge sind noch nicht übertragen. Wenn du dich abmeldest, gehen sie verloren.</item>
+    </plurals>
+</resources>

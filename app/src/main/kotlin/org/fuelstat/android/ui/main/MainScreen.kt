@@ -23,6 +23,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.fuelstat.android.AppContainer
 import org.fuelstat.android.R
+import org.fuelstat.android.shortcuts.EntryLinkEffect
 import org.fuelstat.android.ui.apiResult
 import org.fuelstat.android.ui.account.accountGraph
 import org.fuelstat.android.ui.admin.adminGraph
@@ -30,6 +31,7 @@ import org.fuelstat.android.ui.auth.onboardingGraph
 import org.fuelstat.android.ui.capture.captureGraph
 import org.fuelstat.android.ui.entries.entriesGraph
 import org.fuelstat.android.ui.notifications.notificationsGraph
+import org.fuelstat.android.ui.offline.OfflineBannerHost
 import org.fuelstat.android.ui.offline.offlineGraph
 import org.fuelstat.android.ui.service.serviceGraph
 import org.fuelstat.android.ui.start.startGraph
@@ -85,6 +87,8 @@ fun MainScreen(container: AppContainer) {
         apiResult { container.vehicles.loadIfNeeded() }
     }
 
+    EntryLinkEffect(container, navController)
+
     NavigationSuiteScaffold(
         layoutType = if (current == null) NavigationSuiteType.None else defaultType,
         navigationSuiteItems = {
@@ -99,20 +103,22 @@ fun MainScreen(container: AppContainer) {
             }
         },
     ) {
-        NavHost(navController, startDestination = StartRoute, modifier = Modifier.fillMaxSize()) {
-            accountGraph(container, navController)
-            adminGraph(container, navController)
-            vehiclesGraph(container, navController)
-            startGraph(container, navController)
-            entriesGraph(container, navController)
-            captureGraph(container, navController)
-            statsGraph(container, navController)
-            serviceGraph(container, navController)
-            tripsGraph(container, navController)
-            transferGraph(container, navController)
-            notificationsGraph(container, navController)
-            onboardingGraph(container, navController)
-            offlineGraph(container, navController)
+        OfflineBannerHost(container, navController, enabled = current != null) {
+            NavHost(navController, startDestination = StartRoute, modifier = Modifier.fillMaxSize()) {
+                accountGraph(container, navController)
+                adminGraph(container, navController)
+                vehiclesGraph(container, navController)
+                startGraph(container, navController)
+                entriesGraph(container, navController)
+                captureGraph(container, navController)
+                statsGraph(container, navController)
+                serviceGraph(container, navController)
+                tripsGraph(container, navController)
+                transferGraph(container, navController)
+                notificationsGraph(container, navController)
+                onboardingGraph(container, navController)
+                offlineGraph(container, navController)
+            }
         }
     }
 }
