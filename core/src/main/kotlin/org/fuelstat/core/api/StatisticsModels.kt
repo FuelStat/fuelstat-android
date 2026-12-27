@@ -141,7 +141,12 @@ public data class FuelUsage(
     val cost: LenientDouble = null,
     val avgPrice: LenientDouble = null,
     val shareOfEnergy: LenientDouble = null,
+    /** Only for premium grades: difference to the other grades of the same energy. */
+    val markup: FuelMarkup? = null,
 )
+
+@Serializable
+public data class FuelMarkup(val perUnit: LenientDouble = null, val percent: LenientDouble = null)
 
 @Serializable
 public data class CostPer100kmPeriods(
