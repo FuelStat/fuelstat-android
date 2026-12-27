@@ -97,9 +97,9 @@ class SessionRepository(context: Context, private val scope: CoroutineScope) {
         start(apiBaseUrl, tokenPair)
     }
 
-    /** Keeps this device signed in after a password change, which ends all previous sessions. */
-    suspend fun replaceTokens(tokenPair: TokenPair) {
-        tokens?.replace(tokenPair)
+    /** Keeps this device signed in during [call] (password change), which ends all previous sessions. */
+    suspend fun replaceTokens(call: suspend () -> TokenPair) {
+        tokens?.replaceWith(call)
     }
 
     /** Signs out here and, if the server can be reached, ends the device session there. */

@@ -36,7 +36,7 @@ public data class DeviceSession(
     val current: Boolean = false,
 )
 
-/** An uploaded image. Pass [url] on unchanged, e.g. to [updateUser]. */
+/** An uploaded image. Pass [url] on unchanged, to [updateUser] or as `imageUrl` of a vehicle. */
 @Serializable
 public data class UploadedMedia(
     val id: String,

@@ -112,15 +112,6 @@ public fun Vehicle.toPatch(): VehiclePatch = VehiclePatch().also {
     it.decommissionedUntil = decommissionedUntil
 }
 
-/** Uploaded image; use [url] as `imageUrl` of the vehicle. */
-@Serializable
-public data class UploadedMedia(
-    val id: String,
-    val url: String,
-    @SerialName("mime_type") val mimeType: String? = null,
-    val bytes: Long? = null,
-)
-
 /** Answer of `GET /vehicles/:id/members`. */
 @Serializable
 public data class VehicleMembers(

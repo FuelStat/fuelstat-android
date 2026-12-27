@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeout
 
 /** Access token plus, for device sessions, the single-use refresh token. Never log this. */
 public data class TokenPair(val accessToken: String, val refreshToken: String?) {
@@ -55,22 +56,36 @@ public class SessionTokens(
     override suspend fun accessToken(): String = current.accessToken
 
     override suspend fun renew(rejected: String): String? {
-        val job = scope.async { runCatching { renewLocked(rejected) } }
+        val job = scope.async { runCatching { mutex.withLock { renewLocked(rejected) } } }
         return job.await().getOrThrow()
     }
 
-    /** Replaces the tokens, e.g. after a password change that started a new session. */
-    public suspend fun replace(tokens: TokenPair): Unit = mutex.withLock {
-        save(tokens)
-        current = tokens
+    /**
+     * Runs a call that ends all sessions and answers with a new one (password change). Renewals wait meanwhile, so
+     * a parallel request with the old token cannot end the session. The token is renewed first, because the call
+     * itself cannot wait for a renewal here.
+     */
+    public suspend fun replaceWith(call: suspend () -> TokenPair) {
+        val job = scope.async {
+            runCatching {
+                mutex.withLock {
+                    if (current.refreshToken != null) renewLocked(current.accessToken)
+                    if (ended) return@withLock
+                    val tokens = withTimeout(CALL_TIMEOUT_MS) { call() }
+                    save(tokens)
+                    current = tokens
+                }
+            }
+        }
+        job.await().getOrThrow()
     }
 
-    private suspend fun renewLocked(rejected: String): String? = mutex.withLock {
-        if (ended) return@withLock null
+    private suspend fun renewLocked(rejected: String): String? {
+        if (ended) return null
         // Another request renewed the token while this one was waiting.
-        if (current.accessToken != rejected) return@withLock current.accessToken
-        val refreshToken = current.refreshToken ?: return@withLock end()
-        try {
+        if (current.accessToken != rejected) return current.accessToken
+        val refreshToken = current.refreshToken ?: return end()
+        return try {
             val renewed = exchange(refreshToken)
             save(renewed)
             current = renewed
@@ -84,5 +99,9 @@ public class SessionTokens(
         ended = true
         onEnded()
         return null
+    }
+
+    private companion object {
+        const val CALL_TIMEOUT_MS = 60_000L
     }
 }

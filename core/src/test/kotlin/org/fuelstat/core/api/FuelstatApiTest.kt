@@ -3,6 +3,7 @@ package org.fuelstat.core.api
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
@@ -137,6 +138,19 @@ class FuelstatApiTest {
         assertNull(tokens.renew("old"))
         assertNull(tokens.renew("old"))
         assertEquals(1, ended)
+    }
+
+    @Test
+    fun `a password change keeps the session for parallel requests`() = runTest {
+        val tokens = SessionTokens(
+            TokenPair("old", "r1"), backgroundScope,
+            exchange = { if (it == "r1") TokenPair("fresh", "r2") else throw ApiException.Http(401, "session_revoked", null) },
+            save = {}, onEnded = { error("must not end") },
+        )
+        val change = async { tokens.replaceWith { delay(100); TokenPair("new", "r3") } }
+        delay(50)
+        assertEquals("new", tokens.renew("fresh"))
+        change.await()
     }
 
     @Test
