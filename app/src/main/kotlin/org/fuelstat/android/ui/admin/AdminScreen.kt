@@ -191,7 +191,7 @@ private fun UserCard(user: AdminUser, onClick: () -> Unit) {
                 planName(user.plan ?: "free"),
                 if (user.betaTester) stringResource(R.string.admin_beta) else null,
                 pluralStringResource(R.plurals.admin_vehicles, user.vehicleCount, user.vehicleCount),
-                pluralStringResource(R.plurals.admin_entries, entries, entries),
+                pluralStringResource(R.plurals.admin_entries, entries, count(entries)),
                 if (user.emailVerified) null else stringResource(R.string.admin_unverified),
             ).joinToString(" · "),
         )

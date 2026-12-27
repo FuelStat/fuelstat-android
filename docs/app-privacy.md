@@ -19,8 +19,8 @@ Everything is linked to the account, used only for the functions of the app, and
 | Personal info | Email address | Account address; addresses of people invited to a vehicle | Sign-in, registration, `PATCH /auth/users/:id`, `POST /vehicles/:id/invitations` |
 | Personal info | Name | Optional user name | `PATCH /auth/users/:id` |
 | Personal info | User IDs | Account id in paths, access and refresh token | Signed-in requests |
-| Photos and videos | Photos | Profile and vehicle photos the user picks. Profile photos are scaled to at most 1600 px and written as a new JPEG without EXIF data (no location, no camera data) | `POST /media/upload`, `POST /vehicles/:id/media/upload` |
-| Location | Precise location | Current position, only for the search of stations nearby and only after the permission was given | `GET /stations`, `GET /charging-stations` |
+| Photos and videos | Photos | Profile and vehicle photos the user picks. They are scaled down (1600 px profile, 2000 px vehicle) and written as a new JPEG without EXIF data (no location, no camera data) | `POST /media/upload`, `POST /vehicles/:id/media/upload` |
+| Location | Precise location | Current position, only for the search of stations nearby and only after the permission was given. **Check before release:** at the time of writing the manifest asks for no location permission yet | `GET /stations`, `GET /charging-stations` |
 | App activity | Other user-generated content | Vehicles, fill-ups, charging, expenses, odometer readings, trips (places as typed text), categories, budgets, notes | The matching endpoints |
 | App activity | Other user-generated content | Feedback text | `POST /feedback` |
 | App info and performance | Other | App version with every request (`X-Biazu-Client`, `User-Agent` with the Android version); with feedback also the device model | All requests, `page` of `POST /feedback` |
@@ -34,6 +34,7 @@ logged. When an account is deleted, the app checks the password with a sign-in r
 - Access and refresh token, encrypted with a key from the Android Keystore.
 - A copy of loaded data and entries waiting for transmission, removed when signing out.
 - Cached photos, removed when signing out in the app.
+- Figures shown in home screen widgets; amounts are hidden while the app lock is on.
 - Settings: appearance, app lock, last release notes seen, server address.
 - The app lock uses the system prompt. The app learns only whether it succeeded; it never sees fingerprints, faces or
   the PIN.

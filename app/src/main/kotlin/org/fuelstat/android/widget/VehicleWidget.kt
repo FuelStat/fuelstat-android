@@ -93,10 +93,13 @@ class VehicleWidget : GlanceAppWidget() {
         val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         container.sessions.awaitSession()
         val initial = container.widgets.store.cache.first()
+        val initialHide = container.settings.hideAmounts.first()
+        val hideAmounts = container.settings.hideAmounts
         provideContent {
             val session by container.sessions.sessionState.collectAsState()
             val cache by container.widgets.store.cache.collectAsState(initial)
-            WidgetContent(stateOf(cache, appWidgetId, session is SessionState.SignedIn, hideAmounts(context)))
+            val hide by hideAmounts.collectAsState(initialHide)
+            WidgetContent(stateOf(cache, appWidgetId, session is SessionState.SignedIn, hide))
         }
     }
 
