@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.fuelstat.android.data.AccountRepository
 import org.fuelstat.android.data.AppSettings
 import org.fuelstat.android.data.DataChanges
+import org.fuelstat.android.data.EntryWriter
+import org.fuelstat.android.data.OnlineEntryWriter
 import org.fuelstat.android.data.SessionRepository
 import org.fuelstat.android.data.VehicleRepository
 
@@ -41,6 +43,7 @@ class AppContainer(val application: Application, val scope: CoroutineScope) {
     val account = AccountRepository(sessions)
     val vehicles = VehicleRepository(sessions, scope)
     val changes = DataChanges()
+    val writer: EntryWriter = OnlineEntryWriter(sessions, changes)
 
     /** Link or shortcut the app was opened with (`https`, `biazu://`, `fuelstat://`), until a screen handled it. */
     val pendingLink = MutableStateFlow<String?>(null)
