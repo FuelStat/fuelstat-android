@@ -78,12 +78,15 @@ private object WidgetColors {
 }
 
 private val SMALL = DpSize(110.dp, 48.dp)
-private val MEDIUM = DpSize(230.dp, 110.dp)
+
+/** Too low for the figures: name, button and due date. */
+private val COMPACT = DpSize(230.dp, 110.dp)
+private val MEDIUM = DpSize(230.dp, 150.dp)
 private val LARGE = DpSize(230.dp, 200.dp)
 
-/** One widget in three sizes; shows only what [WidgetStore] holds. */
+/** One widget for all sizes; shows only what [WidgetStore] holds. */
 class VehicleWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, LARGE))
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, COMPACT, MEDIUM, LARGE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val container = (context.applicationContext as FuelstatApplication).container
@@ -142,7 +145,7 @@ internal fun WidgetContent(state: WidgetState) {
     val context = LocalContext.current
     val size = LocalSize.current
     val link = (state as? WidgetState.Data)?.let { EntryLinks.vehicle(it.snapshot.vehicleId) }
-    val small = size.width < MEDIUM.width || size.height < MEDIUM.height
+    val small = size.width < COMPACT.width || size.height < COMPACT.height
     Box(
         GlanceModifier.fillMaxSize().appWidgetBackground().background(WidgetColors.card).cornerRadius(20.dp)
             .clickable(actionStartActivity(EntryLinks.intent(context, link)))
@@ -155,7 +158,7 @@ internal fun WidgetContent(state: WidgetState) {
             WidgetState.NoVehicle -> Message(R.string.widget_no_vehicle)
             WidgetState.Failed -> Message(R.string.widget_failed)
             is WidgetState.Data ->
-                if (small) SmallContent(state.snapshot) else LargeContent(state, detailed = size.height >= LARGE.height)
+                if (small) SmallContent(state.snapshot) else LargeContent(state, size)
         }
     }
 }
@@ -182,7 +185,7 @@ private fun SmallContent(snapshot: WidgetSnapshot) {
 }
 
 @Composable
-private fun LargeContent(state: WidgetState.Data, detailed: Boolean) {
+private fun LargeContent(state: WidgetState.Data, size: DpSize) {
     val context = LocalContext.current
     val snapshot = state.snapshot
     val metric = metricText(snapshot)
@@ -203,12 +206,12 @@ private fun LargeContent(state: WidgetState.Data, detailed: Boolean) {
                 CaptureButton(snapshot)
             }
         }
-        Spacer(GlanceModifier.height(8.dp))
-        if (detailed) {
+        if (size.height >= MEDIUM.height) Spacer(GlanceModifier.height(8.dp))
+        if (size.height >= LARGE.height) {
             Figure(R.drawable.ic_speed, R.string.widget_odometer, formatKm(snapshot.odometerKm))
             if (showMetric) Figure(R.drawable.ic_trending_up, metricLabel, metric)
             if (!state.hideAmounts) Figure(R.drawable.ic_payments, R.string.widget_month, formatEuro(snapshot.monthCost))
-        } else {
+        } else if (size.height >= MEDIUM.height) {
             Row(GlanceModifier.fillMaxWidth()) {
                 // Two figures fit next to each other; the amounts of the month come with the large size
                 Tile(R.string.widget_odometer, formatKm(snapshot.odometerKm), GlanceModifier.defaultWeight())

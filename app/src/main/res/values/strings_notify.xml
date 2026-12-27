@@ -25,4 +25,90 @@
   <string name="notify_odometer_fuel">%1$s: Tankfüllung vom %2$s</string>
   <string name="notify_odometer_charge">%1$s: Ladevorgang vom %2$s</string>
   <string name="notify_odometer_many">%1$s: bei %2$d Einträgen fehlt der Kilometerstand.</string>
+
+  <!-- Screen Benachrichtigungen -->
+  <string name="notify_title">Benachrichtigungen</string>
+  <string name="notify_device_title">Auf diesem Gerät</string>
+  <string name="notify_device_switch">Erinnerungen anzeigen</string>
+  <string name="notify_device_text">Termine und fehlende Kilometerstände, einmal täglich geprüft</string>
+  <string name="notify_device_push">Du bekommst Termine schon per Push. Dieses Gerät meldet sie nicht noch einmal.</string>
+  <string name="notify_system_settings">Einstellungen im System</string>
+  <string name="notify_system_settings_text">Ton und Anzeige je Anlass</string>
+  <string name="notify_blocked">Android zeigt gerade keine Benachrichtigungen dieser App an.</string>
+  <string name="notify_blocked_action">Einstellungen öffnen</string>
+  <string name="notify_permission_title">Benachrichtigungen erlauben?</string>
+  <string name="notify_permission_text">Damit erinnert dich dein Gerät an TÜV, Wartung, Versicherung, Steuer und fehlende Kilometerstände. Android fragt dich gleich danach.</string>
+  <string name="notify_permission_confirm">Weiter</string>
+  <string name="notify_lead">Vorlauf</string>
+  <plurals name="notify_lead_days">
+    <item quantity="one">%1$d Tag vorher</item>
+    <item quantity="other">%1$d Tage vorher</item>
+  </plurals>
+  <string name="notify_channel_email">E-Mail</string>
+  <string name="notify_channel_push">Push</string>
+  <string name="notify_occasion_due">Termine</string>
+  <string name="notify_occasion_due_text">TÜV, Wartung, Versicherung und Steuer: vorher und noch einmal, wenn überfällig</string>
+  <string name="notify_occasion_odometer_text">Wenn bei einer Tankfüllung der Kilometerstand fehlt</string>
+  <string name="notify_occasion_report">Monatsbericht</string>
+  <string name="notify_occasion_report_text">Am Monatsanfang: Kosten, Strecke und Verbrauch je Fahrzeug</string>
+  <string name="notify_occasion_inactive">Lange kein Eintrag</string>
+  <string name="notify_occasion_inactive_text">Wenn für ein Fahrzeug 30 Tage nichts erfasst wurde</string>
+  <string name="notify_push_unavailable">Push ist auf diesem Server nicht eingerichtet.</string>
+  <string name="notify_push_no_device">Push kommt erst, wenn du es in der Web-App auf einem Gerät einschaltest.</string>
+  <string name="notify_email_unavailable">Für E-Mails trage zuerst einen Mailserver ein.</string>
+  <string name="notify_mail_row_text">Mailserver, Test-Mail und sofort senden</string>
+
+  <!-- Screen E-Mail-Versand -->
+  <string name="notify_mail_title">E-Mail-Versand</string>
+  <string name="notify_mail_server">Mailserver</string>
+  <string name="notify_mail_server_own">Eigener Mailserver</string>
+  <string name="notify_mail_server_default">Mailserver des Betreibers</string>
+  <string name="notify_mail_server_none">Nicht eingerichtet</string>
+  <string name="notify_mail_server_default_text">Du musst nichts eintragen. Die Mails gehen an deine Konto-Adresse.</string>
+  <string name="notify_mail_server_default_from">Du musst nichts eintragen. Die Mails kommen von %1$s an deine Konto-Adresse.</string>
+  <string name="notify_mail_server_none_text">Trage einen Mailserver ein, sonst gibt es keine Mails.</string>
+  <string name="notify_mail_own">Eigenen Mailserver verwenden</string>
+  <string name="notify_mail_own_optional">Freiwillig</string>
+  <string name="notify_mail_own_back">Lässt du „Server“ leer, verschickt der Betreiber die Mails.</string>
+  <string name="notify_mail_own_text">Die Zugangsdaten findest du bei deinem E-Mail-Anbieter unter „SMTP“.</string>
+  <string name="notify_mail_host">Server</string>
+  <string name="notify_mail_host_hint">z. B. smtp.gmx.net</string>
+  <string name="notify_mail_port">Port</string>
+  <string name="notify_mail_security">Verschlüsselung</string>
+  <string name="notify_mail_security_starttls" translatable="false">STARTTLS</string>
+  <string name="notify_mail_security_tls" translatable="false">SSL/TLS</string>
+  <string name="notify_mail_security_none">Keine</string>
+  <string name="notify_mail_user">Benutzername</string>
+  <string name="notify_mail_user_hint">Meist deine E-Mail-Adresse</string>
+  <string name="notify_mail_password_kept">Gespeichert. Leer lassen, um es zu behalten.</string>
+  <string name="notify_mail_password_hint">Viele Anbieter verlangen dafür ein eigenes App-Passwort.</string>
+  <string name="notify_mail_password_clear">Gespeichertes Passwort löschen</string>
+  <string name="notify_mail_from">Absender</string>
+  <string name="notify_mail_from_hint">Leer: der Benutzername</string>
+  <string name="notify_mail_to">Empfänger</string>
+  <string name="notify_mail_to_hint">Leer: die E-Mail-Adresse deines Kontos</string>
+  <string name="notify_mail_save">Speichern</string>
+  <string name="notify_mail_saved">Einstellungen gespeichert.</string>
+  <string name="notify_mail_now">Jetzt senden</string>
+  <string name="notify_mail_test">Test-Mail</string>
+  <string name="notify_mail_reminders">Fällige Termine</string>
+  <string name="notify_mail_report">Bericht für den Vormonat</string>
+  <string name="notify_mail_test_sent">Die Test-Mail ist unterwegs.</string>
+  <string name="notify_mail_reminders_sent">Die Erinnerung ist unterwegs.</string>
+  <string name="notify_mail_report_sent">Der Monatsbericht ist unterwegs.</string>
+  <string name="notify_mail_nothing_due">Gerade ist kein Termin fällig, deshalb wurde nichts verschickt.</string>
+  <string name="notify_mail_last_sent">Zuletzt automatisch verschickt: %1$s</string>
+  <string name="notify_mail_last_error">Der letzte automatische Versand hat nicht geklappt: %1$s</string>
+
+  <!-- Errors of the mail settings -->
+  <string name="notify_error_not_configured">Trage zuerst einen Mailserver ein und speichere.</string>
+  <string name="notify_error_too_many">Du kannst höchstens 5 Mails in 15 Minuten selbst auslösen. Warte bitte etwas.</string>
+  <string name="notify_error_host_not_allowed">Dieser Mailserver ist nicht erlaubt, die Adresse ist intern.</string>
+  <string name="notify_error_host_not_found">Der Mailserver wurde nicht gefunden. Prüfe die Adresse.</string>
+  <string name="notify_error_smtp">Der Mailserver hat den Versand abgelehnt. Prüfe Server, Port, Verschlüsselung und Zugangsdaten.</string>
+  <string name="notify_error_smtp_detail">Der Mailserver hat den Versand abgelehnt. Prüfe Server, Port, Verschlüsselung und Zugangsdaten. Meldung: %1$s</string>
+  <string name="notify_error_host">Die Adresse des Servers ist ungültig.</string>
+  <string name="notify_error_port">Erlaubt sind die Ports 25, 465, 587 und 2525.</string>
+  <string name="notify_error_from">Die Adresse des Absenders ist ungültig.</string>
+  <string name="notify_error_to">Die Adresse des Empfängers ist ungültig.</string>
 </resources>
