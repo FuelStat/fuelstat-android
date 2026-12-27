@@ -165,9 +165,7 @@ fun StartScreen(container: AppContainer, nav: NavController, viewModel: StartVie
     ) { padding ->
         PullToRefreshBox(state.refreshing, viewModel::refresh, Modifier.fillMaxSize().padding(padding)) {
             val width = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-            StartContent(state, actions, twoColumns = width >= 840.dp, photoUrl = container::photoUrl) {
-                EmailConfirmationBanner(container)
-            }
+            StartContent(state, actions, twoColumns = width >= 840.dp, accountHint = { EmailConfirmationBanner(container) }, photoUrl = container::photoUrl)
         }
     }
 }
@@ -178,8 +176,8 @@ fun StartContent(
     state: StartUiState,
     actions: StartActions,
     twoColumns: Boolean,
-    photoUrl: (String?) -> String?,
     accountHint: @Composable () -> Unit = {},
+    photoUrl: (String?) -> String?,
 ) {
     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         Column(

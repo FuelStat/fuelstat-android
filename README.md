@@ -9,25 +9,24 @@ dates, a trip logbook and sharing vehicles with other accounts.
 
 ## Status
 
-**Early development – version 0.1.0 (skeleton).** The plan is tracked in
+**Early development – version 0.2.0, not released yet.** The plan is tracked in
 [FuelStat/fuelstat#147](https://github.com/FuelStat/fuelstat/issues/147); the feature
 list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadmap" below.
 
 ### Current state
 
-- Sign-in with e-mail and password, two-factor code (TOTP), hosted or
-  self-hosted server (HTTPS only)
-- Session kept on the device; the token is encrypted with an Android Keystore
-  key; expired sessions lead back to the sign-in
-- Navigation Start · Einträge · Statistik · Profil (navigation bar on phones,
-  rail on large screens); "+" button prepared
-- Start: list of the account's vehicles (pull to refresh)
-- Profil: account, server, app version, sign out
-- Light and dark theme with the Fuelstat colours, German UI
+- Account: sign-in with two-factor code and passkeys, registration, password
+  reset, devices, app lock, plan, feedback, delete account, admin area
+- Vehicles: all master data, photos, archive, sharing and invitations
+- Capture: fill-ups, charging, expenses, odometer, trips, own categories,
+  stations nearby; new entries are queued while offline
+- Start, entries with search and filters, statistics, costs, budget
+- Service parts and due dates, trip logbook, CSV import and export, PDF report
+- Reminders on the device, mail settings, home screen widget, shortcuts, tile
+- Light and dark theme, German UI
 
-Not yet: entries, fill-ups and charging, statistics, vehicle details and
-editing, photos, offline queue, widgets – see the iOS feature reference
-[FuelStat/fuelstat-ios#15](https://github.com/FuelStat/fuelstat-ios/issues/15).
+Not yet: push, camera recognition, vehicle comparison, offline editing,
+Android Auto, Play Store. Manual test steps are in [`docs/testing/`](docs/testing).
 
 ## Tech stack
 

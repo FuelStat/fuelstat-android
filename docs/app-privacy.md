@@ -20,7 +20,7 @@ Everything is linked to the account, used only for the functions of the app, and
 | Personal info | Name | Optional user name | `PATCH /auth/users/:id` |
 | Personal info | User IDs | Account id in paths, access and refresh token | Signed-in requests |
 | Photos and videos | Photos | Profile and vehicle photos the user picks. They are scaled down (1600 px profile, 2000 px vehicle) and written as a new JPEG without EXIF data (no location, no camera data) | `POST /media/upload`, `POST /vehicles/:id/media/upload` |
-| Location | Precise location | Current position, only for the search of stations nearby and only after the permission was given. **Check before release:** at the time of writing the manifest asks for no location permission yet | `GET /stations`, `GET /charging-stations` |
+| Location | Precise location | Current position, only for the search of stations nearby and only after the permission was given. Coarse or fine, never in the background | `GET /stations`, `GET /charging-stations` |
 | App activity | Other user-generated content | Vehicles, fill-ups, charging, expenses, odometer readings, trips (places as typed text), categories, budgets, notes | The matching endpoints |
 | App activity | Other user-generated content | Feedback text | `POST /feedback` |
 | App info and performance | Other | App version with every request (`X-Biazu-Client`, `User-Agent` with the Android version); with feedback also the device model | All requests, `page` of `POST /feedback` |

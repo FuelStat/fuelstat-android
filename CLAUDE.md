@@ -4,8 +4,8 @@ Native Android app for Fuelstat (Kotlin, Jetpack Compose). The backend and the
 web app live in [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the
 iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
 
-**Status: early development (0.1.0, skeleton).** The project builds; sign-in
-and the vehicle list work, everything else is still to come. The stack is
+**Status: early development (0.2.0, unreleased).** Most areas of the web app
+are built, see "Current state" in the README. The stack is
 described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-android/issues/7).
 
 ## Scope and goal
@@ -43,7 +43,7 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   the sign-in screen. Only use `/api/v1`, which stays backward compatible.
 - Image URLs from the API are signed and change daily; cache by file name.
 - UI language is German; all user-facing strings go into
-  `res/values/strings.xml` (no hard-coded text). Code, comments, commit
+  `res/values/strings.xml` or `strings_<area>.xml` (no hard-coded text). Code, comments, commit
   messages and this repo's docs are in English.
 - Accessibility is part of every feature: TalkBack content descriptions,
   scalable text (sp), sufficient contrast, dark theme, touch targets ≥ 48 dp.
@@ -139,7 +139,7 @@ Steps:
    users; created with #16), check `docs/app-privacy.md` against what the app
    sends (created with #16), run `./gradlew assembleDebug test lint` and wait
    for the CI.
-3. **Test** the release build by hand: work through `docs/testing.md`
+3. **Test** the release build by hand: work through `docs/testing/<area>.md`
    (created with #17) against the hosted service and a self-hosted server on an
    emulator and a real device, and record the result (API version from
    `/health`, failed steps) in the release PR. Until these files exist, say in
@@ -196,7 +196,7 @@ anything still missing:
   run in the cloud session (no emulator) – say so in the PR instead of
   claiming a device test.
 - **Test checklist:** new or changed features have their steps in
-  `docs/testing.md` (once it exists, #17).
+  `docs/testing/<area>.md` (once it exists, #17).
 - **Dependencies:** nothing from the "ask first" rule above was added.
 
 ## Workflow
