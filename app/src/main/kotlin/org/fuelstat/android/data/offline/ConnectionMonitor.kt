@@ -6,7 +6,11 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.os.Bundle
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.fuelstat.android.data.DataChanges
 import org.fuelstat.core.api.CacheStatus
@@ -31,6 +35,11 @@ class ConnectionMonitor(
             ?.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) = resume()
             })
+        // The server may come back while the network never went away; then the next successful answer tells.
+        scope.launch {
+            cacheStatus.servedFromCacheSince.map { it != null }.distinctUntilChanged().drop(1).filter { !it }
+                .collect { if (!outbox.entries.first { it != null }.isNullOrEmpty()) outbox.kick() }
+        }
     }
 
     /** Called on any thread. */

@@ -34,6 +34,13 @@ private val DarkOverdue = Color(0xFFFF8A5B)
 internal val PhotoScrim = Navy
 internal val OnPhotoScrim = Color.White
 
+/**
+ * Material looks up the text colour of a surface by its colour value. An error container with exactly the card colour
+ * would turn the text of every sheet and dialog into the error colour, so it differs by an invisible step.
+ */
+private val LightErrorContainer = LightCard.copy(blue = LightCard.blue - 1 / 255f)
+private val DarkErrorContainer = DarkCard.copy(blue = DarkCard.blue + 1 / 255f)
+
 internal val LightColors = lightColorScheme(
     primary = LightBrand,
     onPrimary = Color.White,
@@ -68,7 +75,7 @@ internal val LightColors = lightColorScheme(
     surfaceContainerHighest = LightCardTint,
     error = LightOverdue,
     onError = Color.White,
-    errorContainer = LightCard,
+    errorContainer = LightErrorContainer,
     onErrorContainer = LightOverdue,
 )
 
@@ -106,7 +113,7 @@ internal val DarkColors = darkColorScheme(
     surfaceContainerHighest = DarkCardTint,
     error = DarkOverdue,
     onError = Navy,
-    errorContainer = DarkCard,
+    errorContainer = DarkErrorContainer,
     onErrorContainer = DarkOverdue,
 )
 
