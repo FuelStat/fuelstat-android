@@ -20,7 +20,10 @@ public val FuelstatJson: Json = Json {
     explicitNulls = false
 }
 
-/** The signed-in account. Login sends only some fields; `/whoami` sends all of them. */
+/**
+ * The signed-in account. Only `/whoami` sends all fields; sign-in and `PATCH /auth/users/:id` leave out plan, rights,
+ * terms and invitations, so load `/whoami` again instead of keeping their answer.
+ */
 @Serializable
 public data class User(
     val id: String,
@@ -28,11 +31,60 @@ public data class User(
     val username: String? = null,
     @SerialName("mfa_enabled") val mfaEnabled: Boolean? = null,
     @SerialName("email_verified") val emailVerified: Boolean? = null,
+    /** New address that still has to be confirmed; [email] stays valid until then. */
     @SerialName("pending_email") val pendingEmail: String? = null,
+    /** Signed, relative address of the profile image, see [Vehicle.imageUrl]. */
+    @SerialName("profile_image_url") val profileImageUrl: String? = null,
+    @SerialName("is_admin") val isAdmin: Boolean = false,
+    @SerialName("beta_tester") val betaTester: Boolean = false,
+    /** Limits while the address is not confirmed; null once it is. */
+    @SerialName("unverified_limits") val unverifiedLimits: UnverifiedLimits? = null,
+    /** Number of open invitations to shared vehicles. */
+    @SerialName("pending_invitations") val pendingInvitations: Int = 0,
+    val terms: TermsStatus? = null,
+    /** Booked plan (`free`, `plus`, `fleet`). The rights come from [features], never from the plan name. */
+    val plan: String? = null,
+    val planUntil: String? = null,
+    val effectivePlan: String? = null,
+    val limitsEnabled: Boolean = false,
+    /** Null when the answer did not contain them (sign-in). */
+    val features: PlanFeatures? = null,
+    @SerialName("created_at") val createdAt: String? = null,
+    @SerialName("updated_at") val updatedAt: String? = null,
 ) {
     /** Name shown in the app: the user name, otherwise the e-mail address. */
     val displayName: String get() = username?.takeIf { it.isNotBlank() } ?: email
 }
+
+/** What an account without a confirmed address may create. */
+@Serializable
+public data class UnverifiedLimits(val maxVehicles: Int? = null, val maxEntries: Int? = null)
+
+/** Consent to the terms of use; [required] means the current [version] still has to be accepted. */
+@Serializable
+public data class TermsStatus(
+    val version: String? = null,
+    @SerialName("accepted_version") val acceptedVersion: String? = null,
+    @SerialName("accepted_at") val acceptedAt: String? = null,
+    val required: Boolean = false,
+)
+
+/** Rights of the account. For the numbers null means unlimited; missing rights count as not granted. */
+@Serializable
+public data class PlanFeatures(
+    val maxVehicles: Int? = null,
+    val maxArchivedVehicles: Int? = null,
+    val tripCategories: Int? = null,
+    val tripExport: Boolean = false,
+    val premiumCategories: Boolean = false,
+    val customCategories: Int? = null,
+    val sharing: Boolean = false,
+    val comparison: Boolean = false,
+    val pdfReport: Boolean = false,
+    val pushReminders: Boolean = false,
+    val budget: Boolean = false,
+    val fleet: Boolean = false,
+)
 
 /** Response of `GET /health` (no sign-in needed). */
 @Serializable
@@ -85,6 +137,12 @@ public data class ApiErrorBody(
     val deleted: Boolean = false,
     /** Only for `mfa_required`: short-lived token for `POST /auth/login/mfa`. */
     val mfaToken: String? = null,
+    /** Only for `password_required` of `POST /auth/verify-email`: the address the link belongs to. */
+    val email: String? = null,
+    /** `resend_too_soon`: seconds until the next mail is allowed. */
+    @Serializable(with = LenientIntSerializer::class)
+    @SerialName("retry_after_seconds")
+    val retryAfterSeconds: Int? = null,
     /** Only for `plan_required`: which plan limit was hit, its value and the current plan. */
     val feature: String? = null,
     @Serializable(with = LenientIntSerializer::class) val limit: Int? = null,
