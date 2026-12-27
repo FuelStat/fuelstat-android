@@ -1,4 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="start_profile">Profil öffnen</string>
+    <string name="start_fleet_title">Fahrzeuge</string>
+    <string name="start_all_vehicles">Alle Fahrzeuge</string>
+    <string name="start_shared_by">Geteilt von %1$s</string>
+    <string name="start_consumption">Ø Verbrauch</string>
+    <string name="start_consumption_unit">%1$s/100 km</string>
+    <string name="start_consumption_spoken_l">Durchschnittsverbrauch %1$s Liter pro 100 Kilometer</string>
+    <string name="start_consumption_spoken_kwh">Durchschnittsverbrauch %1$s Kilowattstunden pro 100 Kilometer</string>
+    <string name="start_consumption_spoken_kg">Durchschnittsverbrauch %1$s Kilogramm pro 100 Kilometer</string>
+    <string name="start_energy_cost">Energiekosten</string>
+    <string name="start_energy_cost_unit">€/100 km</string>
+    <string name="start_energy_cost_spoken">Energiekosten %1$s Euro pro 100 Kilometer</string>
+    <string name="start_cost_per_km">Kosten je km</string>
+    <string name="start_cost_per_km_unit">€/km</string>
+    <string name="start_cost_per_km_spoken">Kosten je Kilometer %1$s Euro</string>
+    <string name="start_this_month">Diesen Monat</string>
+    <string name="start_this_month_spoken">Kosten diesen Monat %1$s Euro</string>
+    <string name="start_due">Nächste Termine</string>
+    <string name="start_show_all">Alle anzeigen</string>
+    <string name="start_due_empty">Noch keine Termine. Sie entstehen aus deinen Einträgen und den Fahrzeugdaten.</string>
+    <string name="start_due_at_km">bei %1$s</string>
+    <string name="start_due_estimated">ca. %1$s</string>
+    <string name="start_due_today">heute fällig</string>
+    <string name="start_due_tomorrow">morgen</string>
+    <string name="start_due_in_days">in %1$d Tagen</string>
+    <string name="start_due_in_months">in %1$d Monaten</string>
+    <plurals name="start_due_overdue_days">
+        <item quantity="one">seit %1$d Tag überfällig</item>
+        <item quantity="other">seit %1$d Tagen überfällig</item>
+    </plurals>
+    <string name="start_due_overdue">überfällig</string>
+    <string name="start_due_soon">bald fällig</string>
+    <string name="start_due_ok">in Ordnung</string>
+    <string name="start_due_unknown">Datum fehlt</string>
+    <string name="start_due_with_title">%1$s %2$s</string>
+    <string name="start_recent">Letzte Einträge</string>
+    <string name="start_recent_empty">Noch keine Einträge. Erfasse deinen ersten Eintrag.</string>
+    <string name="start_more">Mehr zum Fahrzeug</string>
+    <string name="start_more_service">Service</string>
+    <string name="start_more_trips">Fahrten</string>
+    <string name="start_more_data">Fahrzeugdaten</string>
+    <plurals name="start_missing_fuel">
+        <item quantity="one">%1$d Tankfüllung ohne Kilometerstand</item>
+        <item quantity="other">%1$d Tankfüllungen ohne Kilometerstand</item>
+    </plurals>
+    <plurals name="start_missing_charge">
+        <item quantity="one">%1$d Ladevorgang ohne Kilometerstand</item>
+        <item quantity="other">%1$d Ladevorgänge ohne Kilometerstand</item>
+    </plurals>
+    <plurals name="start_missing_mixed">
+        <item quantity="one">%1$d Tank-/Ladevorgang ohne Kilometerstand</item>
+        <item quantity="other">%1$d Tank- und Ladevorgänge ohne Kilometerstand</item>
+    </plurals>
+    <string name="start_missing_action">Nachtragen</string>
+    <plurals name="start_invitations">
+        <item quantity="one">Du hast %1$d offene Einladung zu einem Fahrzeug.</item>
+        <item quantity="other">Du hast %1$d offene Einladungen zu Fahrzeugen.</item>
+    </plurals>
+    <string name="start_invitations_action">Einladungen ansehen</string>
+    <string name="start_empty_action">Fahrzeug anlegen</string>
+    <string name="start_archived_title">Kein aktives Fahrzeug</string>
+    <string name="start_archived_text">Alle deine Fahrzeuge sind im Archiv.</string>
+    <string name="start_archived_action">Fahrzeuge verwalten</string>
 </resources>
