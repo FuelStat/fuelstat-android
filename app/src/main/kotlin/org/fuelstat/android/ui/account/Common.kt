@@ -24,6 +24,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -212,6 +214,16 @@ internal fun Context.openWebPage(url: String): Boolean = try {
     true
 } catch (_: ActivityNotFoundException) {
     false
+}
+
+/**
+ * Number of entries that wait for transmission and would be lost, counted when [ask] turns true; null until it is known,
+ * so that a dialog never opens without the warning.
+ */
+@Composable
+internal fun pendingWhen(ask: Boolean, count: suspend () -> Int): Int? {
+    val pending by produceState<Int?>(null, ask) { value = if (ask) count() else null }
+    return pending.takeIf { ask }
 }
 
 internal const val PAGE_IMPRINT = "pages/impressum.php"

@@ -79,6 +79,7 @@ import org.fuelstat.android.ui.nav.ReleaseNotesRoute
 import org.fuelstat.android.ui.nav.TwoFactorRoute
 import org.fuelstat.android.ui.nav.VehicleFormRoute
 import org.fuelstat.android.ui.nav.VehiclesRoute
+import org.fuelstat.android.ui.offline.signOutWarning
 import org.fuelstat.core.ServerAddress
 import org.fuelstat.core.api.User
 import org.fuelstat.core.api.Vehicle
@@ -166,6 +167,7 @@ internal fun ProfileScreen(container: AppContainer, nav: NavController) {
         onOpen = { nav.navigate(it) },
         onSignOut = viewModel::signOut,
         onDismissWhatsNew = viewModel::dismissWhatsNew,
+        pendingCount = container.outbox::pendingCount,
     )
 }
 
@@ -176,6 +178,7 @@ internal fun ProfileContent(
     onOpen: (Any) -> Unit,
     onSignOut: () -> Unit,
     onDismissWhatsNew: () -> Unit,
+    pendingCount: suspend () -> Int = { 0 },
 ) {
     var askSignOut by rememberSaveable { mutableStateOf(false) }
     ColumnScreen(stringResource(R.string.nav_profile), onBack = null, refreshing = ui.refreshing, onRefresh = onRefresh) {
@@ -227,16 +230,18 @@ internal fun ProfileContent(
         }
         DestructiveButton(stringResource(R.string.profile_logout), { askSignOut = true }, icon = R.drawable.ic_logout)
     }
-    if (askSignOut) {
+    pendingWhen(askSignOut, pendingCount)?.let { pending ->
+        val warning = signOutWarning(pending)
         ConfirmDialog(
             title = stringResource(R.string.profile_logout_confirm_title),
-            text = stringResource(R.string.profile_logout_confirm_text),
+            text = listOfNotNull(warning, stringResource(R.string.profile_logout_confirm_text)).joinToString("\n\n"),
             confirmLabel = stringResource(R.string.profile_logout),
             onConfirm = {
                 askSignOut = false
                 onSignOut()
             },
             onDismiss = { askSignOut = false },
+            destructive = warning != null,
         )
     }
 }

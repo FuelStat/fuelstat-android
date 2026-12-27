@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -28,13 +29,12 @@ import org.fuelstat.android.design.SecondaryText
 import org.fuelstat.android.design.SectionHeader
 import org.fuelstat.android.design.SettingsGroup
 import org.fuelstat.android.design.Spacing
-import org.fuelstat.android.ui.ApiResult
 import org.fuelstat.android.ui.LoadState
 import org.fuelstat.android.ui.UiText
-import org.fuelstat.android.ui.apiCode
 import org.fuelstat.android.ui.apiResult
 import org.fuelstat.android.ui.nav.ExportRoute
 import org.fuelstat.core.api.ApiException
+import org.fuelstat.core.api.DeviceInfo
 import org.fuelstat.core.api.FuelstatApi
 import org.fuelstat.core.api.LoginResult
 import org.fuelstat.core.api.TokenSource
@@ -96,17 +96,27 @@ internal class DeleteAccountViewModel(private val container: AppContainer) : Loa
     }
 }
 
-/**
- * Checks the password with a sign-in, because deleting an account asks the API for none. With two-factor the API
- * answers `mfa_required` only after the right password. The session this creates is ended at once.
- */
 internal suspend fun SessionRepository.isPasswordOf(email: String, password: String): Boolean {
     val baseUrl = (sessionState.value as? SessionState.SignedIn)?.session?.apiBaseUrl
         ?: throw ApiException.Http(401, "missing_token", null)
+    return checkPassword(email, password, device, publicApi(baseUrl)) { FuelstatApi(baseUrl, httpClient, tokens = it) }
+}
+
+/**
+ * Checks the password with a sign-in, because deleting an account asks the API for none. With two-factor the API
+ * answers `mfa_required` only after the right password. The session this creates is ended at once through [withTokens].
+ */
+internal suspend fun checkPassword(
+    email: String,
+    password: String,
+    device: DeviceInfo,
+    api: FuelstatApi,
+    withTokens: (TokenSource) -> FuelstatApi,
+): Boolean {
     val result = try {
-        publicApi(baseUrl).login(email, password, device)
+        api.login(email, password, device)
     } catch (e: ApiException.Http) {
-        if (e.apiCode == "invalid_credentials") return false else throw e
+        if (e.code == "invalid_credentials") return false else throw e
     }
     if (result is LoginResult.Success) {
         val token = result.tokens.accessToken
@@ -114,7 +124,7 @@ internal suspend fun SessionRepository.isPasswordOf(email: String, password: Str
             override suspend fun accessToken() = token
             override suspend fun renew(rejected: String): String? = null
         }
-        apiResult { FuelstatApi(baseUrl, httpClient, tokens = source).endCurrentSession() }
+        apiResult { withTokens(source).endCurrentSession() }
     }
     return true
 }
@@ -134,6 +144,7 @@ internal fun DeleteAccountScreen(container: AppContainer, nav: NavController) {
         onVerify = viewModel::verify,
         onCancel = viewModel::cancel,
         onDelete = viewModel::delete,
+        pendingCount = container.outbox::pendingCount,
     )
 }
 
@@ -149,6 +160,7 @@ internal fun DeleteAccountContent(
     onVerify: (password: String) -> Unit,
     onCancel: () -> Unit,
     onDelete: () -> Unit,
+    pendingCount: suspend () -> Int = { 0 },
 ) {
     var password by remember { mutableStateOf("") }
     ColumnScreen(stringResource(R.string.account_delete_title), onBack, action, onCloseMessage) {
@@ -182,10 +194,11 @@ internal fun DeleteAccountContent(
             }
         }
     }
-    if (verified) {
+    pendingWhen(verified, pendingCount)?.let { pending ->
+        val lost = if (pending > 0) pluralStringResource(R.plurals.account_delete_pending, pending, pending) else null
         ConfirmDialog(
             title = stringResource(R.string.account_delete_last_title),
-            text = stringResource(R.string.account_delete_last_text),
+            text = listOfNotNull(lost, stringResource(R.string.account_delete_last_text)).joinToString("\n\n"),
             confirmLabel = stringResource(R.string.account_delete_action),
             onConfirm = onDelete,
             onDismiss = onCancel,

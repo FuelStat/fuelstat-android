@@ -32,6 +32,7 @@ import org.fuelstat.android.design.SettingsGroup
 import org.fuelstat.android.design.Spacing
 import org.fuelstat.android.ui.LoadState
 import org.fuelstat.android.ui.UiText
+import org.fuelstat.android.ui.offline.signOutWarning
 import org.fuelstat.core.api.DeviceSession
 import org.fuelstat.core.api.deviceSessions
 import org.fuelstat.core.api.endDeviceSession
@@ -75,6 +76,7 @@ internal fun DevicesScreen(container: AppContainer, nav: NavController) {
         onCloseMessage = viewModel::closeMessage,
         onSignOut = viewModel::signOut,
         onSignOutEverywhere = viewModel::signOutEverywhere,
+        pendingCount = container.outbox::pendingCount,
     )
 }
 
@@ -87,6 +89,7 @@ internal fun DevicesContent(
     onCloseMessage: () -> Unit,
     onSignOut: (String) -> Unit,
     onSignOutEverywhere: () -> Unit,
+    pendingCount: suspend () -> Int = { 0 },
 ) {
     var askId by rememberSaveable { mutableStateOf<String?>(null) }
     var askAll by rememberSaveable { mutableStateOf(false) }
@@ -123,10 +126,11 @@ internal fun DevicesContent(
             onDismiss = { askId = null },
         )
     }
-    if (askAll) {
+    pendingWhen(askAll, pendingCount)?.let { pending ->
         ConfirmDialog(
             title = stringResource(R.string.account_sign_out_everywhere_title),
-            text = stringResource(R.string.account_sign_out_everywhere_text),
+            text = listOfNotNull(signOutWarning(pending), stringResource(R.string.account_sign_out_everywhere_text))
+                .joinToString("\n\n"),
             confirmLabel = stringResource(R.string.profile_logout),
             onConfirm = {
                 askAll = false

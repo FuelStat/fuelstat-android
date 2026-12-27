@@ -146,6 +146,11 @@
     <string name="account_delete_last_title">Wirklich endgültig löschen?</string>
     <string name="account_delete_last_text">Dein Passwort stimmt. Mit dem nächsten Tipp sind dein Konto und alle Daten gelöscht.</string>
 
+    <plurals name="account_delete_pending">
+        <item quantity="one">%1$d Eintrag ist noch nicht übertragen und fehlt auch im Export.</item>
+        <item quantity="other">%1$d Einträge sind noch nicht übertragen und fehlen auch im Export.</item>
+    </plurals>
+
     <!-- Plan -->
     <string name="account_plan_title">Tarif</string>
     <string name="account_plan_free">Free</string>
