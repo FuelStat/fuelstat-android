@@ -1,0 +1,30 @@
+[
+ {
+  "title": "TÜV",
+  "category": "TUV",
+  "kind": "due",
+  "last": "2026-01-31",
+  "last_odometer_km": 51720,
+  "last_description": "Ohne Mängel",
+  "due_date": "2028-01-31",
+  "due_km": null,
+  "status": "ok",
+  "days": 400,
+  "source": "eintrag",
+  "group": "deadline"
+ },
+ {
+  "title": "Wartung / Inspektion",
+  "category": "Wartung",
+  "kind": "due",
+  "last": "2026-05-11",
+  "last_odometer_km": 55320,
+  "last_description": "Große Inspektion",
+  "due_date": "2027-05-11",
+  "due_km": 70320,
+  "status": "ok",
+  "days": 135,
+  "source": "eintrag",
+  "group": "deadline"
+ }
+]

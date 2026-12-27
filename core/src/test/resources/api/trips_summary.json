@@ -1,0 +1,121 @@
+{
+ "year": null,
+ "count": 22,
+ "totalKm": 1149,
+ "byPurpose": {
+  "private": {
+   "km": 190,
+   "count": 5,
+   "estimatedCost": 51.72
+  },
+  "business": {
+   "km": 864,
+   "count": 12,
+   "estimatedCost": 235.18
+  },
+  "commute": {
+   "km": 95,
+   "count": 5,
+   "estimatedCost": 25.86
+  }
+ },
+ "businessShare": 75.2,
+ "costPerKm": 0.2722,
+ "months": [
+  {
+   "month": "2025-11",
+   "private": 0,
+   "business": 144,
+   "commute": 0
+  },
+  {
+   "month": "2025-12",
+   "private": 0,
+   "business": 0,
+   "commute": 19
+  },
+  {
+   "month": "2026-01",
+   "private": 38,
+   "business": 76,
+   "commute": 0
+  },
+  {
+   "month": "2026-02",
+   "private": 0,
+   "business": 68,
+   "commute": 0
+  },
+  {
+   "month": "2026-03",
+   "private": 38,
+   "business": 0,
+   "commute": 19
+  },
+  {
+   "month": "2026-04",
+   "private": 0,
+   "business": 144,
+   "commute": 0
+  },
+  {
+   "month": "2026-05",
+   "private": 0,
+   "business": 0,
+   "commute": 19
+  },
+  {
+   "month": "2026-06",
+   "private": 38,
+   "business": 76,
+   "commute": 0
+  },
+  {
+   "month": "2026-07",
+   "private": 0,
+   "business": 68,
+   "commute": 19
+  },
+  {
+   "month": "2026-08",
+   "private": 38,
+   "business": 0,
+   "commute": 0
+  },
+  {
+   "month": "2026-09",
+   "private": 0,
+   "business": 144,
+   "commute": 0
+  },
+  {
+   "month": "2026-10",
+   "private": 0,
+   "business": 0,
+   "commute": 19
+  },
+  {
+   "month": "2026-11",
+   "private": 38,
+   "business": 76,
+   "commute": 0
+  },
+  {
+   "month": "2026-12",
+   "private": 0,
+   "business": 68,
+   "commute": 0
+  }
+ ],
+ "purposes": [
+  "private",
+  "business",
+  "commute"
+ ],
+ "allowedPurposes": [
+  "private",
+  "business",
+  "commute"
+ ],
+ "canExport": true
+}
