@@ -10,6 +10,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class EntriesRoute(
     /** Opens the list already filtered, e.g. from a cost category in Statistik. */
     val query: String? = null,
+    /** Shown instead of [query] when that is a key of the API, e.g. the name of the category. */
+    val label: String? = null,
+    val year: Int? = null,
     val missingOdometer: Boolean = false,
 )
 

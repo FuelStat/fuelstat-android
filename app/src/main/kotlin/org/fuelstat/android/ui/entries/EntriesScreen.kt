@@ -187,7 +187,9 @@ fun EntriesContent(
     ) {
         item("filter") {
             Column(Modifier.widthIn(max = ListMaxWidth), Arrangement.spacedBy(Spacing.xs)) {
-                SearchField(state.filter.query) { onFilter(state.filter.copy(query = it)) }
+                SearchField(if (state.filter.label == null) state.filter.query else "") {
+                    onFilter(state.filter.copy(query = it, label = null))
+                }
                 FilterRow(state, onFilter)
                 if (state.filter.isActive) Hits(state) { onFilter(EntryFilter()) }
                 if (state.error != null && pages != null && !state.loading) {
@@ -340,6 +342,9 @@ private fun FilterRow(state: EntriesUiState, onFilter: (EntryFilter) -> Unit) {
     ) {
         if (filter.year != null || pages?.years?.isNotEmpty() == true) {
             YearChip(pages?.years.orEmpty(), filter.year) { onFilter(filter.copy(year = it)) }
+        }
+        if (filter.label != null) {
+            ChoiceChip(filter.label, true, { onFilter(filter.copy(query = "", label = null)) }, icon = R.drawable.ic_close)
         }
         ChoiceChip(stringResource(R.string.entries_kind_all), filter.kind == null, { onFilter(filter.copy(kind = null)) })
         EntryKind.entries.forEach { kind ->

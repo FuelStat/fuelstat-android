@@ -73,6 +73,7 @@ import org.fuelstat.android.ui.ApiPhoto
 import org.fuelstat.android.ui.LoadState
 import org.fuelstat.android.ui.UiText
 import org.fuelstat.android.ui.VehicleTopBar
+import org.fuelstat.android.ui.auth.EmailConfirmationBanner
 import org.fuelstat.android.ui.capture.CaptureFab
 import org.fuelstat.android.ui.energyColor
 import org.fuelstat.android.ui.entries.EntryLookups
@@ -164,14 +165,22 @@ fun StartScreen(container: AppContainer, nav: NavController, viewModel: StartVie
     ) { padding ->
         PullToRefreshBox(state.refreshing, viewModel::refresh, Modifier.fillMaxSize().padding(padding)) {
             val width = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-            StartContent(state, actions, twoColumns = width >= 840.dp, photoUrl = container::photoUrl)
+            StartContent(state, actions, twoColumns = width >= 840.dp, photoUrl = container::photoUrl) {
+                EmailConfirmationBanner(container)
+            }
         }
     }
 }
 
 /** Everything below the top bar; stateless. */
 @Composable
-fun StartContent(state: StartUiState, actions: StartActions, twoColumns: Boolean, photoUrl: (String?) -> String?) {
+fun StartContent(
+    state: StartUiState,
+    actions: StartActions,
+    twoColumns: Boolean,
+    photoUrl: (String?) -> String?,
+    accountHint: @Composable () -> Unit = {},
+) {
     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
@@ -180,6 +189,7 @@ fun StartContent(state: StartUiState, actions: StartActions, twoColumns: Boolean
                 .padding(start = Spacing.m, end = Spacing.m, top = Spacing.xs, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
+            accountHint()
             val invitations = state.user?.pendingInvitations ?: 0
             if (invitations > 0) {
                 MessageBanner(

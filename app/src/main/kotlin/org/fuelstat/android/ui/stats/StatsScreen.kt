@@ -58,7 +58,7 @@ class StatsActions(
     val onManageVehicles: () -> Unit = {},
     val onReport: () -> Unit = {},
     val onCompleteData: () -> Unit = {},
-    val onCategory: (query: String) -> Unit = {},
+    val onCategory: (key: String, name: String) -> Unit = { _, _ -> },
     val onExpense: (entryId: String) -> Unit = {},
     val onEditBudget: () -> Unit = {},
 )
@@ -79,7 +79,9 @@ fun StatsScreen(container: AppContainer, nav: NavController) {
             onManageVehicles = { nav.navigate(VehiclesRoute) },
             onReport = { withVehicle { nav.navigate(ReportRoute(it, totalCostOnly = true)) } },
             onCompleteData = { withVehicle { nav.navigate(VehicleFormRoute(it)) } },
-            onCategory = { query -> nav.openArea(EntriesRoute(query = query), restore = false) },
+            onCategory = { key, name ->
+                nav.openArea(EntriesRoute(query = key, label = name, year = state.year), restore = false)
+            },
             onExpense = { entry -> withVehicle { nav.navigate(EntryDetailRoute(it, "entry", entry)) } },
             onEditBudget = viewModel::openBudgetForm,
         )

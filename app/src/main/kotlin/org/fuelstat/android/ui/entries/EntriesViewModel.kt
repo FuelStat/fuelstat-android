@@ -29,6 +29,8 @@ data class EntryFilter(
     val kind: EntryKind? = null,
     val year: Int? = null,
     val query: String = "",
+    /** Readable name when [query] is a category key; shown as a chip instead of in the search field. */
+    val label: String? = null,
     val missingOdometer: Boolean = false,
 ) {
     val isActive: Boolean get() = this != EntryFilter()
@@ -114,7 +116,7 @@ class EntriesViewModel(
         val key = route.toString()
         if (saved.get<String>(KEY_ROUTE) == key) return
         saved[KEY_ROUTE] = key
-        setFilter(EntryFilter(query = route.query.orEmpty(), missingOdometer = route.missingOdometer))
+        setFilter(EntryFilter(year = route.year, query = route.query.orEmpty(), label = route.label, missingOdometer = route.missingOdometer))
     }
 
     private fun onContext(noVehicle: Boolean, vehicle: Vehicle?, version: Int) {
@@ -227,6 +229,7 @@ class EntriesViewModel(
         saved[KEY_KIND] = filter.kind?.name
         saved[KEY_YEAR] = filter.year
         saved[KEY_QUERY] = filter.query
+        saved[KEY_LABEL] = filter.label
         saved[KEY_MISSING] = filter.missingOdometer
         state.update { it.copy(filter = filter) }
     }
@@ -235,6 +238,7 @@ class EntriesViewModel(
         kind = saved.get<String>(KEY_KIND)?.let { name -> EntryKind.entries.firstOrNull { it.name == name } },
         year = saved[KEY_YEAR],
         query = saved.get<String>(KEY_QUERY).orEmpty(),
+        label = saved[KEY_LABEL],
         missingOdometer = saved.get<Boolean>(KEY_MISSING) ?: false,
     )
 
@@ -244,6 +248,7 @@ class EntriesViewModel(
         const val KEY_KIND = "filterKind"
         const val KEY_YEAR = "filterYear"
         const val KEY_QUERY = "filterQuery"
+        const val KEY_LABEL = "filterLabel"
         const val KEY_MISSING = "filterMissing"
     }
 }

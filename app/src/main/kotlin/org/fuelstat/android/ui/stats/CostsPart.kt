@@ -109,7 +109,7 @@ private fun CostSections(
     }
     categoryRows(costs, names, t).takeIf { it.isNotEmpty() }?.let { rows ->
         SectionCard(stringResource(R.string.stats_categories_title), stringResource(R.string.stats_categories_text)) {
-            rows.forEach { row -> CostRowItem(row, fuelType) { row.query?.let(actions.onCategory) } }
+            rows.forEach { row -> CostRowItem(row, fuelType) { row.query?.let { actions.onCategory(it, row.name) } } }
         }
     }
     if (year == null) {
