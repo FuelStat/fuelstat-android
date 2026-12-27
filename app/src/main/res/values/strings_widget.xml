@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_name">Fahrzeug</string>
+  <string name="widget_description">Nächster Termin, Kilometerstand und Kosten eines Fahrzeugs.</string>
+  <string name="widget_config_title">Fahrzeug wählen</string>
+  <string name="widget_config_hint">Das Widget zeigt dieses Fahrzeug. Du kannst es später ändern: Widget lange drücken und bearbeiten.</string>
+  <string name="widget_open_app">%1$s öffnen</string>
+  <string name="widget_signed_out">Melde dich an, um dein Fahrzeug hier zu sehen.</string>
+  <string name="widget_no_vehicle">Noch keine Fahrzeuge</string>
+  <string name="widget_failed">Keine Verbindung. Die Werte kommen, sobald du wieder online bist.</string>
+  <string name="widget_as_of">Stand %1$s</string>
+  <string name="widget_as_of_offline">Offline, Stand %1$s</string>
+  <string name="widget_odometer">Kilometerstand</string>
+  <string name="widget_consumption">Ø Verbrauch</string>
+  <string name="widget_energy_cost">Energiekosten</string>
+  <string name="widget_month">Dieser Monat</string>
+  <string name="widget_no_value">keine Angabe</string>
+  <string name="widget_no_due">Kein Termin</string>
+  <string name="widget_overdue">überfällig</string>
+  <string name="widget_due_today">heute</string>
+  <string name="widget_due_km">bei %1$s</string>
+  <plurals name="widget_due_days">
+    <item quantity="one">in %1$d Tag</item>
+    <item quantity="other">in %1$d Tagen</item>
+  </plurals>
+  <string name="widget_sample_vehicle">VW Golf</string>
+  <string name="widget_sample_odometer">84.312 km</string>
+  <string name="widget_sample_due">TÜV</string>
+  <string name="widget_sample_due_line">TÜV in 12 Tagen</string>
+</resources>

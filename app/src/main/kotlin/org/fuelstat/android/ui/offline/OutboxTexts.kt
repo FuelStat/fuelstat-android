@@ -12,17 +12,17 @@ import org.fuelstat.android.ui.UiText
 import org.fuelstat.android.ui.toUiText
 import org.fuelstat.core.api.ApiErrorBody
 import org.fuelstat.core.api.ApiException
+import org.fuelstat.core.formatAmount
+import org.fuelstat.core.formatDateTime
+import org.fuelstat.core.formatEuro
+import org.fuelstat.core.formatKm
 import org.fuelstat.core.sync.INVALID_RESPONSE
 import org.fuelstat.core.sync.NewEntryKind
 import org.fuelstat.core.sync.NewEntryRequest
 import org.fuelstat.core.sync.OutboxEntry
 import org.fuelstat.core.sync.OutboxError
 import org.fuelstat.core.sync.OutboxStatus
-import java.math.BigDecimal
-import java.math.RoundingMode
-import java.text.NumberFormat
 import java.time.Instant
-import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -50,7 +50,7 @@ fun OutboxEntry.toItem(vehicleName: String?): OutboxItem {
 
     val electric = text("unit") == "kwh" || text("fuel") == "electricity"
     val odometer = text("category") == ODOMETER_CATEGORY
-    val km = number("odometerKm")?.let { "${german(it, 0)} km" }
+    val km = number("odometerKm")?.let { formatKm(it) }
     return OutboxItem(
         id = request.id,
         kind = when (request.kind) {
@@ -66,12 +66,12 @@ fun OutboxEntry.toItem(vehicleName: String?): OutboxItem {
         electric = electric.takeIf { request.kind == NewEntryKind.FILLUP },
         vehicle = vehicleName,
         detail = when (request.kind) {
-            NewEntryKind.FILLUP -> number("amount")?.let { UiText("${german(it)} ${unitLabel(text("unit"), electric)}".trim()) }
+            NewEntryKind.FILLUP -> number("amount")?.let { UiText(formatAmount(it, text("unit"))) }
             NewEntryKind.ENTRY -> (if (odometer) km else text("vendor") ?: text("description") ?: text("category"))?.let(::UiText)
             NewEntryKind.TRIP -> places(text("startPlace"), text("endPlace"))
         },
-        cost = (number("totalCostEur") ?: number("amountEur").takeIf { !odometer })?.let { "${german(it, 2, 2)} €" },
-        time = (text("filledAt") ?: text("occurredAt") ?: text("startedAt"))?.let(::apiDateTime) ?: formatMillis(createdAtMillis),
+        cost = (number("totalCostEur") ?: number("amountEur").takeIf { !odometer })?.let { formatEuro(it) },
+        time = (text("filledAt") ?: text("occurredAt") ?: text("startedAt"))?.let(::formatDateTime) ?: formatMillis(createdAtMillis),
         status = status,
         error = error?.toUiText(request),
     )
@@ -79,11 +79,6 @@ fun OutboxEntry.toItem(vehicleName: String?): OutboxItem {
 
 /** The API's category for odometer readings. */
 private const val ODOMETER_CATEGORY = "Kilometerstand"
-
-private fun unitLabel(unit: String?, electric: Boolean) = when {
-    electric -> "kWh"
-    else -> unit.orEmpty()
-}
 
 private fun places(from: String?, to: String?): UiText? = when {
     from != null && to != null -> UiText(R.string.offline_trip_places, listOf(from, to))
@@ -103,17 +98,7 @@ private fun OutboxError.toUiText(request: NewEntryRequest): UiText = when (code)
     }
 }
 
-// Same output as core/Format.kt, which was not merged when this was written: replace by formatNumber and formatDateTime.
-private val BERLIN = ZoneId.of("Europe/Berlin")
 private val DATE_TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy, HH:mm", Locale.ROOT)
 
-private fun german(value: Double, maxDigits: Int = 2, minDigits: Int = 0): String =
-    NumberFormat.getNumberInstance(Locale.GERMANY).apply {
-        minimumFractionDigits = minDigits
-        maximumFractionDigits = maxDigits
-    }.format(BigDecimal.valueOf(value).setScale(maxDigits, RoundingMode.HALF_UP))
-
-private fun apiDateTime(value: String): String? =
-    runCatching { OffsetDateTime.parse(value).atZoneSameInstant(BERLIN).format(DATE_TIME) }.getOrNull()
-
-internal fun formatMillis(millis: Long): String = Instant.ofEpochMilli(millis).atZone(BERLIN).format(DATE_TIME)
+internal fun formatMillis(millis: Long): String =
+    Instant.ofEpochMilli(millis).atZone(ZoneId.of("Europe/Berlin")).format(DATE_TIME)
