@@ -1,6 +1,7 @@
 # Fuelstat Android
 
-Native Android application for Fuelstat.
+Native Android application for **Biazu**, the service built from the
+open-source project Fuelstat.
 
 Fuelstat is an open-source vehicle companion for any powertrain: fuel-ups and
 charging sessions, consumption, expenses and total cost, maintenance and due
@@ -31,22 +32,24 @@ editing, photos, offline queue, widgets – see the iOS feature reference
 ## Tech stack
 
 - Kotlin, Jetpack Compose, Material 3 (dynamic colour off, brand colours)
-- minSdk 26 (Android 8.0), compileSdk/targetSdk 37
+- minSdk 26 (Android 8.0), compileSdk 37.2, targetSdk 37
 - Gradle Kotlin DSL with a version catalog (`gradle/libs.versions.toml`),
   Android Gradle Plugin 9 (built-in Kotlin)
 - Networking: OkHttp + kotlinx.serialization in the plain Kotlin module
   `core` (unit-tested with MockWebServer)
-- Storage: DataStore; the token encrypted with an Android Keystore key
+- Storage: DataStore; the session tokens encrypted with an Android Keystore key;
+  Room for the offline cache and the queue of entries to be sent
 - Architecture: single activity, Navigation Compose with type-safe routes,
   ViewModels, coroutines/Flow; manual dependency injection (`AppContainer`)
-- Planned: Room for the offline queue, widgets (Glance), App Shortcuts,
-  Android Auto, managed configurations (AppConfig, see
+- Background work: WorkManager; widgets: Glance; photos: Coil
+- Tests: JUnit, MockWebServer, Robolectric and Roborazzi screenshots
+- Planned: Android Auto, managed configurations (AppConfig, see
   [FuelStat/fuelstat-ios#47](https://github.com/FuelStat/fuelstat-ios/issues/47))
 
 ## Backend
 
 The app uses the Fuelstat REST API – the same API as the web app and the iOS
-app. Default server `https://tanken.1emc.de/api/v1`; self-hosted servers can be
+app. Default server `https://biazu.de/api/v1`; self-hosted servers can be
 entered on the sign-in screen.
 
 - Backend and web app: [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat)
@@ -85,8 +88,8 @@ developer account wait for the decision in
 
 Requirements:
 
-- Android Studio (current stable) with the Android SDK (API 37)
-- JDK 17 or later
+- Android Studio (current stable) with the Android SDK (API 37.2)
+- JDK 21 (screenshot tests with Robolectric on API 36 need it)
 - A Fuelstat account (hosted or self-hosted)
 
 Open the project folder in Android Studio and run the `app` configuration, or
