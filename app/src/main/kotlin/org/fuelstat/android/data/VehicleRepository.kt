@@ -13,7 +13,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.fuelstat.core.api.Vehicle
 import org.fuelstat.core.api.allVehicles
-import org.fuelstat.core.api.isArchived
 
 /**
  * Vehicles of the account and the vehicle chosen in the switcher. The choice is kept in memory only: after a
