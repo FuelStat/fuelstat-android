@@ -1,0 +1,45 @@
+{
+ "current_odometer_km": 63492,
+ "history_limit": 20,
+ "parts": [
+  {
+   "key": "oil",
+   "name": "Motoröl & Filter",
+   "icon": "fa-oil-can",
+   "group": "motor",
+   "builtin": true,
+   "interval": {
+    "months": 24,
+    "km": 30000
+   },
+   "changes": 1,
+   "last": {
+    "entry_id": "123f2f11-3b27-4030-9b3b-22f163e1c34b",
+    "date": "2026-05-11",
+    "odometer_km": 55320,
+    "cost": 96.5,
+    "vendor": "Autohaus Bauer"
+   },
+   "lifetime": null,
+   "next": {
+    "due_date": "2028-05-11",
+    "due_km": 85320,
+    "days": 501,
+    "status": "ok",
+    "source": "interval"
+   },
+   "total_cost": 96.5,
+   "history": [
+    {
+     "entry_id": "123f2f11-3b27-4030-9b3b-22f163e1c34b",
+     "category": "Wartung",
+     "date": "2026-05-11",
+     "odometer_km": 55320,
+     "cost": 96.5,
+     "vendor": "Autohaus Bauer",
+     "description": "Große Inspektion"
+    }
+   ]
+  }
+ ]
+}

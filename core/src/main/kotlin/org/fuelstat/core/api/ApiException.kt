@@ -9,6 +9,8 @@ public sealed class ApiException(message: String, cause: Throwable? = null) : Ex
         public val status: Int,
         public val code: String,
         public val body: ApiErrorBody?,
+        /** Seconds from the `Retry-After` header (429, 503). */
+        public val retryAfterSeconds: Int? = null,
     ) : ApiException("HTTP $status: $code")
 
     /** The server could not be reached (offline, DNS, TLS, timeout). */
@@ -18,8 +20,11 @@ public sealed class ApiException(message: String, cause: Throwable? = null) : Ex
     public class InvalidResponse(cause: Throwable? = null) : ApiException("Invalid response", cause)
 }
 
-/** The session is no longer valid; the app has to sign in again. */
+private val CREDENTIAL_ERRORS = setOf(
+    "invalid_credentials", "mfa_required", "invalid_mfa_code", "invalid_mfa_token",
+    "invalid_current_password", "invalid_password", "invalid_passkey_response", "unknown_passkey",
+)
+
+/** The access token is no longer valid (expired or session ended), as opposed to a wrong password or code. */
 public val ApiException.isUnauthorized: Boolean
-    get() = this is ApiException.Http && status == 401 &&
-        code != "invalid_credentials" && code != "mfa_required" &&
-        code != "invalid_mfa_code" && code != "invalid_mfa_token"
+    get() = this is ApiException.Http && status == 401 && code !in CREDENTIAL_ERRORS

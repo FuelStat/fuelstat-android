@@ -4,8 +4,8 @@ Native Android app for Fuelstat (Kotlin, Jetpack Compose). The backend and the
 web app live in [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the
 iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
 
-**Status: early development (0.1.0, skeleton).** The project builds; sign-in
-and the vehicle list work, everything else is still to come. The stack is
+**Status: early development (0.2.0, unreleased).** Most areas of the web app
+are built, see "Current state" in the README. The stack is
 described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-android/issues/7).
 
 ## Scope and goal
@@ -39,11 +39,11 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
 - **External services only through the API** (Tankerkönig, Open Charge Map …),
   no API keys in the app (FuelStat/fuelstat#123).
 - API docs: `docs/api.md` and `docs/openapi.1.0.0.yaml` in FuelStat/fuelstat.
-  Base URL `https://tanken.1emc.de/api/v1`; self-hosted servers are entered on
+  Base URL `https://biazu.de/api/v1`; self-hosted servers are entered on
   the sign-in screen. Only use `/api/v1`, which stays backward compatible.
 - Image URLs from the API are signed and change daily; cache by file name.
 - UI language is German; all user-facing strings go into
-  `res/values/strings.xml` (no hard-coded text). Code, comments, commit
+  `res/values/strings.xml` or `strings_<area>.xml` (no hard-coded text). Code, comments, commit
   messages and this repo's docs are in English.
 - Accessibility is part of every feature: TalkBack content descriptions,
   scalable text (sp), sufficient contrast, dark theme, touch targets ≥ 48 dp.
@@ -72,23 +72,32 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   asking first** – they wait for the decision in
   [#38](https://github.com/FuelStat/fuelstat-android/issues/38), and the
   FOSS-friendly build depends on it.
-- **Do not rename the `applicationId` (`org.fuelstat.android`) or the app name
-  on your own.** The ID cannot change after the first Google Play upload, and the
-  name is open (FuelStat/fuelstat#151, see #38).
+- **Do not rename the `applicationId` (`org.fuelstat.android`) on your own.** It
+  cannot change after the first Google Play upload (see #38). The name shown to
+  users is **Biazu**.
 
 ## Project layout
 
 - `app/` – Android app (package `org.fuelstat.android`): `data/` (session,
-  Keystore-encrypted token), `design/` (theme, colour and spacing tokens,
-  shared components), `ui/` (screens and ViewModels, one package per area)
+  account and vehicle state, settings, entry writer, `offline/`), `design/`
+  (theme, tokens, shared components, charts), `ui/` (screens and ViewModels, one
+  package per area), `reminders/`, `widget/`, `shortcuts/`, `location/`, `lock/`
+- Navigation: all routes in `ui/nav/Routes.kt`; every area registers its
+  screens in one `NavGraphBuilder.<area>Graph(container, nav)`, called by
+  `ui/main/MainScreen.kt`. Dependencies come from `AppContainer`.
+- After every successful write call `container.changes.notifyChanged()`; screens
+  reload on `changes.version`. New entries go through `container.writer`, so
+  that they work offline.
 - `core/` – plain Kotlin/JVM module (package `org.fuelstat.core`): API client
-  (`api/FuelstatApi.kt`, OkHttp + kotlinx.serialization), API models, server
-  addresses, image cache keys. Put pure logic here, with unit tests.
+  (`api/FuelstatApi.kt` is the transport, one file with extension functions per
+  API area), API models, `SessionTokens` (single-use refresh tokens), German
+  formats, CSV import, links from mails. Put pure logic here, with unit tests.
+- Live tests in `core` run only with `BIAZU_TEST_API` set to a **local** backend.
 - `gradle/libs.versions.toml` – all dependency versions (Dependabot updates them)
 
 ## Build and test
 
-Requires JDK 17+ and the Android SDK (`ANDROID_HOME` or `local.properties`).
+Requires JDK 21 and the Android SDK (platform 37.2) (`ANDROID_HOME` or `local.properties`).
 
 ```sh
 ./gradlew assembleDebug
@@ -101,7 +110,7 @@ Put pure logic (parsing, formatting, things that are not the API's job) in
 lint before every PR; CI (`.github/workflows/ci.yml`) runs the same.
 
 **Cloud sessions run on Linux** without an emulator. The SDK can be installed
-there (`commandlinetools` from dl.google.com, then `platforms;android-37.0`,
+there (`commandlinetools` from dl.google.com, then `platforms;android-37.2`,
 `build-tools;37.0.0`), so `assembleDebug`, `test` and `lint` run; UI changes
 still need a check on an emulator or device – say so in the PR. If Maven
 Central answers 429, retry with `--max-workers=1`.
@@ -130,7 +139,7 @@ Steps:
    users; created with #16), check `docs/app-privacy.md` against what the app
    sends (created with #16), run `./gradlew assembleDebug test lint` and wait
    for the CI.
-3. **Test** the release build by hand: work through `docs/testing.md`
+3. **Test** the release build by hand: work through `docs/testing/<area>.md`
    (created with #17) against the hosted service and a self-hosted server on an
    emulator and a real device, and record the result (API version from
    `/health`, failed steps) in the release PR. Until these files exist, say in
@@ -187,7 +196,7 @@ anything still missing:
   run in the cloud session (no emulator) – say so in the PR instead of
   claiming a device test.
 - **Test checklist:** new or changed features have their steps in
-  `docs/testing.md` (once it exists, #17).
+  `docs/testing/<area>.md` (once it exists, #17).
 - **Dependencies:** nothing from the "ask first" rule above was added.
 
 ## Workflow

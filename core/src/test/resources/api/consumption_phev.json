@@ -1,0 +1,450 @@
+{
+ "fuelType": "phev",
+ "fuels": [
+  "super_e5",
+  "electricity"
+ ],
+ "defaultFuel": "super_e5",
+ "units": [
+  "l",
+  "kwh"
+ ],
+ "byUnit": {
+  "l": {
+   "unit": "l",
+   "avg": 4.2,
+   "avgMethod": "segments",
+   "sumConsumption": 4.2,
+   "coverage": 1,
+   "min": 3.46,
+   "max": 4.78,
+   "kmConsumed": 16728,
+   "amountConsumed": 703.07,
+   "amountBought": 747.54,
+   "cost": 1290.63,
+   "avgPrice": 1.727,
+   "fillCount": 18,
+   "co2": {
+    "factor": 2.37,
+    "source": "default",
+    "totalKg": 1771.7,
+    "gPerKm": 99.5
+   },
+   "segments": [
+    {
+     "fullId": "964e80eb-203b-45ef-aa87-dfd4fd1cb335",
+     "date": "2025-11-26",
+     "month": "2025-11",
+     "km": 984,
+     "amount": 43.44,
+     "consumption": 4.41,
+     "method": "full"
+    },
+    {
+     "fullId": "8ace0d42-0e11-449e-8c7f-5b5f371423c0",
+     "date": "2025-12-20",
+     "month": "2025-12",
+     "km": 984,
+     "amount": 35.26,
+     "consumption": 3.58,
+     "method": "full"
+    }
+   ],
+   "months": [
+    {
+     "month": "2025-11",
+     "km": 984,
+     "amount": 43.44,
+     "consumption": 4.41
+    },
+    {
+     "month": "2025-12",
+     "km": 984,
+     "amount": 35.26,
+     "consumption": 3.58
+    }
+   ],
+   "years": [
+    {
+     "year": 2026,
+     "fillCount": 15,
+     "amountBought": 624.37,
+     "cost": 1083.83,
+     "amountConsumed": 624.37,
+     "kmConsumed": 14760,
+     "consumption": 4.23,
+     "co2Kg": 1479.8
+    },
+    {
+     "year": 2025,
+     "fillCount": 3,
+     "amountBought": 123.17,
+     "cost": 206.8,
+     "amountConsumed": 78.7,
+     "kmConsumed": 1968,
+     "consumption": 4,
+     "co2Kg": 291.9
+    }
+   ],
+   "energy": "petrol"
+  },
+  "kwh": {
+   "unit": "kwh",
+   "avg": 7.28,
+   "avgMethod": "segments",
+   "sumConsumption": 7.28,
+   "coverage": 1,
+   "min": 6.13,
+   "max": 8.38,
+   "kmConsumed": 17015,
+   "amountConsumed": 1238.76,
+   "amountBought": 1255.54,
+   "cost": 436.66,
+   "avgPrice": 0.348,
+   "fillCount": 84,
+   "co2": {
+    "factor": 0.363,
+    "source": "default",
+    "totalKg": 455.8,
+    "gPerKm": 26.4
+   },
+   "segments": [
+    {
+     "fullId": "faba806e-482f-47ea-93e3-3d52cc06637a",
+     "date": "2025-11-09",
+     "month": "2025-11",
+     "km": 205,
+     "amount": 14.75,
+     "consumption": 7.2,
+     "method": "full"
+    },
+    {
+     "fullId": "f5f525b6-7984-48f3-b4bd-9149bd4ec851",
+     "date": "2025-11-14",
+     "month": "2025-11",
+     "km": 205,
+     "amount": 14.54,
+     "consumption": 7.09,
+     "method": "full"
+    }
+   ],
+   "months": [
+    {
+     "month": "2025-11",
+     "km": 1025,
+     "amount": 69.51,
+     "consumption": 6.78
+    },
+    {
+     "month": "2025-12",
+     "km": 1230,
+     "amount": 91.97,
+     "consumption": 7.48
+    }
+   ],
+   "years": [
+    {
+     "year": 2026,
+     "fillCount": 72,
+     "amountBought": 1077.28,
+     "cost": 373.79,
+     "amountConsumed": 1077.28,
+     "kmConsumed": 14760,
+     "consumption": 7.3,
+     "co2Kg": 391.1
+    },
+    {
+     "year": 2025,
+     "fillCount": 12,
+     "amountBought": 178.26,
+     "cost": 62.87,
+     "amountConsumed": 161.48,
+     "kmConsumed": 2255,
+     "consumption": 7.16,
+     "co2Kg": 64.7
+    }
+   ],
+   "energy": "electricity"
+  }
+ },
+ "energies": [
+  "petrol",
+  "electricity"
+ ],
+ "byEnergy": {
+  "petrol": {
+   "energy": "petrol",
+   "name": "Benzin",
+   "unit": "l",
+   "avg": 4.2,
+   "avgMethod": "segments",
+   "sumConsumption": 4.2,
+   "coverage": 1,
+   "min": 3.46,
+   "max": 4.78,
+   "kmConsumed": 16728,
+   "amountConsumed": 703.07,
+   "amountBought": 747.54,
+   "cost": 1290.63,
+   "avgPrice": 1.727,
+   "fillCount": 18,
+   "costShare": 74.7,
+   "minor": false,
+   "co2": {
+    "factor": 2.37,
+    "source": "default",
+    "totalKg": 1771.7,
+    "gPerKm": 99.5
+   },
+   "segments": [
+    {
+     "fullId": "964e80eb-203b-45ef-aa87-dfd4fd1cb335",
+     "date": "2025-11-26",
+     "month": "2025-11",
+     "km": 984,
+     "amount": 43.44,
+     "consumption": 4.41,
+     "method": "full"
+    },
+    {
+     "fullId": "8ace0d42-0e11-449e-8c7f-5b5f371423c0",
+     "date": "2025-12-20",
+     "month": "2025-12",
+     "km": 984,
+     "amount": 35.26,
+     "consumption": 3.58,
+     "method": "full"
+    }
+   ],
+   "months": [
+    {
+     "month": "2025-11",
+     "km": 984,
+     "amount": 43.44,
+     "consumption": 4.41
+    },
+    {
+     "month": "2025-12",
+     "km": 984,
+     "amount": 35.26,
+     "consumption": 3.58
+    }
+   ],
+   "years": [
+    {
+     "year": 2026,
+     "fillCount": 15,
+     "amountBought": 624.37,
+     "cost": 1083.83,
+     "amountConsumed": 624.37,
+     "kmConsumed": 14760,
+     "consumption": 4.23,
+     "co2Kg": 1479.8
+    },
+    {
+     "year": 2025,
+     "fillCount": 3,
+     "amountBought": 123.17,
+     "cost": 206.8,
+     "amountConsumed": 78.7,
+     "kmConsumed": 1968,
+     "consumption": 4,
+     "co2Kg": 291.9
+    }
+   ]
+  },
+  "electricity": {
+   "energy": "electricity",
+   "name": "Strom",
+   "unit": "kwh",
+   "avg": 7.28,
+   "avgMethod": "segments",
+   "sumConsumption": 7.28,
+   "coverage": 1,
+   "min": 6.13,
+   "max": 8.38,
+   "kmConsumed": 17015,
+   "amountConsumed": 1238.76,
+   "amountBought": 1255.54,
+   "cost": 436.66,
+   "avgPrice": 0.348,
+   "fillCount": 84,
+   "costShare": 25.3,
+   "minor": false,
+   "co2": {
+    "factor": 0.363,
+    "source": "default",
+    "totalKg": 455.8,
+    "gPerKm": 26.4
+   },
+   "segments": [
+    {
+     "fullId": "faba806e-482f-47ea-93e3-3d52cc06637a",
+     "date": "2025-11-09",
+     "month": "2025-11",
+     "km": 205,
+     "amount": 14.75,
+     "consumption": 7.2,
+     "method": "full"
+    },
+    {
+     "fullId": "f5f525b6-7984-48f3-b4bd-9149bd4ec851",
+     "date": "2025-11-14",
+     "month": "2025-11",
+     "km": 205,
+     "amount": 14.54,
+     "consumption": 7.09,
+     "method": "full"
+    }
+   ],
+   "months": [
+    {
+     "month": "2025-11",
+     "km": 1025,
+     "amount": 69.51,
+     "consumption": 6.78
+    },
+    {
+     "month": "2025-12",
+     "km": 1230,
+     "amount": 91.97,
+     "consumption": 7.48
+    }
+   ],
+   "years": [
+    {
+     "year": 2026,
+     "fillCount": 72,
+     "amountBought": 1077.28,
+     "cost": 373.79,
+     "amountConsumed": 1077.28,
+     "kmConsumed": 14760,
+     "consumption": 7.3,
+     "co2Kg": 391.1
+    },
+    {
+     "year": 2025,
+     "fillCount": 12,
+     "amountBought": 178.26,
+     "cost": 62.87,
+     "amountConsumed": 161.48,
+     "kmConsumed": 2255,
+     "consumption": 7.16,
+     "co2Kg": 64.7
+    }
+   ]
+  }
+ },
+ "byFuel": {
+  "super_e5": {
+   "fuel": "super_e5",
+   "name": "Super E5",
+   "energy": "petrol",
+   "unit": "l",
+   "premium": false,
+   "fillCount": 18,
+   "amount": 747.54,
+   "cost": 1290.63,
+   "avgPrice": 1.727,
+   "shareOfEnergy": 100,
+   "markup": null
+  },
+  "electricity": {
+   "fuel": "electricity",
+   "name": "Strom",
+   "energy": "electricity",
+   "unit": "kwh",
+   "premium": false,
+   "fillCount": 84,
+   "amount": 1255.54,
+   "cost": 436.66,
+   "avgPrice": 0.348,
+   "shareOfEnergy": 100,
+   "markup": null
+  }
+ },
+ "energyCost": 1727.29,
+ "costPer100km": 9.67,
+ "chargeTypes": {
+  "total": {
+   "count": 84,
+   "amount": 1255.54,
+   "cost": 436.66
+  },
+  "types": [
+   {
+    "type": "home",
+    "count": 63,
+    "amount": 940.19,
+    "cost": 272.68,
+    "avgPrice": 0.29,
+    "share": 74.9,
+    "avgPowerKw": null
+   },
+   {
+    "type": "ac_public",
+    "count": 21,
+    "amount": 315.35,
+    "cost": 163.98,
+    "avgPrice": 0.52,
+    "share": 25.1,
+    "avgPowerKw": null
+   }
+  ],
+  "typedShare": 100,
+  "homeShare": 74.9
+ },
+ "primary": {
+  "metric": "costPer100km",
+  "unit": "eur_per_100km",
+  "value": 9.67
+ },
+ "costPer100kmPeriods": {
+  "months": [
+   {
+    "period": "2026-12",
+    "cost": 93.21,
+    "distanceKm": 1025,
+    "costPer100km": 9.09
+   },
+   {
+    "period": "2026-11",
+    "cost": 107.95,
+    "distanceKm": 1230,
+    "costPer100km": 8.78
+   }
+  ],
+  "years": [
+   {
+    "period": "2026",
+    "cost": 1457.62,
+    "distanceKm": 14760,
+    "costPer100km": 9.88
+   },
+   {
+    "period": "2025",
+    "cost": 269.67,
+    "distanceKm": 2337,
+    "costPer100km": 11.54
+   }
+  ],
+  "best": {
+   "period": "2025-12",
+   "cost": 89.25,
+   "distanceKm": 1230,
+   "costPer100km": 7.26
+  },
+  "worst": {
+   "period": "2025-11",
+   "cost": 180.42,
+   "distanceKm": 1107,
+   "costPer100km": 16.3
+  },
+  "minPeriodKm": 100
+ },
+ "electricShare": 25.3,
+ "co2": {
+  "totalKg": 2227.5,
+  "gPerKm": 125.9
+ }
+}

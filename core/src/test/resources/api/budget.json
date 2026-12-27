@@ -1,0 +1,92 @@
+{
+ "budget": {
+  "monthlyTotal": 220,
+  "byGroup": {},
+  "updatedAt": "2026-12-27T18:20:06.914Z"
+ },
+ "month": {
+  "period": "2026-12",
+  "actual": 82.76,
+  "budget": 220,
+  "percent": 38,
+  "status": "ok",
+  "byGroup": [
+   {
+    "key": "kraftstoff",
+    "name": "Tanken & Laden",
+    "actual": 64.86,
+    "budget": null,
+    "percent": null,
+    "status": null
+   },
+   {
+    "key": "fix",
+    "name": "Fixkosten",
+    "actual": 0,
+    "budget": null,
+    "percent": null,
+    "status": null
+   }
+  ]
+ },
+ "year": {
+  "period": 2026,
+  "actual": 2785.46,
+  "budget": 2640,
+  "percent": 106,
+  "status": "over",
+  "byGroup": [
+   {
+    "key": "kraftstoff",
+    "name": "Tanken & Laden",
+    "actual": 1356.31,
+    "budget": null,
+    "percent": null,
+    "status": null
+   },
+   {
+    "key": "fix",
+    "name": "Fixkosten",
+    "actual": 498.4,
+    "budget": null,
+    "percent": null,
+    "status": null
+   }
+  ]
+ },
+ "forecast": {
+  "total": 2975.69,
+  "actual": 2785.46,
+  "expected": 190.23,
+  "byGroup": [
+   {
+    "key": "kraftstoff",
+    "name": "Tanken & Laden",
+    "total": 1426.88
+   },
+   {
+    "key": "fix",
+    "name": "Fixkosten",
+    "total": 616.4
+   }
+  ],
+  "items": [
+   {
+    "group": "kraftstoff",
+    "label": "Tanken & Laden",
+    "amount": 70.57,
+    "due_date": null,
+    "basis": "previous_year"
+   },
+   {
+    "group": "fix",
+    "label": "Kfz-Steuer",
+    "amount": 118,
+    "due_date": "2026-12-01",
+    "basis": "overdue"
+   }
+  ],
+  "exceedsBudget": true,
+  "overBy": 335.69
+ }
+}

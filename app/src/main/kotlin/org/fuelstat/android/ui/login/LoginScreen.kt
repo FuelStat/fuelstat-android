@@ -1,168 +1,202 @@
 package org.fuelstat.android.ui.login
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentType
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import org.fuelstat.android.AppContainer
 import org.fuelstat.android.R
+import org.fuelstat.android.design.CodeField
+import org.fuelstat.android.design.LabeledTextField
+import org.fuelstat.android.design.MessageBanner
+import org.fuelstat.android.design.MessageType
+import org.fuelstat.android.design.PasswordField
+import org.fuelstat.android.design.PrimaryButton
+import org.fuelstat.android.design.SecondaryButton
+import org.fuelstat.android.design.SecondaryText
 import org.fuelstat.android.design.Spacing
-import org.fuelstat.android.ui.UiText
+import org.fuelstat.android.ui.auth.AuthPage
+import org.fuelstat.android.ui.auth.PasskeySignIn
+import org.fuelstat.android.ui.auth.RELEASES_URL
+import org.fuelstat.android.ui.auth.openInBrowser
+import org.fuelstat.core.ServerAddress
+
+/** What the sign-in screen can do; separate from the ViewModel for previews and tests. */
+class LoginActions(
+    val onEmail: (String) -> Unit = {},
+    val onPassword: (String) -> Unit = {},
+    val onCode: (String) -> Unit = {},
+    val onServer: (String) -> Unit = {},
+    val useCustomServer: () -> Unit = {},
+    val useDefaultServer: () -> Unit = {},
+    val submit: () -> Unit = {},
+    val submitCode: () -> Unit = {},
+    val cancelCode: () -> Unit = {},
+    val passkey: () -> Unit = {},
+    val forgotPassword: () -> Unit = {},
+    val register: () -> Unit = {},
+    val closeNotice: () -> Unit = {},
+    val openUpdate: () -> Unit = {},
+)
 
 @Composable
-fun LoginScreen(container: AppContainer, sessionExpired: Boolean) {
-    val viewModel = viewModel { LoginViewModel(container.sessions) }
+fun LoginScreen(viewModel: LoginViewModel, sessionExpired: Boolean, onForgotPassword: () -> Unit, onRegister: () -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val error = state.error ?: if (sessionExpired && state.email.isEmpty()) UiText(R.string.error_session_ended) else null
+    val context = LocalContext.current
+    val passkeysAvailable = remember { PasskeySignIn.isAvailable(context) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(Spacing.l),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Column(
-            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Spacing.m),
-        ) {
-            Spacer(Modifier.height(Spacing.xl))
-            Text(stringResource(R.string.login_title), style = MaterialTheme.typography.headlineMedium)
-            Text(
-                stringResource(R.string.login_subtitle),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(Spacing.xs))
+    // The answer may be missing because the device was offline when the screen opened.
+    LaunchedEffect(Unit) { if (viewModel.uiState.value.health == null) viewModel.loadHealth(delayMillis = 300) }
+    BackHandler(enabled = state.mfaToken != null, onBack = viewModel::cancelMfa)
 
-            if (state.mfaToken == null) {
-                CredentialsForm(state, viewModel)
-            } else {
-                MfaForm(state, viewModel)
-            }
-
-            if (error != null) {
-                Text(
-                    error.resolve(),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-        }
-    }
+    LoginContent(
+        state,
+        sessionExpired = sessionExpired,
+        showPasskey = passkeysAvailable && state.passkeysEnabled,
+        actions = LoginActions(
+            onEmail = viewModel::onEmailChange,
+            onPassword = viewModel::onPasswordChange,
+            onCode = viewModel::onCodeChange,
+            onServer = viewModel::onServerChange,
+            useCustomServer = viewModel::useCustomServer,
+            useDefaultServer = viewModel::useDefaultServer,
+            submit = viewModel::submit,
+            submitCode = viewModel::submitCode,
+            cancelCode = viewModel::cancelMfa,
+            passkey = { viewModel.signInWithPasskey { options -> PasskeySignIn.answer(context, options) } },
+            forgotPassword = onForgotPassword,
+            register = onRegister,
+            closeNotice = viewModel::closeNotice,
+            openUpdate = { context.openInBrowser(RELEASES_URL) },
+        ),
+    )
 }
 
 @Composable
-private fun CredentialsForm(state: LoginUiState, viewModel: LoginViewModel) {
-    var showPassword by rememberSaveable { mutableStateOf(false) }
-
-    OutlinedTextField(
-        value = state.email,
-        onValueChange = viewModel::onEmailChange,
-        label = { Text(stringResource(R.string.login_email)) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-        modifier = Modifier.fillMaxWidth().semantics { contentType = ContentType.Username + ContentType.EmailAddress },
-    )
-    OutlinedTextField(
-        value = state.password,
-        onValueChange = viewModel::onPasswordChange,
-        label = { Text(stringResource(R.string.login_password)) },
-        singleLine = true,
-        visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { viewModel.submit() }),
-        trailingIcon = {
-            TextButton(onClick = { showPassword = !showPassword }) {
-                Text(stringResource(if (showPassword) R.string.login_hide_password else R.string.login_show_password))
-            }
-        },
-        modifier = Modifier.fillMaxWidth().semantics { contentType = ContentType.Password },
-    )
-
-    if (state.customServer) {
-        OutlinedTextField(
-            value = state.server,
-            onValueChange = viewModel::onServerChange,
-            label = { Text(stringResource(R.string.login_server)) },
-            supportingText = { Text(stringResource(R.string.login_server_hint)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
-        )
+fun LoginContent(state: LoginUiState, sessionExpired: Boolean, showPasskey: Boolean, actions: LoginActions) {
+    if (state.mfaToken != null) {
+        AuthPage(
+            stringResource(R.string.login_mfa_title),
+            subtitle = stringResource(R.string.login_mfa_text),
+            onBack = actions.cancelCode,
+        ) { CodeForm(state, actions) }
     } else {
-        TextButton(onClick = viewModel::useCustomServer) { Text(stringResource(R.string.login_server_change)) }
-    }
-
-    SubmitButton(R.string.login_submit, enabled = state.canSubmit, busy = state.busy, onClick = viewModel::submit)
-}
-
-@Composable
-private fun MfaForm(state: LoginUiState, viewModel: LoginViewModel) {
-    Text(stringResource(R.string.login_mfa_title), style = MaterialTheme.typography.titleLarge)
-    Text(stringResource(R.string.login_mfa_text), style = MaterialTheme.typography.bodyMedium)
-    OutlinedTextField(
-        value = state.code,
-        onValueChange = viewModel::onCodeChange,
-        label = { Text(stringResource(R.string.login_mfa_code)) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { viewModel.submitCode() }),
-        modifier = Modifier.fillMaxWidth().semantics { contentType = ContentType.SmsOtpCode },
-    )
-    SubmitButton(R.string.login_mfa_submit, enabled = state.canSubmitCode, busy = state.busy, onClick = viewModel::submitCode)
-    TextButton(onClick = viewModel::cancelMfa, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.login_mfa_cancel))
-    }
-}
-
-@Composable
-private fun SubmitButton(label: Int, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
-    Button(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-        if (busy) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-        } else {
-            Text(stringResource(label))
+        AuthPage(stringResource(R.string.login_title), subtitle = stringResource(R.string.login_subtitle)) {
+            CredentialsForm(state, sessionExpired, showPasskey, actions)
         }
     }
+}
+
+@Composable
+private fun ColumnScope.CredentialsForm(
+    state: LoginUiState,
+    sessionExpired: Boolean,
+    showPasskey: Boolean,
+    actions: LoginActions,
+) {
+    when {
+        state.updateRequired -> MessageBanner(
+            MessageType.WARNING,
+            stringResource(R.string.error_app_update),
+            actionLabel = stringResource(R.string.auth_update_open),
+            onAction = actions.openUpdate,
+        )
+        state.notice != null -> MessageBanner(MessageType.SUCCESS, state.notice.resolve(), onClose = actions.closeNotice)
+        sessionExpired && state.error == null -> MessageBanner(MessageType.INFO, stringResource(R.string.auth_session_expired))
+    }
+    if (state.error != null) MessageBanner(MessageType.ERROR, state.error.resolve())
+    if (state.confirmFirst) MessageBanner(MessageType.INFO, stringResource(R.string.auth_just_registered))
+
+    LabeledTextField(
+        stringResource(R.string.login_email),
+        state.email,
+        actions.onEmail,
+        error = state.emailError?.resolve(),
+        enabled = !state.working,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+        contentType = ContentType.Username + ContentType.EmailAddress,
+    )
+    PasswordField(
+        stringResource(R.string.login_password),
+        state.password,
+        actions.onPassword,
+        error = state.passwordError?.resolve(),
+        enabled = !state.working,
+        keyboardActions = KeyboardActions(onDone = { actions.submit() }),
+    )
+    if (state.customServer) {
+        LabeledTextField(
+            stringResource(R.string.login_server),
+            state.server,
+            actions.onServer,
+            error = state.serverError?.resolve(),
+            hint = stringResource(R.string.login_server_hint),
+            enabled = !state.working,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+        )
+    }
+    PrimaryButton(stringResource(R.string.login_submit), actions.submit, busy = state.busy, enabled = !state.passkeyBusy)
+    if (showPasskey) {
+        SecondaryButton(
+            stringResource(R.string.auth_passkey_sign_in),
+            actions.passkey,
+            enabled = !state.working,
+            icon = R.drawable.ic_passkey,
+        )
+    }
+    TextButton(onClick = actions.forgotPassword, Modifier.fillMaxWidth(), enabled = !state.working) {
+        Text(stringResource(R.string.auth_forgot_link))
+    }
+    if (state.canRegister) {
+        SecondaryText(
+            stringResource(R.string.auth_no_account),
+            Modifier.fillMaxWidth().padding(top = Spacing.xs),
+            textAlign = TextAlign.Center,
+        )
+        SecondaryButton(stringResource(R.string.auth_register), actions.register, enabled = !state.working)
+    }
+    val defaultServer = ServerAddress.displayName(ServerAddress.DEFAULT_API_BASE_URL)
+    TextButton(
+        onClick = if (state.customServer) actions.useDefaultServer else actions.useCustomServer,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = !state.working,
+    ) {
+        Text(
+            if (state.customServer) stringResource(R.string.auth_server_default, defaultServer)
+            else stringResource(R.string.login_server_change),
+        )
+    }
+}
+
+@Composable
+private fun ColumnScope.CodeForm(state: LoginUiState, actions: LoginActions) {
+    CodeField(
+        stringResource(R.string.login_mfa_code),
+        state.code,
+        actions.onCode,
+        error = state.error?.resolve(),
+        enabled = !state.working,
+        onComplete = { actions.submitCode() },
+    )
+    PrimaryButton(
+        stringResource(R.string.login_mfa_submit),
+        actions.submitCode,
+        busy = state.busy,
+        enabled = state.code.length == 6 || state.busy,
+    )
 }

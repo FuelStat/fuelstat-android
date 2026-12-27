@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Kategorien</string>
+    <string name="categories_new">Kategorie anlegen</string>
+    <string name="categories_edit">Kategorie bearbeiten</string>
+    <string name="categories_own">Eigene Kategorie</string>
+    <string name="categories_used">%1$d von %2$d eigenen Kategorien genutzt. Tippe auf eine eigene Kategorie, um sie zu ändern.</string>
+    <string name="categories_plus">Eigene Kategorien gibt es mit Plus.</string>
+    <string name="categories_name">Name</string>
+    <string name="categories_name_hint">Höchstens %1$d Zeichen</string>
+    <string name="categories_group">Kostengruppe</string>
+    <string name="categories_icon">Symbol</string>
+    <string name="categories_color">Farbe</string>
+    <string name="categories_delete">Kategorie löschen</string>
+    <string name="categories_delete_title">%1$s löschen?</string>
+    <string name="categories_delete_text">Die Kategorie steht dann nicht mehr zur Auswahl. Deine Einträge bleiben erhalten.</string>
+    <plurals name="categories_delete_move">
+        <item quantity="one">%1$d Eintrag nutzt diese Kategorie. Wähle, wohin er verschoben wird.</item>
+        <item quantity="other">%1$d Einträge nutzen diese Kategorie. Wähle, wohin sie verschoben werden.</item>
+    </plurals>
+    <string name="categories_delete_confirm">Löschen</string>
+    <string name="categories_move_confirm">Verschieben und löschen</string>
+    <string name="categories_move_to">Verschieben nach</string>
+    <string name="categories_error_name">Gib einen Namen ein.</string>
+    <string name="categories_error_taken">Diesen Namen gibt es schon.</string>
+    <string name="categories_error_limit">Mehr als %1$d eigene Kategorien sind nicht möglich.</string>
+    <!-- Name of the API and the spoken name, separated by a bar. -->
+    <string-array name="categories_icon_names">
+        <item>fa-tag|Etikett</item>
+        <item>fa-receipt|Beleg</item>
+        <item>fa-star|Stern</item>
+        <item>fa-heart|Herz</item>
+        <item>fa-car|Auto</item>
+        <item>fa-car-side|Reifen</item>
+        <item>fa-car-battery|Batterie</item>
+        <item>fa-oil-can|Öl</item>
+        <item>fa-spray-can|Farbe</item>
+        <item>fa-soap|Autowäsche</item>
+        <item>fa-brush|Pinsel</item>
+        <item>fa-key|Schlüssel</item>
+        <item>fa-lock|Schloss</item>
+        <item>fa-shield-alt|Schutzschild</item>
+        <item>fa-file-invoice|Rechnung</item>
+        <item>fa-file-contract|Vertrag</item>
+        <item>fa-money-bill-wave|Geld</item>
+        <item>fa-credit-card|Karte</item>
+        <item>fa-wrench|Schraubenschlüssel</item>
+        <item>fa-tools|Werkzeug</item>
+        <item>fa-screwdriver-wrench|Werkzeug</item>
+        <item>fa-bolt|Blitz</item>
+        <item>fa-plug|Ladesäule</item>
+        <item>fa-lightbulb|Glühbirne</item>
+        <item>fa-music|Musik</item>
+        <item>fa-mobile-screen|Telefon</item>
+        <item>fa-camera|Kamera</item>
+        <item>fa-road|Straße</item>
+        <item>fa-square-parking|Parkplatz</item>
+        <item>fa-suitcase|Koffer</item>
+        <item>fa-snowflake|Schneeflocke</item>
+        <item>fa-gift|Geschenk</item>
+    </string-array>
+    <string-array name="categories_color_names">
+        <item>#0d6efd|Blau</item>
+        <item>#6610f2|Indigo</item>
+        <item>#6f42c1|Violett</item>
+        <item>#d63384|Pink</item>
+        <item>#dc3545|Rot</item>
+        <item>#fd7e14|Orange</item>
+        <item>#ffc107|Gelb</item>
+        <item>#198754|Grün</item>
+        <item>#20c997|Mint</item>
+        <item>#0dcaf0|Türkis</item>
+        <item>#6c757d|Grau</item>
+        <item>#343a40|Dunkelgrau</item>
+    </string-array>
+</resources>

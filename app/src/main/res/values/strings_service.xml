@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_title">Service</string>
+    <string name="service_due_dates">Termine</string>
+    <string name="service_deadlines">Fristen</string>
+    <string name="service_parts">Bauteile</string>
+    <string name="service_own_parts">Eigene Bauteile</string>
+    <string name="service_log_maintenance">Wartung eintragen</string>
+    <string name="service_log_reminder">%1$s eintragen</string>
+    <string name="service_no_due_dates">Keine Termine. Sie ergeben sich aus der Erstzulassung, den Fahrzeugdaten und Ausgaben wie TÜV oder Wartung.</string>
+    <string name="service_empty_title">Noch keine Bauteile erfasst</string>
+    <string name="service_empty_text">Trag bei einer Wartung ein, was gewechselt wurde. Dann siehst du hier Lebensdauer und nächsten Wechsel.</string>
+
+    <string name="service_due_on">fällig am %1$s</string>
+    <string name="service_due_km">fällig bei %1$s</string>
+    <string name="service_due_on_or_km">fällig am %1$s oder bei %2$s</string>
+    <string name="service_estimated_on">geschätzt am %1$s</string>
+    <string name="service_estimated_km">geschätzt bei %1$s</string>
+    <string name="service_estimated_on_or_km">geschätzt am %1$s oder bei %2$s</string>
+    <string name="service_last">zuletzt %1$s</string>
+    <string name="service_last_km">zuletzt %1$s bei %2$s</string>
+    <string name="service_never">noch kein Wechsel erfasst</string>
+    <string name="service_no_date">ohne Datum</string>
+    <string name="service_from_registration">berechnet aus der Erstzulassung</string>
+    <string name="service_from_vehicle">laut Fahrzeugdaten</string>
+    <string name="service_missing_date">Trag den letzten Termin ein, um erinnert zu werden.</string>
+
+    <string name="service_status_ok">in Ordnung</string>
+    <string name="service_status_soon">bald fällig</string>
+    <string name="service_status_overdue">überfällig</string>
+    <string name="service_status_unknown">Datum fehlt</string>
+    <string name="service_due_today">heute fällig</string>
+    <string name="service_due_tomorrow">morgen</string>
+    <string name="service_estimate">ca. %1$s</string>
+    <string name="service_estimate_now">ca. jetzt</string>
+    <plurals name="service_in_days">
+        <item quantity="one">in %1$d Tag</item>
+        <item quantity="other">in %1$d Tagen</item>
+    </plurals>
+    <plurals name="service_in_months">
+        <item quantity="one">in %1$d Monat</item>
+        <item quantity="other">in %1$d Monaten</item>
+    </plurals>
+    <plurals name="service_overdue_days">
+        <item quantity="one">seit %1$d Tag überfällig</item>
+        <item quantity="other">seit %1$d Tagen überfällig</item>
+    </plurals>
+
+    <string name="service_changes">Wechsel</string>
+    <string name="service_known_costs">Bekannte Kosten</string>
+    <string name="service_avg_lifetime">Ø Lebensdauer</string>
+    <string name="service_avg_months">Ø Lebensdauer in Monaten</string>
+    <string name="service_months_unit">Monate</string>
+    <string name="service_next_estimated">Der nächste Wechsel ist aus der bisherigen Lebensdauer geschätzt.</string>
+    <string name="service_next_interval">Der nächste Wechsel folgt aus deinem Intervall.</string>
+    <string name="service_next_unknown">Nach dem zweiten Wechsel lässt sich der nächste schätzen. Du kannst auch ein Intervall festlegen.</string>
+    <string name="service_history">Historie</string>
+    <string name="service_history_limited">Die letzten %1$d von %2$d Wechseln.</string>
+    <string name="service_cost_unknown">Kosten unbekannt</string>
+    <string name="service_part_details">Lebensdauer und Historie</string>
+    <string name="service_log_change">Wechsel eintragen</string>
+
+    <string name="service_interval">Intervall</string>
+    <string name="service_interval_none">nicht festgelegt</string>
+    <string name="service_interval_months">%1$d Monate</string>
+    <string name="service_interval_or">%1$s oder %2$s</string>
+    <string name="service_interval_title">Intervall für %1$s</string>
+    <string name="service_interval_text">Es gilt, was zuerst eintritt. Lass beide Felder leer, um das Intervall zu entfernen.</string>
+    <string name="service_interval_oil">Das Intervall gilt auch in den Fahrzeugdaten.</string>
+    <string name="service_interval_field_months">Intervall (Monate)</string>
+    <string name="service_interval_field_km">Intervall (km)</string>
+    <string name="service_interval_other">Intervall für weiteres Bauteil</string>
+    <string name="service_choose_part">Bauteil</string>
+    <string name="service_error_months">Gib 1 bis 240 Monate ein.</string>
+    <string name="service_error_km">Gib 1.000 bis 1.000.000 km ein.</string>
+    <string name="service_save">Speichern</string>
+
+    <string name="service_own_none">Fehlt ein Bauteil in der Auswahl? Leg es hier an.</string>
+    <string name="service_own_add">Bauteil anlegen</string>
+    <string name="service_own_rename">Bauteil umbenennen</string>
+    <string name="service_own_rename_named">%1$s umbenennen</string>
+    <string name="service_own_delete">%1$s löschen</string>
+    <string name="service_own_name">Name</string>
+    <string name="service_own_delete_title">Bauteil löschen?</string>
+    <string name="service_own_delete_text">%1$s verschwindet von allen Einträgen. Die Einträge bleiben.</string>
+    <string name="service_delete">Löschen</string>
+    <string name="service_error_part_exists">Ein Bauteil mit diesem Namen gibt es schon.</string>
+    <string name="service_error_part_limit">Mehr eigene Bauteile sind nicht möglich.</string>
+    <string name="service_error_name">Gib einen kürzeren Namen ein.</string>
+</resources>

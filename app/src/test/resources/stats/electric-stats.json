@@ -1,0 +1,1 @@
+{"energies":{"electricity":{"unit":"kwh","avgPrice":0.38,"avgConsumption":17.23,"avgMethod":"segments","trend":{"current":19.02,"avgPrev":17.72,"diff":1.3},"minor":false}},"primary":{"metric":"consumption","unit":"kwh","value":17.23},"currentOdo":40981}

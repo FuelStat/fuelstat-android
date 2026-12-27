@@ -1,0 +1,70 @@
+{
+ "currentOdo": 63492,
+ "missingOdometer": 1,
+ "distance": {
+  "km": 15292,
+  "since": "purchase"
+ },
+ "avgPricePerLiter": 1.742,
+ "avgConsumption": 6.09,
+ "segments": [
+  {
+   "full_id": "68a45589-5c96-4938-9201-97f8fa67f6e5",
+   "full_at": "2026-12-15T17:00:00.000Z",
+   "unit": "l",
+   "energy": "petrol",
+   "km": 1224,
+   "liters_segment": 60.23,
+   "l_per_100km": 4.92,
+   "method": "full"
+  },
+  {
+   "full_id": "cda9b4b9-304e-40ba-94eb-8d8d991933a3",
+   "full_at": "2026-11-11T06:00:00.000Z",
+   "unit": "l",
+   "energy": "petrol",
+   "km": 612,
+   "liters_segment": 40.37,
+   "l_per_100km": 6.6,
+   "method": "full"
+  }
+ ],
+ "trend": {
+  "current": 4.92,
+  "avgPrev": 6.58,
+  "diff": -1.66
+ },
+ "units": {
+  "l": {
+   "avgPrice": 1.742,
+   "avgConsumption": 6.09,
+   "avgMethod": "segments",
+   "trend": {
+    "current": 4.92,
+    "avgPrev": 6.58,
+    "diff": -1.66
+   },
+   "minor": false,
+   "energy": "petrol"
+  }
+ },
+ "energies": {
+  "petrol": {
+   "unit": "l",
+   "avgPrice": 1.742,
+   "avgConsumption": 6.09,
+   "avgMethod": "segments",
+   "trend": {
+    "current": 4.92,
+    "avgPrev": 6.58,
+    "diff": -1.66
+   },
+   "minor": false
+  }
+ },
+ "primary": {
+  "metric": "consumption",
+  "unit": "l",
+  "value": 6.09
+ }
+}
