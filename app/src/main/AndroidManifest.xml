@@ -31,10 +31,29 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Links from confirmation and reset mails; verified with /.well-known/assetlinks.json of the server. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="biazu.de" />
+                <data android:path="/pages/email_bestaetigen.php" />
+                <data android:path="/pages/passwort_zuruecksetzen.php" />
+            </intent-filter>
+            <!-- Own schemes: hand-over from the web page (also of self-hosted servers), widgets and shortcuts. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="fuelstat" />
+                <data android:scheme="biazu" />
             </intent-filter>
         </activity>
 
