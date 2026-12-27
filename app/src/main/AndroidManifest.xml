@@ -28,7 +28,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Hands files from the cache (photos, exports) to the camera and the share sheet. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

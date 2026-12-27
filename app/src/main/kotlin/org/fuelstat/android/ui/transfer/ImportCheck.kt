@@ -56,7 +56,7 @@ internal suspend fun checkImport(plan: ImportPlan, send: suspend (ImportBatch) -
 }
 
 /** Some checks of the API name one row per request; a file that is wrong throughout must not send thousands of them. */
-private const val MAX_FAILURES = 30
+private const val MAX_FAILURES = 10
 
 internal fun ImportBatch.without(lines: Set<Int>): ImportBatch {
     val keptFillups = fillups.zip(fillupLines).filter { it.second !in lines }

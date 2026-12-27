@@ -48,6 +48,7 @@
     <string name="transfer_pdf_amount">Menge</string>
     <string name="transfer_pdf_cost">Kosten</string>
     <string name="transfer_pdf_consumption">Ø Verbrauch</string>
+    <string name="transfer_pdf_entry_consumption">Verbrauch</string>
     <string name="transfer_pdf_co2">CO₂</string>
     <string name="transfer_pdf_by_group">Kosten nach Kostengruppe</string>
     <string name="transfer_pdf_group">Gruppe</string>

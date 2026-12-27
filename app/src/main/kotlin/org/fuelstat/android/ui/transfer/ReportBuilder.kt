@@ -253,7 +253,7 @@ class ReportBuilder(private val data: ReportData, private val today: LocalDate, 
             listOf(
                 left(R.string.transfer_pdf_date, 1.25f), left(R.string.transfer_pdf_category, 1.5f),
                 right(R.string.transfer_pdf_odometer, 1f), right(R.string.transfer_pdf_amount, 1.2f),
-                right(R.string.transfer_pdf_consumption, 1.6f), right(R.string.transfer_pdf_cost, 1.3f),
+                right(R.string.transfer_pdf_entry_consumption, 1.6f), right(R.string.transfer_pdf_cost, 1.3f),
                 left(R.string.transfer_pdf_place, 2.6f),
             ),
             entries.map { entry ->

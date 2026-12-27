@@ -16,7 +16,7 @@
         <item quantity="other">%1$d Fahrten</item>
     </plurals>
     <string name="trips_estimated_cost">ca. %1$s</string>
-    <string name="trips_cost_hint">Kosten geschätzt: %1$s je Kilometer mal Strecke.</string>
+    <string name="trips_cost_hint">Kosten geschätzt: %1$s mal Strecke.</string>
     <string name="trips_km_per_month">Kilometer je Monat</string>
     <string name="trips_route">%1$s nach %2$s</string>
     <string name="trips_hint">Die Liste dient deiner eigenen Übersicht. Sie ist kein vom Finanzamt anerkanntes Fahrtenbuch.</string>
