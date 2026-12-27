@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -57,6 +59,22 @@ android {
     }
 }
 
+// Robolectric would download its Android image inside the test process, without a timeout, and hang the build when
+// Maven Central is slow. Gradle fetches it instead (with retries and its cache), and Robolectric runs offline.
+val robolectricAndroid: Configuration by configurations.creating { isTransitive = false }
+val robolectricImages by tasks.registering(Sync::class) {
+    from(robolectricAndroid)
+    into(layout.buildDirectory.dir("robolectric"))
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(robolectricImages)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric").get().asFile.path)
+    timeout = Duration.ofMinutes(15)
+    // Names the test that hangs when the build is cancelled.
+    if (providers.environmentVariable("CI").isPresent) testLogging { events("started", "failed") }
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
@@ -95,6 +113,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.robolectric)
+    robolectricAndroid(libs.robolectric.android.all)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(platform(libs.androidx.compose.bom))
