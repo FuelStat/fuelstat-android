@@ -100,7 +100,7 @@ internal fun CategoriesContent(
         onBack = onBack,
         floatingActionButton = {
             if (catalog?.custom?.canCreate == true) {
-                FloatingActionButton(onClick = onNew) {
+                FloatingActionButton(onNew, containerColor = MaterialTheme.colorScheme.primary) {
                     Icon(painterResource(R.drawable.ic_add), stringResource(R.string.categories_new))
                 }
             }

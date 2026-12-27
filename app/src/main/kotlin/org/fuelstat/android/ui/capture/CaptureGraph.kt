@@ -8,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,7 +60,7 @@ fun CaptureFab(container: AppContainer, nav: NavController, modifier: Modifier =
     var open by rememberSaveable { mutableStateOf(false) }
     val current = vehicle ?: return
     if (!current.canAddEntries) return
-    FloatingActionButton(onClick = { open = true }, modifier = modifier) {
+    FloatingActionButton({ open = true }, modifier, containerColor = MaterialTheme.colorScheme.primary) {
         Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.action_add_entry))
     }
     if (!open) return
