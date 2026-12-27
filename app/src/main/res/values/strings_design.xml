@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_empty_value">–</string>
+    <string name="design_empty_value_spoken">keine Angabe</string>
+    <string name="design_retry">Erneut versuchen</string>
+    <string name="design_error_title">Das hat nicht geklappt</string>
+    <string name="design_close">Schließen</string>
+    <string name="design_back">Zurück</string>
+    <string name="design_cancel">Abbrechen</string>
+    <string name="design_ok">OK</string>
+    <string name="design_clear">Leeren</string>
+    <string name="design_busy">Bitte warten</string>
+    <string name="design_show_password">Passwort anzeigen</string>
+    <string name="design_hide_password">Passwort verbergen</string>
+    <string name="design_date">Datum</string>
+    <string name="design_time">Uhrzeit</string>
+    <string name="design_vehicle_switch">Fahrzeug wechseln</string>
+    <string name="design_vehicle_choose">Fahrzeug wählen</string>
+    <string name="design_vehicle_manage">Fahrzeuge verwalten</string>
+    <string name="design_expanded">aufgeklappt</string>
+    <string name="design_collapsed">zugeklappt</string>
+    <string name="design_offline_as_of">Stand von %1$s</string>
+    <string name="design_chart_values">Werte als Liste</string>
+    <string name="design_chart_hint">Tippe auf das Diagramm, um Werte zu sehen</string>
+    <string name="design_message_success">Erfolg</string>
+    <string name="design_message_warning">Warnung</string>
+    <string name="design_message_error">Fehler</string>
+    <string name="design_message_info">Hinweis</string>
+</resources>
