@@ -24,6 +24,9 @@ updates:
         patterns:
           - "org.jetbrains.kotlin*"
           - "org.jetbrains.kotlinx*"
+    ignore:
+      # Belongs to the Robolectric version and the SDK in robolectric.properties; changed by hand together with them.
+      - dependency-name: "org.robolectric:android-all-instrumented"
 
   # GitHub Actions dependencies
   - package-ecosystem: "github-actions"
