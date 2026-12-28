@@ -4,7 +4,7 @@ Native Android app for Fuelstat (Kotlin, Jetpack Compose). The backend and the
 web app live in [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the
 iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
 
-**Status: early development (0.2.0, test version).** Most areas of the web app
+**Status: early development (0.2.1, test version).** Most areas of the web app
 are built, see "Current state" in the README. The stack is
 described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-android/issues/7).
 
@@ -72,13 +72,14 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   asking first** – they wait for the decision in
   [#38](https://github.com/FuelStat/fuelstat-android/issues/38), and the
   FOSS-friendly build depends on it.
-- **Do not rename the `applicationId` (`org.fuelstat.android`) on your own.** It
-  cannot change after the first Google Play upload (see #38). The name shown to
-  users is **Biazu**.
+- **Do not rename the `applicationId` (`de.biazu.app`, since 0.2.1).** It must
+  not change again after the first Google Play upload (see #38), and before that
+  only when the maintainer decides so. `namespace` and the Kotlin packages stay
+  `org.fuelstat.android` (internal only). The name shown to users is **Biazu**.
 
 ## Project layout
 
-- `app/` – Android app (package `org.fuelstat.android`): `data/` (session,
+- `app/` – Android app (Kotlin package `org.fuelstat.android`): `data/` (session,
   account and vehicle state, settings, entry writer, `offline/`), `design/`
   (theme, tokens, shared components, charts), `ui/` (screens and ViewModels, one
   package per area), `reminders/`, `widget/`, `shortcuts/`, `location/`, `lock/`

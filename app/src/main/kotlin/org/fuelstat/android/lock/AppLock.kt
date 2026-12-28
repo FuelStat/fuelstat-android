@@ -2,11 +2,9 @@ package org.fuelstat.android.lock
 
 import androidx.glance.appwidget.updateAll
 import android.app.KeyguardManager
-import android.os.Build
 import android.os.SystemClock
 import android.view.WindowManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
-import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
 import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.biometric.BiometricPrompt
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -148,12 +146,10 @@ class AppLock(private val activity: FragmentActivity, container: AppContainer) {
             LockPurpose.TURN_ON -> R.string.account_lock_prompt_on
             LockPurpose.TURN_OFF -> R.string.account_lock_prompt_off
         }
-        // Android 8 to 10 cannot combine the strong class with the device PIN.
-        val biometric = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) BIOMETRIC_STRONG else BIOMETRIC_WEAK
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
                 .setTitle(activity.getString(title))
-                .setAllowedAuthenticators(biometric or DEVICE_CREDENTIAL)
+                .setAllowedAuthenticators(BIOMETRIC_STRONG or DEVICE_CREDENTIAL)
                 .build(),
         )
     }

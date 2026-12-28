@@ -236,6 +236,12 @@
     <string name="account_license_apache">%1$s · Apache License 2.0</string>
 
     <!-- Release notes -->
+    <string-array name="account_notes_0_2_1">
+        <item>Für Android ist diese Version eine neue App und kein Update. Melde dich hier neu an</item>
+        <item>Öffne die alte Biazu-App noch einmal mit Internetverbindung, bevor du sie entfernst. Dann werden Einträge gesendet, die noch warten. Was schon auf dem Server ist, bleibt erhalten</item>
+        <item>Richte App-Sperre, Widgets und Verknüpfungen auf dem Startbildschirm neu ein</item>
+        <item>Die App braucht jetzt mindestens Android 11</item>
+    </string-array>
     <string-array name="account_notes_0_2_0">
         <item>Tanken, Laden, Ausgaben, Kilometerstände und Fahrten erfassen, ansehen und ändern</item>
         <item>Statistik mit Verbrauch, Kosten und Diagrammen</item>

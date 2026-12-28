@@ -21,13 +21,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.fuelstat.android"
-        minSdk = 26
+        applicationId = "de.biazu.app"
+        minSdk = 30
         targetSdk = 37
         // versionName is what users see (SemVer, 0.x during the beta); versionCode must grow with every
         // build that leaves a developer's machine. See CLAUDE.md, "Release process".
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
 
     signingConfigs {
