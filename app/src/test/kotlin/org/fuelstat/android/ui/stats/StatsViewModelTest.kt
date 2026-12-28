@@ -125,7 +125,8 @@ class StatsViewModelTest {
         failing = null
         model.saveBudget(BudgetInput(100.0, mapOf("fix" to 20.0)))
         model.await { it.budgetForm == null }
-        assertEquals(1, changes.version.value)
+        // Reported right after the form closes, on the thread of the response
+        runBlocking { withTimeout(10_000) { changes.version.first { it == 1 } } }
         assertEquals(2, requests.count { it == "PUT vehicles/golf/budget" })
     }
 }

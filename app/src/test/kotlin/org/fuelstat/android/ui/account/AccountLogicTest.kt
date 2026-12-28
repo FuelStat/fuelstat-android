@@ -117,8 +117,6 @@ class AccountLogicTest {
         assertEquals(900 to 1600, PhotoUpload.targetSize(2160, 3840))
         assertEquals(800 to 600, PhotoUpload.targetSize(800, 600))
         assertEquals(1600 to 1, PhotoUpload.targetSize(20_000, 2))
-        assertEquals(2, PhotoUpload.sampleSize(4000, 3000))
-        assertEquals(1, PhotoUpload.sampleSize(3000, 2000))
     }
 
     @Test

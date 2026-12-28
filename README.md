@@ -9,7 +9,7 @@ dates, a trip logbook and sharing vehicles with other accounts.
 
 ## Status
 
-**Early development – test version 0.2.0.** APKs for testers are on the
+**Early development – test version 0.2.1.** APKs for testers are on the
 [releases page](https://github.com/FuelStat/fuelstat-android/releases). The plan is tracked in
 [FuelStat/fuelstat#147](https://github.com/FuelStat/fuelstat/issues/147); the feature
 list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadmap" below.
@@ -33,7 +33,7 @@ the server (FuelStat/fuelstat#194). Manual test steps are in [`docs/testing/`](d
 ## Tech stack
 
 - Kotlin, Jetpack Compose, Material 3 (dynamic colour off, brand colours)
-- minSdk 26 (Android 8.0), compileSdk 37.2, targetSdk 37
+- minSdk 30 (Android 11), compileSdk 37.2, targetSdk 37
 - Gradle Kotlin DSL with a version catalog (`gradle/libs.versions.toml`),
   Android Gradle Plugin 9 (built-in Kotlin)
 - Networking: OkHttp + kotlinx.serialization in the plain Kotlin module
@@ -94,7 +94,7 @@ Requirements:
 - A Fuelstat account (hosted or self-hosted)
 
 Open the project folder in Android Studio and run the `app` configuration, or
-from the command line (debug builds install as `org.fuelstat.android.debug`,
+from the command line (debug builds install as `de.biazu.app.debug`,
 next to a release build):
 
 ```sh

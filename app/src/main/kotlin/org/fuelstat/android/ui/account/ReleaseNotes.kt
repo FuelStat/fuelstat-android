@@ -44,6 +44,7 @@ import org.fuelstat.core.ServerAddress
 internal data class ReleaseNote(val version: String, @param:ArrayRes val items: Int)
 
 internal val RELEASE_NOTES = listOf(
+    ReleaseNote("0.2.1", R.array.account_notes_0_2_1),
     ReleaseNote("0.2.0", R.array.account_notes_0_2_0),
     ReleaseNote("0.1.0", R.array.account_notes_0_1_0),
 )
