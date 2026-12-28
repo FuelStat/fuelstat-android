@@ -128,7 +128,9 @@ the iOS app.
   tagged and deployed first – check `GET /api/v1/health` – and the release
   notes say so. Raising `apps.android.minimum_version` in `/health` is an
   operator setting, not part of an app release.
-- Signing keys never go into the repository.
+- Signing keys never go into the repository. The release key and
+  `keystore.properties` exist only on the maintainer's machine; agents do not
+  read, print or copy them.
 
 Steps:
 
@@ -148,7 +150,8 @@ Steps:
 4. **Merge** the PR.
 5. **Tag** the merged `main` and create the GitHub release (no workflow yet –
    create it on GitHub from the tag, notes = what changed for users, marked
-   as pre-release while `0.x`):
+   as pre-release while `0.x`, with the signed release APK attached; see
+   "Release signing" in the README):
 
    ```sh
    git tag -a vX.Y.Z -m "Fuelstat Android X.Y.Z"

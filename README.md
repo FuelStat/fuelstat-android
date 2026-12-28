@@ -101,6 +101,28 @@ next to a release build):
 ./gradlew lint
 ```
 
+### Release signing
+
+`./gradlew assembleRelease` signs the APK if there is a `keystore.properties`
+in the project folder; otherwise the APK stays unsigned and cannot be
+installed. The file and the key stay on the maintainer's machine, Git ignores
+the file:
+
+```properties
+storeFile=/absolute/path/outside/the/repository/biazu-release.jks
+storePassword=…
+keyAlias=biazu
+```
+
+Create the key once (`keytool` is part of the JDK) and keep a backup of the
+key and its password. Without them, installed apps cannot be updated any more:
+
+```sh
+keytool -genkeypair -keystore biazu-release.jks -alias biazu -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Biazu"
+```
+
+The result is `app/build/outputs/apk/release/app-release.apk`.
+
 Rules for contributors and AI agents are in [`CLAUDE.md`](CLAUDE.md); the
 shared design is in
 [FuelStat/fuelstat `docs/design.md`](https://github.com/FuelStat/fuelstat/blob/main/docs/design.md),
