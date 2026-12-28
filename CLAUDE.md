@@ -4,7 +4,7 @@ Native Android app for Fuelstat (Kotlin, Jetpack Compose). The backend and the
 web app live in [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the
 iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
 
-**Status: early development (0.2.0, unreleased).** Most areas of the web app
+**Status: early development (0.2.0, test version).** Most areas of the web app
 are built, see "Current state" in the README. The stack is
 described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-android/issues/7).
 
