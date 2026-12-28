@@ -21,7 +21,7 @@ coil = "3.7.0"
 zxing = "3.6.0"
 robolectric = "4.18.1"
 # Android image for the SDK in app/src/test/resources/robolectric.properties; belongs to the Robolectric version.
-robolectricAndroidAll = "16-robolectric-13921718-2-i7"
+robolectricAndroidAll = "17-robolectric-16653203-i7"
 roborazzi = "1.84.0"
 junit = "4.13.2"
 
