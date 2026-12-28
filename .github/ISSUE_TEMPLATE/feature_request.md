@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest an idea or improvement for the Fuelstat Android app
+about: Suggest an idea or improvement for the Biazu Android app
 title: "[Feature]: "
 labels: enhancement
 assignees: ""

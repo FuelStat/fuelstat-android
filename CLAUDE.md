@@ -1,8 +1,8 @@
-# Fuelstat Android – notes for Claude and other agents
+# Biazu Android – notes for Claude and other agents
 
-Native Android app for Fuelstat (Kotlin, Jetpack Compose). The backend and the
-web app live in [FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the
-iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
+Native Android app for Biazu, formerly Fuelstat (Kotlin, Jetpack Compose). The
+repositories keep the old name. The backend and the web app live in
+[FuelStat/fuelstat](https://github.com/FuelStat/fuelstat), the iOS app in [FuelStat/fuelstat-ios](https://github.com/FuelStat/fuelstat-ios).
 
 **Status: early development (0.2.1, test version).** Most areas of the web app
 are built, see "Current state" in the README. The stack is
@@ -17,8 +17,8 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   Read #7 before starting a feature; tick items off there and link the issue or
   PR when done. If the web app gains a feature, add it to #7 (and to the iOS
   list).
-- **Planning: one milestone per app version in this repo** (`0.1.0 - MVP`
-  … `1.0.0 - Google Play Store`, plus `Later`), see the README section
+- **Planning: one milestone per app version in this repo** (`0.3.0 - Closed Test`,
+  `1.0.0 - Google Play Store`, plus `Later`), see the README section
   "Roadmap". Every open issue has a milestone; new issues get one when they are
   created. The milestones have no dates yet.
 - Backend prerequisites stay in FuelStat/fuelstat, in a dated backend
@@ -26,8 +26,7 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   named in the app issue ("Benötigt: FuelStat/fuelstat#…"). The Android app is
   tracked in FuelStat/fuelstat#147 (milestone "Later"); once dates exist, hang
   the app issues there as sub-issues like the iOS ones under #116 and keep the
-  schedule current. Open backend items today: FuelStat/fuelstat#193 (push), FuelStat/fuelstat#194
-  (`assetlinks.json`).
+  schedule current. Open backend items today: FuelStat/fuelstat#193 (push).
 
 ## Rules
 
@@ -155,15 +154,15 @@ Steps:
    "Release signing" in the README):
 
    ```sh
-   git tag -a vX.Y.Z -m "Fuelstat Android X.Y.Z"
+   git tag -a vX.Y.Z -m "Biazu Android X.Y.Z"
    git push origin vX.Y.Z
    ```
 
-6. **Distribute:** until the decision in #38, only as a debug or self-signed
+6. **Distribute:** until the closed test on Google Play (#49), only as a debug or self-signed
    APK from the GitHub release or the CI artifact, installed by hand. Play
-   testing tracks and the Play Store need the Google Play developer account
-   (new personal accounts must run a closed test with 12 testers for 14 days
-   first), see #38 and #49.
+   testing tracks and the Play Store use the maintainer's personal developer
+   account, which must run a closed test with 12 testers for 14 days first,
+   see #49.
 
 **Remind the maintainer** at the end of a task when merged changes are not yet
 in a tagged release, when a release PR is merged but its tag is missing, or
