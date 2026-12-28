@@ -1,4 +1,5 @@
 import java.time.Duration
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -7,6 +8,11 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.roborazzi)
 }
+
+// The release key exists only on the maintainer's machine; see "Release signing" in the README. Without the file (CI,
+// other developers) the release build works as well, but stays unsigned.
+val signingProperties: Properties? = providers.fileContents(rootProject.layout.projectDirectory.file("keystore.properties"))
+    .asText.orNull?.let { text -> Properties().apply { load(text.reader()) } }
 
 android {
     namespace = "org.fuelstat.android"
@@ -24,8 +30,23 @@ android {
         versionName = "0.2.0"
     }
 
+    signingConfigs {
+        signingProperties?.let { properties ->
+            fun value(name: String) = properties.getProperty(name)?.takeIf { it.isNotBlank() }
+                ?: throw GradleException("keystore.properties: $name is missing")
+            create("release") {
+                storeFile = rootProject.file(value("storeFile"))
+                storePassword = value("storePassword")
+                keyAlias = value("keyAlias")
+                // A PKCS12 keystore, the default of keytool, has one password for both
+                keyPassword = value("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

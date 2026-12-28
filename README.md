@@ -9,7 +9,8 @@ dates, a trip logbook and sharing vehicles with other accounts.
 
 ## Status
 
-**Early development – version 0.2.0, not released yet.** The plan is tracked in
+**Early development – test version 0.2.0.** APKs for testers are on the
+[releases page](https://github.com/FuelStat/fuelstat-android/releases). The plan is tracked in
 [FuelStat/fuelstat#147](https://github.com/FuelStat/fuelstat/issues/147); the feature
 list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadmap" below.
 
@@ -26,7 +27,8 @@ list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadma
 - Light and dark theme, German UI
 
 Not yet: push, camera recognition, vehicle comparison, offline editing,
-Android Auto, Play Store. Manual test steps are in [`docs/testing/`](docs/testing).
+Android Auto, Play Store. Passkeys and links from mails need `assetlinks.json` on
+the server (FuelStat/fuelstat#194). Manual test steps are in [`docs/testing/`](docs/testing).
 
 ## Tech stack
 
@@ -100,6 +102,28 @@ next to a release build):
 ./gradlew test
 ./gradlew lint
 ```
+
+### Release signing
+
+`./gradlew assembleRelease` signs the APK if there is a `keystore.properties`
+in the project folder; otherwise the APK stays unsigned and cannot be
+installed. The file and the key stay on the maintainer's machine, Git ignores
+the file:
+
+```properties
+storeFile=/absolute/path/outside/the/repository/biazu-release.jks
+storePassword=…
+keyAlias=biazu
+```
+
+Create the key once (`keytool` is part of the JDK) and keep a backup of the
+key and its password. Without them, installed apps cannot be updated any more:
+
+```sh
+keytool -genkeypair -keystore biazu-release.jks -alias biazu -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Biazu"
+```
+
+The result is `app/build/outputs/apk/release/app-release.apk`.
 
 Rules for contributors and AI agents are in [`CLAUDE.md`](CLAUDE.md); the
 shared design is in

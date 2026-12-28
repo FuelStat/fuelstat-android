@@ -241,7 +241,10 @@
         <item>Statistik mit Verbrauch, Kosten und Diagrammen</item>
         <item>Fahrzeuge anlegen, teilen und archivieren</item>
         <item>Service mit fälligen Terminen und Erinnerungen</item>
-        <item>Konto verwalten: Profilbild, Passwort, Zwei-Faktor-Anmeldung, Passkeys und angemeldete Geräte</item>
+        <item>Neue Einträge auch ohne Netz erfassen</item>
+        <item>Einträge importieren und exportieren, Bericht als PDF</item>
+        <item>Widget für den Startbildschirm und Schnelleinstellungen-Kachel</item>
+        <item>Konto verwalten: Profilbild, Passwort, Zwei-Faktor-Anmeldung und angemeldete Geräte</item>
         <item>App-Sperre mit Fingerabdruck, Gesicht oder Geräte-PIN</item>
         <item>Darstellung hell, dunkel oder wie das System</item>
     </string-array>
