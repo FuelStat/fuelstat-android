@@ -47,11 +47,12 @@ internal val categoryCatalog = CategoryCatalog(
     ),
 )
 
-/** Answers from memory; [failure] is thrown by the next saving call. */
+/** Answers from memory; [failure] is thrown by the next saving call, [loadFailure] by the next loading of an entry. */
 internal class FakeCaptureGateway(var vehicle: Vehicle? = golf) : CaptureGateway {
     val created = mutableListOf<Pair<String, Any>>()
     val updated = mutableListOf<Triple<String, Any, String?>>()
     var failure: Exception? = null
+    var loadFailure: Exception? = null
     var result: (String) -> SaveResult = { SaveResult.Saved(it, emptyList()) }
     var updateWarnings = emptyList<OdometerWarning>()
     var fillup = Fillup("f1", amount = 40.0, totalCostEur = 68.0, filledAt = "2026-12-20T08:00:00Z", updatedAt = "u1", fuel = "super_e10", odometerKm = 1000)
@@ -73,7 +74,7 @@ internal class FakeCaptureGateway(var vehicle: Vehicle? = golf) : CaptureGateway
 
     override suspend fun allowedPurposes(vehicleId: String) = listOf(TripPurpose.PRIVATE, TripPurpose.BUSINESS)
     override suspend fun fillup(id: String) = fillup.copy(id = id)
-    override suspend fun entry(id: String) = entry.copy(id = id)
+    override suspend fun entry(id: String) = loadFailure?.let { loadFailure = null; throw it } ?: entry.copy(id = id)
     override suspend fun trip(id: String) = trip.copy(id = id)
 
     private fun create(id: String, fields: Any): SaveResult {

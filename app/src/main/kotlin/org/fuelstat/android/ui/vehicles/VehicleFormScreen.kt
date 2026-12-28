@@ -329,7 +329,7 @@ fun VehicleFormScreen(state: VehicleFormState, actions: VehicleFormActions) {
                 }
             }
             state.error != null -> { { MessageBanner(MessageType.ERROR, state.error.resolve()) } }
-            state.reloaded -> { { MessageBanner(MessageType.INFO, stringResource(R.string.vehicles_reloaded)) } }
+            state.reloaded -> { { MessageBanner(MessageType.INFO, stringResource(R.string.form_reloaded)) } }
             else -> null
         },
     ) {

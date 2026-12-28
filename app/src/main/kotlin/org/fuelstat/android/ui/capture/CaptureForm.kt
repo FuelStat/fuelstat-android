@@ -104,6 +104,46 @@ data class CaptureForm(
         return named.withAmount(FillupAmounts.Field.PRICE_PER_UNIT, formatInput(pricePerUnit, 3, 3), unit)
     }
 
+    /**
+     * This input on top of [fresh], the entry as another device stored it: what differs from [baseline] stays, the
+     * rest is taken from [fresh]. Values that only make sense together stay together.
+     */
+    fun rebasedOn(fresh: CaptureForm, baseline: CaptureForm): CaptureForm {
+        fun <T> kept(value: (CaptureForm) -> T): T = value(if (value(this) != value(baseline)) this else fresh)
+        val odometer = kept { it.odometer to it.odometerEstimated }
+        val amounts = kept { listOf(it.amount, it.price, it.total) to it.entered }
+        val start = kept { Triple(it.byDistance, it.odometerStart, it.distance) }
+        return CaptureForm(
+            at = kept { it.at },
+            odometer = odometer.first,
+            odometerEstimated = odometer.second,
+            amount = amounts.first[0],
+            price = amounts.first[1],
+            total = amounts.first[2],
+            entered = amounts.second,
+            fuel = kept { it.fuel },
+            station = kept { it.station },
+            isFull = kept { it.isFull },
+            skipPrevious = kept { it.skipPrevious },
+            chargeType = kept { it.chargeType },
+            socBefore = kept { it.socBefore },
+            socAfter = kept { it.socAfter },
+            chargeMinutes = kept { it.chargeMinutes },
+            category = kept { it.category },
+            cost = kept { it.cost },
+            vendor = kept { it.vendor },
+            description = kept { it.description },
+            parts = kept { it.parts },
+            byDistance = start.first,
+            odometerStart = start.second,
+            distance = start.third,
+            endedAt = kept { it.endedAt },
+            from = kept { it.from },
+            to = kept { it.to },
+            purpose = kept { it.purpose },
+        )
+    }
+
     companion object {
         fun empty(now: LocalDateTime) = CaptureForm(at = now.truncatedTo(ChronoUnit.MINUTES).toString())
     }
