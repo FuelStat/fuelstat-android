@@ -1,5 +1,6 @@
 package org.fuelstat.android.ui.nav
 
+import androidx.annotation.Keep
 import kotlinx.serialization.Serializable
 
 // All destinations of the signed-in app (shared design document, section 7). Areas navigate to each other only
@@ -32,6 +33,8 @@ import kotlinx.serialization.Serializable
     val part: String? = null,
 )
 
+// Navigation looks the enum up by its class name, which R8 would otherwise change (crash in release builds only).
+@Keep
 @Serializable enum class CaptureKind { FUEL, CHARGE, EXPENSE, ODOMETER, TRIP }
 
 @Serializable data class ServiceRoute(val vehicleId: String)
