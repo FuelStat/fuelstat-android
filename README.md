@@ -27,8 +27,8 @@ list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadma
 - Light and dark theme, German UI
 
 Not yet: push, camera recognition, vehicle comparison, offline editing,
-Android Auto, Play Store. Passkeys and links from mails need `assetlinks.json` on
-the server (FuelStat/fuelstat#194). Manual test steps are in [`docs/testing/`](docs/testing).
+Android Auto, Play Store. Links from mails open
+the app on biazu.de since 0.2.1; signing in with a passkey there is not tested yet. Manual test steps are in [`docs/testing/`](docs/testing).
 
 ## Tech stack
 

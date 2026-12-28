@@ -26,8 +26,7 @@ described in the README, the plan in [#7](https://github.com/FuelStat/fuelstat-a
   named in the app issue ("Benötigt: FuelStat/fuelstat#…"). The Android app is
   tracked in FuelStat/fuelstat#147 (milestone "Later"); once dates exist, hang
   the app issues there as sub-issues like the iOS ones under #116 and keep the
-  schedule current. Open backend items today: FuelStat/fuelstat#193 (push), FuelStat/fuelstat#194
-  (`assetlinks.json`).
+  schedule current. Open backend items today: FuelStat/fuelstat#193 (push).
 
 ## Rules
 
