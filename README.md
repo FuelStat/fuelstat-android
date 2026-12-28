@@ -1,9 +1,9 @@
-# Fuelstat Android
+# Biazu Android
 
-Native Android application for **Biazu**, the service built from the
-open-source project Fuelstat.
+Native Android application for **Biazu** (formerly Fuelstat; the repositories
+keep the old name).
 
-Fuelstat is an open-source vehicle companion for any powertrain: fuel-ups and
+Biazu is an open-source vehicle companion for any powertrain: fuel-ups and
 charging sessions, consumption, expenses and total cost, maintenance and due
 dates, a trip logbook and sharing vehicles with other accounts.
 
@@ -27,8 +27,9 @@ list is [#7](https://github.com/FuelStat/fuelstat-android/issues/7), see "Roadma
 - Light and dark theme, German UI
 
 Not yet: push, camera recognition, vehicle comparison, offline editing,
-Android Auto, Play Store. Links from mails open
-the app on biazu.de since 0.2.1; signing in with a passkey there is not tested yet. Manual test steps are in [`docs/testing/`](docs/testing).
+Android Auto, Play Store. Since 0.2.1, links from mails open the app and signing
+in with a passkey works on biazu.de (passkeys need Android 14). Manual test
+steps are in [`docs/testing/`](docs/testing).
 
 ## Tech stack
 
@@ -49,7 +50,7 @@ the app on biazu.de since 0.2.1; signing in with a passkey there is not tested y
 
 ## Backend
 
-The app uses the Fuelstat REST API – the same API as the web app and the iOS
+The app uses the Biazu REST API – the same API as the web app and the iOS
 app. Default server `https://biazu.de/api/v1`; self-hosted servers can be
 entered on the sign-in screen.
 
@@ -71,18 +72,16 @@ have no dates yet.
 
 | Version | Focus |
 |---|---|
-| [0.1.0 - MVP](https://github.com/FuelStat/fuelstat-android/milestone/1) | Everyday core: device session, vehicles, fill-ups, entries, start screen with due dates |
-| [0.2.0 - Foundation](https://github.com/FuelStat/fuelstat-android/milestone/2) | Sign-in and account complete (registration, 2FA, devices, delete account), imprint and privacy, test checklist |
-| [0.3.0 - Capture](https://github.com/FuelStat/fuelstat-android/milestone/3) | Record everything online: charging, expenses, odometer, logbook, editing, search, archive, App Links |
-| [0.4.0 - Insights & Reminders](https://github.com/FuelStat/fuelstat-android/milestone/4) | Statistics, costs, total cost of ownership, service history, local reminders, plan, onboarding, sharing |
-| [0.5.0 - Native](https://github.com/FuelStat/fuelstat-android/milestone/5) | More than the web: offline, app lock, shortcuts, Gemini/Assistant, large screens, Google Play decisions |
-| [0.6.0 - Glance](https://github.com/FuelStat/fuelstat-android/milestone/6) | Widgets, camera recognition, export and report, Android Auto |
-| [1.0.0 - Google Play Store](https://github.com/FuelStat/fuelstat-android/milestone/7) | Parity with the web app: CSV import, push, passkeys, comparison, budget, admin; quality review and Play release |
-| [Later](https://github.com/FuelStat/fuelstat-android/milestone/8) | Live trips, Wear OS, Play Billing, AppConfig, Android Automotive OS, UI tests, documents, fleet |
+| [0.3.0 - Closed Test](https://github.com/FuelStat/fuelstat-android/milestone/3) | Small remaining items in statistics, reminders, plan, widgets, CSV import, budget and admin area; the closed test on Google Play starts with this version |
+| [1.0.0 - Google Play Store](https://github.com/FuelStat/fuelstat-android/milestone/7) | Large screens and platform polish, quality review, Play release |
+| [Later](https://github.com/FuelStat/fuelstat-android/milestone/8) | Push, vehicle comparison, Gemini/Assistant, camera recognition, Android Auto, live trips, Wear OS, Play Billing, AppConfig, Android Automotive OS, UI tests, documents, fleet |
+
+The milestones 0.1.0, 0.2.0 and 0.4.0 to 0.6.0 are closed: most of their
+features were already part of version 0.2.0.
 
 Guideline: first a complete, reliable app for everyday use, then what only a
-native app can do. Features that need Google Play Services or the Play
-developer account wait for the decision in
+native app can do. Features that need Google Play Services wait for the
+decision in
 [#38](https://github.com/FuelStat/fuelstat-android/issues/38).
 
 ## Development
@@ -91,7 +90,7 @@ Requirements:
 
 - Android Studio (current stable) with the Android SDK (API 37.2)
 - JDK 21 (screenshot tests with Robolectric on API 36 need it)
-- A Fuelstat account (hosted or self-hosted)
+- A Biazu account (hosted or self-hosted)
 
 Open the project folder in Android Studio and run the `app` configuration, or
 from the command line (debug builds install as `de.biazu.app.debug`,
@@ -136,4 +135,4 @@ Please report vulnerabilities privately, see [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-[GNU Affero General Public License v3.0](LICENSE), like the rest of Fuelstat.
+[GNU Affero General Public License v3.0](LICENSE), like the rest of Biazu.

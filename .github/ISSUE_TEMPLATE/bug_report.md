@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in the Fuelstat Android app
+about: Report a bug in the Biazu Android app
 title: "[Bug]: "
 labels: bug
 assignees: ""
@@ -26,9 +26,9 @@ If applicable, add screenshots or screen recordings.
 
 ## Environment
 
-- App version: [e.g. 0.1.0]
+- App version: [e.g. 0.2.1]
 - Android version and device: [e.g. Android 15, Pixel 8]
-- Server: [tanken.1emc.de / self-hosted, server version from Profil]
+- Server: [biazu.de / self-hosted, server version from Profil]
 
 ## Additional context
 

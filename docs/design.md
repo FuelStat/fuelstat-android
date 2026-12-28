@@ -1,4 +1,4 @@
-# Fuelstat Android – design
+# Biazu Android – design
 
 **The shared design lives in
 [FuelStat/fuelstat `docs/design.md`](https://github.com/FuelStat/fuelstat/blob/main/docs/design.md)**
