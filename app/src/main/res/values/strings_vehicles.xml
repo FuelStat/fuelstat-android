@@ -28,7 +28,6 @@
     <string name="vehicles_create">Fahrzeug anlegen</string>
     <string name="vehicles_save">Speichern</string>
     <string name="vehicles_reload">Neu laden</string>
-    <string name="vehicles_reloaded">Neu geladen. Was du geändert hast, steht noch im Formular.</string>
     <string name="vehicles_discard_title">Eingaben verwerfen?</string>
     <string name="vehicles_discard_text">Deine Änderungen sind noch nicht gespeichert.</string>
     <string name="vehicles_discard">Verwerfen</string>

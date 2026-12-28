@@ -157,18 +157,47 @@ class CaptureViewModelTest {
     }
 
     @Test
-    fun `conflict explains and reloads`() {
+    fun `conflict keeps the own input after reloading`() {
         val model = viewModel(CaptureKind.EXPENSE, editId = "e1")
+        val vendor = "Werkstatt am Eck"
         model.edit { it.copy(cost = "120") }
         gateway.failure = httpError(409, "conflict")
         model.save()
         assertTrue(model.now.conflict)
         assertEquals("120", model.now.form.cost)
-        gateway.entry = gateway.entry.copy(amountEur = 110.0, updatedAt = "u2")
+        gateway.entry = gateway.entry.copy(amountEur = 110.0, vendor = vendor, updatedAt = "u2")
         model.reloadAfterConflict()
-        assertEquals("110,00", model.now.form.cost)
+        assertEquals("120", model.now.form.cost)
+        assertEquals("110,00", model.now.draft.baseline.cost)
+        assertEquals(vendor, model.now.form.vendor)
         assertEquals("u2", model.now.draft.updatedAt)
+        assertTrue(model.now.dirty)
+        assertTrue(model.now.reloaded)
         assertFalse(model.now.conflict)
+    }
+
+    @Test
+    fun `reloading after a conflict can be tried again`() {
+        val model = viewModel(CaptureKind.EXPENSE, editId = "e1")
+        model.edit { it.copy(cost = "120") }
+        gateway.failure = httpError(409, "conflict")
+        model.save()
+        gateway.loadFailure = httpError(500, "internal_error")
+        model.reloadAfterConflict()
+        assertTrue(model.now.conflict)
+        assertFalse(model.now.loading)
+        assertEquals("120", model.now.form.cost)
+    }
+
+    @Test
+    fun `values that belong together are kept together`() {
+        val base = CaptureForm(at = "2026-01-01T10:00", amount = "40", price = "1,500", total = "60,00", distance = "20", byDistance = true)
+        val fresh = base.copy(amount = "42", price = "1,600", total = "67,20", odometerStart = "100", byDistance = false, from = "Aalen")
+        val typed = base.copy(total = "61,00", price = "1,525", to = "Ulm").rebasedOn(fresh, base)
+        assertEquals(listOf("40", "1,525", "61,00"), listOf(typed.amount, typed.price, typed.total))
+        assertEquals("100" to false, typed.odometerStart to typed.byDistance)
+        assertEquals("Aalen" to "Ulm", typed.from to typed.to)
+        assertEquals(fresh, base.rebasedOn(fresh, base))
     }
 
     @Test

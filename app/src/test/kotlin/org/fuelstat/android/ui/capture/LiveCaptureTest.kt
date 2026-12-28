@@ -183,7 +183,8 @@ class LiveCaptureTest {
         val state = model.saveAndWait()
         assertTrue(state.conflict)
         model.reloadAfterConflict()
-        assertEquals("Shell", model.awaitState { !it.loading && !it.conflict }.form.station)
+        val reloaded = model.awaitState { !it.loading && !it.conflict }
+        assertEquals("Jet" to "Shell", reloaded.form.station to reloaded.draft.baseline.station)
     }
 
     private suspend fun charge() {

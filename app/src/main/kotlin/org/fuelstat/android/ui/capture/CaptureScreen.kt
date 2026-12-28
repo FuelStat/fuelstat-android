@@ -147,7 +147,7 @@ internal fun CaptureContent(state: CaptureState, actions: CaptureActions, onClos
         message = state.message?.let { message ->
             {
                 MessageBanner(
-                    if (state.draft.onlyOdometer && !state.conflict) MessageType.INFO else MessageType.ERROR,
+                    if (state.reloaded || state.draft.onlyOdometer && !state.conflict) MessageType.INFO else MessageType.ERROR,
                     message.resolve(),
                     onClose = actions.dismissMessage,
                     actionLabel = if (state.conflict) stringResource(R.string.capture_reload) else null,

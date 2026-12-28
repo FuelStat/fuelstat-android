@@ -39,7 +39,8 @@
   <string name="error_entry_not_editable">Diesen Eintrag kann nur ändern, wer ihn erfasst hat.</string>
   <string name="error_owner_only">Das kann nur der Besitzer des Fahrzeugs.</string>
   <string name="error_edit_window">Der Eintrag ist älter als 14 Tage. Du kannst nur noch den Kilometerstand nachtragen.</string>
-  <string name="error_conflict">Das wurde inzwischen an anderer Stelle geändert. Lade neu und ändere es dann noch einmal.</string>
+  <string name="error_conflict">Das wurde inzwischen an anderer Stelle geändert. Lade neu, deine Eingaben bleiben im Formular.</string>
+  <string name="form_reloaded">Neu geladen. Was du geändert hast, steht noch im Formular.</string>
   <string name="error_external_quota">Die Suche ist für heute ausgelastet. Trage den Ort von Hand ein.</string>
   <string name="error_too_many_requests">Gerade sind zu viele Anfragen unterwegs. Versuche es in einer Minute erneut.</string>
   <string name="error_forbidden">Dafür fehlt dir die Berechtigung.</string>

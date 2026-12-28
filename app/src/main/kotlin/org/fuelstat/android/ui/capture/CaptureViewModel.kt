@@ -81,6 +81,8 @@ data class CaptureState(
     val attempt: Int = 0,
     val message: UiText? = null,
     val conflict: Boolean = false,
+    /** Loaded again after a conflict; [message] says that the own input is still there. */
+    val reloaded: Boolean = false,
     val saving: Boolean = false,
     val warnings: List<String> = emptyList(),
     val search: StationSearch? = null,
@@ -295,7 +297,7 @@ class CaptureViewModel(
             showErrors(missing.associateWith { missingText(it, state.kind) })
             return
         }
-        mutable.update { it.copy(saving = true, errors = emptyMap(), message = null, conflict = false) }
+        mutable.update { it.copy(saving = true, errors = emptyMap(), message = null, conflict = false, reloaded = false) }
         viewModelScope.launch {
             when (val result = apiResult { send() }) {
                 is ApiResult.Ok -> finish(result.value)
@@ -385,16 +387,30 @@ class CaptureViewModel(
         savedId?.let(::reload)
     }
 
-    /** Loads the stored entry again after a conflict; own changes are lost, as the message says. */
+    /** Loads the stored entry again after a conflict; input that was not saved yet stays in the form. */
     fun reloadAfterConflict() {
-        mutable.value.draft.editId?.let(::reload)
+        val own = mutable.value.draft
+        val id = own.editId ?: return
+        reload(id) {
+            setDraft { fresh ->
+                val typed = own.form.rebasedOn(fresh.form, own.baseline)
+                if (!fresh.onlyOdometer) return@setDraft fresh.copy(form = typed)
+                // Too old by now for anything but the odometer
+                fresh.copy(form = fresh.form.copy(odometer = typed.odometer, odometerEstimated = typed.odometerEstimated))
+            }
+            mutable.update { it.copy(reloaded = true, message = UiText(R.string.form_reloaded)) }
+        }
     }
 
-    private fun reload(id: String) {
+    private fun reload(id: String, onLoaded: () -> Unit = {}) {
         mutable.update { it.copy(loading = true, message = null, conflict = false, errors = emptyMap(), loadError = null) }
         viewModelScope.launch {
-            val result = apiResult { loadRecordAs(mutable.value.kind, id) }
-            mutable.update { it.copy(loading = false, message = (result as? ApiResult.Failed)?.text) }
+            when (val result = apiResult { loadRecordAs(mutable.value.kind, id) }) {
+                is ApiResult.Ok -> onLoaded()
+                // Still the old state: saving again would only end in the same conflict, so offer the reload again
+                is ApiResult.Failed -> mutable.update { it.copy(message = result.text, conflict = it.draft.editId != null) }
+            }
+            mutable.update { it.copy(loading = false) }
         }
     }
 
